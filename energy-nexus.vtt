@@ -1,0 +1,367 @@
+WEBVTT
+
+00:00.520 --> 00:02.280
+Welcome  to  the  strategic  briefing
+
+00:02.280 --> 00:04.040
+on  the  new  physics  of  compute  and
+
+00:04.040 --> 00:05.560
+the  grid.  Focusing  on  the
+
+00:05.560 --> 00:07.080
+symbiotic  relationship  between
+
+00:07.080 --> 00:08.760
+artificial  intelligence  and  global
+
+00:08.760 --> 00:09.880
+energy  infrastructure.
+
+00:10.441 --> 00:12.721
+The  intersection  of  cheap  GPU
+
+00:12.721 --> 00:14.961
+compute  and  massive  data  sets  has
+
+00:14.961 --> 00:17.961
+led  to  a  350,000  X  increase  in
+
+00:17.961 --> 00:20.281
+AI  model  training  size.  This  new
+
+00:20.281 --> 00:22.001
+class  of  hyper  scaled  software
+
+00:22.001 --> 00:24.161
+doesn't  just  run.  It  consumes.
+
+00:24.682 --> 00:26.602
+Hyper-scale  facilities  optimize  the
+
+00:26.602 --> 00:29.042
+power  usage  effectiveness  or  pew,
+
+00:29.042 --> 00:31.481
+using  as  little  as  0.15  kilowatt
+
+00:31.481 --> 00:33.322
+hours  for  cooling  per  1  kilowatt
+
+00:33.322 --> 00:35.202
+hour  of  computing.  Servers  account
+
+00:35.202 --> 00:37.282
+for  about  60%  of  the  electricity
+
+00:37.282 --> 00:39.242
+demand,  while  cooling  varies  from
+
+00:39.242 --> 00:41.202
+7%  to  over  30%.
+
+00:41.723 --> 00:43.403
+The  compute  architecture  matrix
+
+00:43.403 --> 00:45.603
+shows  that  AI  workloads  decouple
+
+00:45.603 --> 00:47.602
+computation  from  the  end  user.
+
+00:47.602 --> 00:49.563
+Training  clusters  prioritize  cheap
+
+00:49.563 --> 00:51.203
+power  and  grid  scale  over
+
+00:51.203 --> 00:53.283
+proximity  to  population  centers,
+
+00:53.283 --> 00:54.803
+unlike  other  types  of  clusters.
+
+00:55.284 --> 00:58.203
+Frontier  model  training,  like  GPT4,
+
+00:58.203 --> 01:00.724
+requires  a  concentrated  154
+
+01:00.724 --> 01:02.884
+megawatts  power  draw  over  weeks,
+
+01:02.884 --> 01:05.204
+consuming  about  42.4  gigawatt
+
+01:05.204 --> 01:07.523
+hours.  Continuous  global  deployment
+
+01:07.523 --> 01:09.643
+or  inference  involves  small  queries
+
+01:09.643 --> 01:11.524
+deployed  billions  of  times  with
+
+01:11.524 --> 01:12.884
+reasoning  models  doubling  the
+
+01:12.884 --> 01:14.484
+energy  required  for  inference.
+
+01:15.005 --> 01:16.845
+The  inference  energy  equivalency
+
+01:16.845 --> 01:18.764
+scale  shows  that  generating  a  six
+
+01:18.764 --> 01:21.445
+second  video,  115  watt  hours,
+
+01:21.445 --> 01:23.565
+requires  significantly  more  energy
+
+01:23.565 --> 01:25.965
+than  generating  text,  0.3  watt
+
+01:25.965 --> 01:28.244
+hours.  Software  optimization  such
+
+01:28.244 --> 01:30.725
+as  quote  batching  is  critical  and
+
+01:30.725 --> 01:32.485
+can  have  the  per  task  electricity
+
+01:32.485 --> 01:33.125
+consumption.
+
+01:33.446 --> 01:35.046
+The  hyper-local  impact  is
+
+01:35.046 --> 01:37.085
+significant.  A  modern  AI
+
+01:37.085 --> 01:39.485
+hyper-scale  facility  requires  100
+
+01:39.485 --> 01:41.286
+megawatts  or  more,  consuming  as
+
+01:41.286 --> 01:43.246
+much  electricity  as  100,000
+
+01:43.246 --> 01:45.206
+households  concentrated  in  a  single
+
+01:45.206 --> 01:47.286
+industrial  park.  The  United  States,
+
+01:47.286 --> 01:49.165
+Europe  and  China  are  the  primary
+
+01:49.165 --> 01:49.806
+locations.
+
+01:50.327 --> 01:52.287
+Despite  doubling  in  size,  data
+
+01:52.287 --> 01:53.407
+centers  will  still  account  for
+
+01:53.407 --> 01:55.207
+less  than  10%  of  total  global
+
+01:55.207 --> 01:57.447
+electricity  growth  to  2030.  The
+
+01:57.447 --> 01:59.366
+primary  challenge  is  localized  grid
+
+01:59.366 --> 02:01.606
+congestion,  not  global  supply.
+
+02:01.606 --> 02:03.087
+Accelerated  servers  account  for
+
+02:03.087 --> 02:04.927
+about  70%  of  demand  growth.
+
+02:05.448 --> 02:07.008
+Global  data  center  electricity
+
+02:07.008 --> 02:09.648
+projections  for  2035  range  from  a
+
+02:09.648 --> 02:11.687
+headwinds  case  of  700  terawatt
+
+02:11.687 --> 02:15.088
+hours  to  a  liftoff  case  of  1,720
+
+02:15.088 --> 02:16.647
+terawatt  hours.
+
+02:16.647 --> 02:19.487
+The  base  case  is  1,200  terawatt
+
+02:19.487 --> 02:21.047
+hours  with  the  high  efficiency
+
+02:21.047 --> 02:23.528
+case  at  970  terawatt  hours.
+
+02:24.049 --> 02:26.129
+The  base  case  to  2030  requires
+
+02:26.129 --> 02:28.689
+adding  about  450  terawatt  hours
+
+02:28.689 --> 02:31.849
+from  renewables  and  175  terawatt
+
+02:31.849 --> 02:33.489
+hours  from  dispacchable  power
+
+02:33.489 --> 02:35.969
+sources.  However,  searching  demand
+
+02:35.969 --> 02:37.449
+for  baseload  natural  gas  is
+
+02:37.449 --> 02:39.128
+causing  supply  chain  issues,
+
+02:39.128 --> 02:41.009
+threatening  delays  past  2030.
+
+02:41.010 --> 02:42.729
+Bridging  the  gaps,  the  missing
+
+02:42.729 --> 02:44.449
+hours  alignment  dial  shows  when
+
+02:44.449 --> 02:46.090
+data  center  base  load  relies  on
+
+02:46.090 --> 02:48.130
+non-renewable  sources.  Different
+
+02:48.130 --> 02:50.050
+procurement  realities  exist  from
+
+02:50.050 --> 02:52.689
+annual  volume  matching  to  99%  plus
+
+02:52.689 --> 02:54.210
+hourly  matching,  which  requires
+
+02:54.210 --> 02:55.650
+significant  battery  overbuild.
+
+02:55.971 --> 02:57.931
+There  is  an  a-symmetry  in  sector
+
+02:57.931 --> 03:00.371
+speed.  Building  an  AI  data  center
+
+03:00.371 --> 03:02.211
+takes  one  to  three  years,  while
+
+03:02.211 --> 03:03.371
+permitting  and  building  new
+
+03:03.371 --> 03:05.051
+transmission  lines  takes  four  to
+
+03:05.051 --> 03:07.971
+eight  years.  Around  20%  of  planned
+
+03:07.971 --> 03:10.450
+data  center  editions  to  2030  are
+
+03:10.450 --> 03:12.291
+at  risk  of  severe  delay  due  to
+
+03:12.291 --> 03:13.691
+grid  connection  cues.
+
+03:13.692 --> 03:16.292
+AI  optimization  and  sensors  can
+
+03:16.292 --> 03:18.812
+unlock  up  to  175  gigawatts  of
+
+03:18.812 --> 03:20.652
+transmission  capacity  globally
+
+03:20.652 --> 03:23.052
+without  new  physical  lines.  Dynamic
+
+03:23.052 --> 03:25.251
+limits  allow  AI  sensor  networks  to
+
+03:25.251 --> 03:27.291
+safely  adjust  capacity  based  on
+
+03:27.291 --> 03:29.052
+real  time  weather,  overcoming
+
+03:29.052 --> 03:30.652
+conservative  static  limits.
+
+03:31.213 --> 03:33.292
+AI  acts  as  an  engine  for  physical
+
+03:33.292 --> 03:35.373
+R&D,  simulating  chemical  and
+
+03:35.373 --> 03:37.133
+material  properties  in  days,
+
+03:37.133 --> 03:38.773
+bypassing  decades  of  trial  and
+
+03:38.773 --> 03:40.332
+error.  This  accelerates  the
+
+03:40.332 --> 03:41.733
+discovery  of  novel  battery
+
+03:41.733 --> 03:43.893
+chemistry,  synthetic  fuels  and
+
+03:43.893 --> 03:45.292
+highly  efficient  carbon  capture
+
+03:45.292 --> 03:46.013
+molecules.
+
+03:46.534 --> 03:48.413
+The  collaboration  imperative  states
+
+03:48.413 --> 03:49.614
+that  the  digitization  of  the
+
+03:49.614 --> 03:51.373
+economy  and  the  decarbonization  of
+
+03:51.373 --> 03:52.933
+the  grid  are  the  exact  same
+
+03:52.933 --> 03:55.014
+project.  The  tech  sector  provides
+
+03:55.014 --> 03:56.773
+innovation,  the  energy  sector
+
+03:56.773 --> 03:58.813
+builds  clean  power  and  AI
+
+03:58.813 --> 04:00.653
+deployment  optimizes  the  grid,
+
+04:00.653 --> 04:02.454
+resulting  in  unlocked  capacity  and
+
+04:02.454 --> 04:03.654
+lower  energy  costs.

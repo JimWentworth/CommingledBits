@@ -1,0 +1,20 @@
+#valleyBloom{display:none}
+body.stone:not(.hud):not(.inTime) .wind:not(:has(dialog[open])) #valleyBloom{display:block;position:absolute;width:0;height:0;z-index:6;pointer-events:none}
+body.stone .wind #valleyBloom button{position:absolute;inset:-49em auto auto -59em;font-size:inherit;width:118em;height:98em;border-radius:50%;background:none;box-shadow:none;border:0;padding:0;pointer-events:auto;cursor:pointer;transform:none;min-width:0}
+#valleyBloom button:after{content:'';position:absolute;left:50%;top:50%;width:7em;height:7em;background:#ffefa8;border-radius:50%;box-shadow:0 0 9em 4em #ffc537;transform:translate(-50%,-50%)}
+#valleyBloom.edge button:before{content:'✿';font:40px Georgia;color:#ff9238;text-shadow:0 2px #85310f}
+#valleyBloom .bloomReach{position:absolute;left:-10em;bottom:-4em;width:150em;height:160em;visibility:hidden;transform-origin:7% 98%;transform:scale(.15,.02);transition:transform .4s cubic-bezier(.2,.8,.32,1.1),visibility 0s .4s}
+#valleyBloom.sprout .bloomReach{visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+#valleyBloom .bloomReach svg{width:100%;height:100%;filter:drop-shadow(1px 3px 2px #10261788)}
+#valleyBloom .bloomReach a{display:grid;place-items:center;position:absolute;top:12em;left:100em;width:186em;height:186em;transform:translate(-50%,-50%) scale(.05) rotate(-30deg);transition:transform .3s;filter:drop-shadow(0 7px 6px #30090977);border-radius:50%;text-decoration:none}
+#valleyBloom.sprout a{transform:translate(-50%,-50%);transition:transform .52s .16s cubic-bezier(.3,.78,.36,1.27)}
+#valleyBloom .petalRing{position:absolute;inset:0}
+#valleyBloom i{position:absolute;left:35%;width:30%;height:53%;top:-3%;transform-origin:50% 100%;transform:rotate(var(--angle));background:linear-gradient(85deg,#d33918,transparent 48%,#ffda61),linear-gradient(#ffad32,#ed4014 65%,#711213);border-radius:58% 42% 54% 46% / 30% 32% 68% 70%;box-shadow:inset 2px 3px #ffec8366,1px 3px 6px #69131d66}
+#valleyBloom i:nth-child(even){transform:rotate(var(--angle)) scale(.86);background:linear-gradient(105deg,#ff9825,#ffe268 40%,#f56a1b 65%,#aa230c)}
+#valleyBloom img{position:relative;width:54%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:5em solid #ffda65;box-shadow:0 0 0 4em #a04817,0 0 24em 3em #ffff70}
+#valleyBloom strong{position:absolute;top:99%;white-space:nowrap;font:bold clamp(12px,1.1vw,18px) Georgia;color:#fff3c5;background:#173327f5;padding:6px 10px;border:1px solid #ffc56b;border-radius:12px}
+#valleyBloom a:hover img{border-color:#fffad3}
+#valleyBloom :focus-visible{outline:2px solid #fff3a1;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){#valleyBloom *{transition:none!important}}
+body.paused #valleyBloom *{transition:none!important}
+#valleyBloom button{z-index:1}

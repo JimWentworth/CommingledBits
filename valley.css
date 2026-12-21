@@ -1,0 +1,109 @@
+/* All overrides require the alternate era. */
+#stoneClock{display:none}
+body.stone #clock{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;padding:0}
+.stone #stoneClock{display:flex;align-items:center;gap:2px;perspective:200px;background:#35251d;border:3px solid #875334;border-radius:11px;box-shadow:var(--rim);padding:4px;color:#ffda92;font:bold 18px Georgia}
+.stone #stoneClock b{background:var(--rock);border-radius:5px 3px;color:#422419;width:1.08em;text-align:center;box-shadow:inset 0 -3px #823e2d;padding:2px 0 4px;font-variant-numeric:tabular-nums}
+.stone #hudSwitch span{background:#482415;box-shadow:inset 0 1px 3px #190e09}
+.stone #hudSwitch[aria-pressed=true] span{background:#86d6a4;box-shadow:none}
+.stone #hudSwitch span:before{background:var(--rock)}
+body.stone #flightMenu:before,body.stone #flightMenu:after{background:repeating-linear-gradient(120deg,#f2bf77 0 3px,#55291a 4px 6px);height:6px;box-shadow:0 2px #41271b}
+body.stone .stat svg{color:#ffcf7b}
+body.stone .stat:nth-child(even) svg{color:#8ce6b2}
+body.stone :is(.cabin .panel,.driftHead) h2:before{content:'❖';color:#ffb053}
+body.stone .cabin .plot{background:repeating-linear-gradient(0deg,transparent 0 19%,#e7d99a26 19% 19.6%,transparent 19.6% 20%),#122e25}
+body.stone .cabin .plot:before{background:none}
+body.stone .plot button{color:#fff1c6}
+body.stone .cabin .ring,body.stone .cabin .radarFace{box-shadow:0 0 0 6px #573822,0 0 0 10px #cd965d,0 0 0 13px #714326,0 7px 0 12px #2d1a10;outline:none}
+body.stone .ring:before{background:repeating-conic-gradient(#ffe2a2 0 2deg,#62331b 2deg 12deg)}
+body.stone .cabin .ring>div{color:#ffedae;background:radial-gradient(#6a3e26,#392015);font-family:Georgia,serif}
+body.stone .cabin .legend button,body.stone .channels button{border:2px solid #a76f3f;background:var(--bark);color:#fff1ca;box-shadow:var(--rim);border-radius:10px 15px 8px 13px}
+body.stone .legend i{border-radius:3px;transform:rotate(45deg);box-shadow:inset 2px 2px #fff7,inset -2px -2px #0004}
+body.stone .cabin .radarScreen{background:linear-gradient(#351c1490,#321711a6),url(canyon.webp) center/cover}
+body.stone .cabin .radarFace{background:repeating-radial-gradient(circle,#fbcd7e44 0 1px,transparent 2px 22%),radial-gradient(#764324de,#302015ef);border-color:#cf995b}
+body.stone .radarFace .sweep{background:conic-gradient(transparent 258deg,#e0872226 298deg,#fcc25488 355deg,#ffe99f)}
+body.stone .radarFace button{background:#41301e;border-color:#eabb72;color:#ffe8a7;box-shadow:0 2px 4px #190d07}
+body.stone .radarFace button[aria-pressed=true]{background:#ef9f47;color:#301d13;box-shadow:0 0 13px #ffa428}
+body.stone .radarFace button:before{border-color:#ffc358}
+body.stone .cabin .receiver,body.stone .signalPreview{border-color:#bc8751;background:#292219}
+body.stone .cabin .receiver small,body.stone .cabin .receiver b,body.stone .cabin .bearings b{color:#ffe4a7}
+body.stone .wind #portal[open],body.stone .wind #report[open],body.stone #inspectTime[open]{background:linear-gradient(120deg,#1c372dde,#102619ed),url(valley.webp) center/cover;color:#ffecc4;border:5px solid #b37b49;box-shadow:var(--rim);border-radius:27px 16px 32px 19px}
+body.stone .wind #portal .pHead,body.stone .wind #report .transmit,body.stone .wind #portal .entry p{background:none}
+body.stone .wind #portal :is(h2,h3),body.stone #report h2,body.stone #inspectTime h2{color:#ffe2a1;font-family:Georgia,serif}
+body.stone .wind :is(#portal,#report) :is(small,p,.hint,.link,#spoken,#sourceLink,#airState,#saveNote,.card small){color:#ffdfaa;text-shadow:0 1px 3px #2e2115}
+body.stone .wind #portal .orbit:before,body.stone .wind #portal .planet:after,body.stone .wind #portal .planet:before{display:none}
+body.stone .wind #portal .orbit .planet{background: url(islands.webp) 0 0/200% 200%;box-shadow:none;border:0;border-radius:0;filter:drop-shadow(0 5px 5px #100c0bab)}
+body.stone .wind #portal .world:nth-child(4n+2) .planet{background-position:100% 0}
+body.stone .wind #portal .world:nth-child(4n+3) .planet{background-position:0 100%}
+body.stone .wind #portal .world:nth-child(4n) .planet{background-position:100% 100%}
+body.stone .wind #portal .world.chosen .planet{filter:drop-shadow(0 0 9px #ffc45a98)}
+body.stone .wind #portal .orbit .chosen b{color:#ffcb76}
+body.stone .wind #portal .knob{background:repeating-conic-gradient(#e7ab6a 0 4deg,#442616 4deg 14deg);box-shadow:var(--rim)}
+body.stone .wind #portal .knob i,body.stone #rateKnob{background:radial-gradient(#885233 0 20%,#482e1a 22% 24%,#955832 26% 37%,#472414 39% 42%,#67351d 44%);border:2px solid #dfab6b;box-shadow:inset 0 2px 5px #211108}
+body.stone .wind #portal .knob i:before{background:#ffda80;box-shadow:none}
+body.stone .wind #portal[open] :is(button:not(.world),input,select,.card,.entry a),body.stone .wind #report[open] button,body.stone #timeView :is(.steering button,#exitTime,#flightRoute,#returnTime){background:var(--bark);border:1px solid #c6925e;color:#ffedcc;box-shadow:0 3px #25150b;border-radius:12px 8px 14px 10px}
+body.stone .wind #portal[open] .card{background:#35271c;overflow:hidden}
+body.stone .wind #portal[open] .world{background:none;border:none;box-shadow:none}
+body.stone .wind #portal[open] :is(button[aria-pressed=true],.brief,button:not(.world):hover),body.stone .wind #report[open] :is(button:hover,.brief,button[aria-current=true]),body.stone .channels .brief,body.stone #timeView :is(#flyNow,#inspectTime a,button:not(.timeCard):hover){background:var(--rock);color:#321c0c;border-color:#fac77c;text-shadow:none}
+body.stone .wind #portal[open] button[aria-pressed=true] small{color:#3a210f;text-shadow:none}
+body.stone #report .scope{background:#292416;border-color:#b8884f}
+body.stone #signalGraph{filter:sepia(.85) saturate(2)}
+body.stone #report :is(progress,input){accent-color:#ffb760}
+body.stone #report .radioGrid aside{border-color:#bc905f}
+body.stone #timeView .skyline{background:#1e251a}
+body.stone #timeView .windscreen{clip-path:none}
+body.stone #timeView .cityscape{background:url(canyon.webp) center/cover;transform-origin:50% 54%}
+body.stone #timeView .windscreen canvas:not(#avenue){display:none}
+body.stone #timeView .windscreen:after{background:linear-gradient(#201810bd,transparent 30% 65%,#1d1c10c2),radial-gradient(ellipse,transparent 54%,#25150873 86%,#261509 100%);box-shadow:inset 0 0 0 6px #55311c,inset 0 0 0 9px #c58d4d;pointer-events:none}
+body.stone #timeView .flightHead h1{font-family:Georgia,serif;color:#ffebba;text-shadow:2px 4px #402015}
+body.stone #timeView .timeCard{border:4px solid #a76c3b;border-radius:21px 13px 19px 11px;background:var(--bark);box-shadow:var(--rim);color:#fff1cd}
+body.stone #timeView .timeCard.nearest{border-color:#ffcf79;box-shadow:var(--rim),0 0 20px #ffbb42aa}
+body.stone #timeView .timeCard img{background:#342116;border:2px solid #351e10;border-radius:10px 5px 13px 6px}
+body.stone #timeView small{color:#ffe5ab;text-shadow:1px 2px 3px #32180b}
+body.stone #timeView .portal{color:#fff2bf;font-family:Georgia,serif;text-shadow:2px 3px #522813,0 0 12px #812d0e}
+body.stone #timeView .portal strong{background:var(--bark);border:2px solid #e0a260;padding:6px 14px;border-radius:10px 6px}
+body.stone #timeView .portal strong:before,body.stone #timeView .portal strong:after{display:none}
+body.stone #timeView .portal:after{display:none}
+body.stone #timeView .guideRing{display:none}
+body.stone #timeView :is(#throttle,#odometer){background:radial-gradient(#50301cec 0 58%,#2c190ff2 60% 64%,#a06a39 65% 68%,#422413 69%);box-shadow:var(--rim);filter:none}
+body.stone #timeView :is(#throttle,#odometer) text{fill:#ffeab3}
+body.stone #timeView :is(#power,#traveled circle){stroke:#ffba51;filter:none}
+body.stone #timeView #pointer{fill:#ffe791}
+body.stone #timeView .lever{background:var(--bark);border:2px solid #db9a58;box-shadow:var(--rim);--tone:#ffdc8a}
+body.stone #timeView .lever input::-webkit-slider-thumb{border-color:#f2bf7a;background:linear-gradient(#dcb270,#704925 40%,#ffe09b 45% 55%,#a36c36 60%,#402615)}
+body.stone.hud .cabin .wind .sky{background:linear-gradient(#32190b44,transparent 45%,#271b1877),url(canyon.webp) 50% 51%/cover!important}
+body.stone .wind #report[open] button:is([aria-current=true],:hover) small,body.stone .wind #portal[open] button:hover small{color:#402414}
+body.stone .wind #portal input::placeholder{color:#f4dfb9}
+body.stone .cabin .stat small{color:#ffe8bb}
+body.stone .wind #report #elapsed{accent-color:#ebae61}
+body.stone #timeView .lever input{background:linear-gradient(to top,#ffce75 var(--progress),#311d10 var(--progress)) center/5px 100% no-repeat,repeating-linear-gradient(#ffd59a99 0 1px,transparent 1px 8px) center/22px 100% no-repeat}
+body.stone:not(.paused) .cabin .wind .sky>canvas.valleyWeather,body.stone #timeView .windscreen canvas.valleyWeather{display:block!important;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:fill}
+
+/* Painted rock backdrops for the valley instruments, including the HUD. */
+body.stone .cabin .panel{
+ --cave-position:12%;
+ --painted-wall:linear-gradient(115deg,#180f0bed,#2a140e85 55%,#190e0dc9),url(mural.webp) var(--cave-position) center/cover no-repeat #382013;
+}
+body.stone .cabin .grid .panel:nth-child(2){--cave-position:94%}
+body.stone .cabin .panel.radar{--cave-position:64%}
+body.stone:not(.hud) .cabin .panel:before,
+body.stone.hud .cabin .panel{background:var(--painted-wall)}
+body.stone .cabin .plot{
+ background:repeating-linear-gradient(0deg,transparent 0 19%,#e7d99a26 19% 19.6%,transparent 19.6% 20%),
+ linear-gradient(#210f0b88,#170f0bc4),url(mural.webp) left center/cover #241810
+}
+body.stone .cabin .radarScreen{
+ background:linear-gradient(#341b1366,#28150ea6),url(mural.webp) right center/cover #352014
+}
+body.stone .cabin .panel :is(p,h2),body.stone .cabin .plot button{text-shadow:0 1px 4px #170a05,0 1px 2px #170a05}
+body.stone #timeView .timeCard{top:52%;width:min(24vw,37vh);overflow:visible;transform-origin:50% 100%;padding:7px 8px 12px;border:3px solid #a76c3b}
+body.stone #timeView .timeCard::after{content:'';position:absolute;left:-15%;width:130%;aspect-ratio:400/76;top:100%;transform:translateY(-24%);background:url(driftwood.svg) center/contain no-repeat}
+body.stone #timeView .timeCard:nth-child(even)::after{transform:translateY(-24%) scaleX(-1)}
+body.stone #timeView .timeCard b{font-size:clamp(13px,1.25vw,21px)}
+body.stone #timeView .timeCard.nearest{box-shadow:var(--rim)}
+@media(max-width:700px){body.stone #timeView .timeCard{width:46vw}}
+body.stone #timeView .portal{z-index:0}body.stone #timeView .planeField{z-index:1;pointer-events:none}body.stone #timeView .planeField .timeCard{pointer-events:auto}
+.canyonSpray{position:fixed;inset:0;z-index:99999;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 64%,#f5ffff 0%,#c1e5e9 45%,#80bbc9 100%)}
+.canyonSpray i{position:absolute;top:0;height:28vh;background:linear-gradient(transparent,#fff9,transparent);filter:blur(1px)}
+#timeView:has(.canyonSpray) .planeField{pointer-events:none}
+#timeView:has(.canyonSpray) .timeCard{pointer-events:none!important}
+#timeView .canyonSpray{pointer-events:auto}

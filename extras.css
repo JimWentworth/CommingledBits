@@ -1,0 +1,61 @@
+#subHatch{display:none}
+body.ocean:not(.hud) .cabin .wind:not(:has(dialog[open])) #subHatch{display:block;position:absolute;z-index:3;cursor:pointer;border-radius:50%;background:none;border:0;box-shadow:none;touch-action:manipulation;padding:0;transform:none}
+body.ocean .wind .sky>#blueWhale:not([hidden]){display:block!important;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.88}
+#blueWhale[hidden]{display:none}
+#driftTitle{cursor:pointer;user-select:none;touch-action:manipulation}
+:is(#driftTitle,#subHatch):focus-visible{outline:3px solid #ffcc77;outline-offset:4px}
+body #directorsCut{position:fixed;inset:0;margin:0;padding:0;border:none;border-radius:0;width:100%;max-width:none;height:100dvh;max-height:none;overflow:auto;background:#091419;color:#ffefd6;box-shadow:none}
+#directorsCut::backdrop{background:#071115}
+body:has(#directorsCut[open]){overflow:hidden}
+#directorsCut .house{max-width:1680px;min-height:100%;margin:auto;display:flex;flex-direction:column;padding:4vh 5vw;box-sizing:border-box}
+#directorsCut :is(.marquee,.transportRow){display:flex;align-items:center;gap:12px;font:600 13px monospace;letter-spacing:.11em;color:#ffb667}
+#directorsCut .marquee{border-bottom:1px solid #b2d9db44;padding-bottom:16px}
+#directorsCut .marquee span:nth-child(2){margin-left:auto;color:#b4caca}
+#directorsCut button,#directorsCut a{color:#ffefd6;border:1px solid #86b4ba77;border-radius:99px;background:#0d242a;box-shadow:none;padding:10px 16px;min-height:42px;text-decoration:none;font:600 16px system-ui;cursor:pointer}
+#directorsCut button:disabled{opacity:.35}
+#directorsCut :is(a,button):focus-visible{outline:3px solid #93f8e7;outline-offset:3px}
+#directorsCut .stage{flex:1;display:grid;grid-template-columns:40fr 60fr;align-items:center;gap:5vw;padding:5vh 0;isolation:isolate;position:relative}
+#directorsCut .stage:before{content:'';position:absolute;inset:5% 0 5% 16%;background:var(--still) center/cover;filter:blur(50px);opacity:.13;z-index:-1}
+#directorsCut article small{font:700 13px monospace;text-transform:uppercase;letter-spacing:.14em;color:#98ecda}
+#directorsCut h2{font:normal clamp(36px,4.5vw,82px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:18px 0;color:#fff0d6}
+#directorsCut h2:before{display:none}
+#directorsCut p{font:400 clamp(16px,1.44vw,25px)/1.5 system-ui;color:#dce6e6;margin:0 0 26px}
+#directorsCut a{display:inline-block;background:transparent;color:#ffd193;border-color:#ffd19380}
+#directorsCut figure{margin:0;min-width:0}
+#directorsCut img{width:100%;max-height:55vh;object-fit:contain;display:block;box-shadow:0 15px 40px #0006;border-radius:6px}
+#directorsCut figcaption{font:14px monospace;margin-top:18px;color:#bfd3d1}
+#directorsCut .filmstrip{display:flex;gap:7px;padding:6px 0 12px}
+#directorsCut .filmstrip button{flex:1;border:none;padding:0;background:linear-gradient(90deg,#ffb667 var(--read),#a1bec345 var(--read)) center/100% 4px no-repeat;border-radius:0;min-height:24px}
+#directorsCut .filmstrip button[aria-current=true]{background-color:#ffba6612}
+#directorsCut .transportRow span{margin-right:auto}
+#directorsCut .playCut{width:108px;background:#ffbd79;color:#0b1b20}
+#directorsCut :is(a,button):hover{border-color:#ffefca;filter:brightness(1.25)}
+@media(max-width:760px){
+ #directorsCut .house{padding:18px 5vw}
+ #directorsCut .stage{display:flex;flex-direction:column-reverse;justify-content:center;gap:20px;padding:20px 0}
+ #directorsCut figure{width:100%}
+ #directorsCut img{max-height:25vh}
+ #directorsCut figcaption,#directorsCut .marquee span:nth-child(2){display:none}
+ #directorsCut .marquee button{margin-left:auto}
+ #directorsCut .transportRow{gap:6px}
+ #directorsCut .transportRow button{padding:8px 12px}
+ #directorsCut .playCut{width:83px}
+}
+#directorsCut .marquee .reelSound{font:600 14px system-ui;color:#93f8e7;white-space:nowrap;padding:6px 12px}
+#directorsCut .marquee .reelSound[aria-pressed=false]{color:#ffefd6}
+#directorsCut .marquee .reelSound+button{margin-left:0}
+@media(max-width:450px){#directorsCut .marquee{gap:6px;font-size:11px;letter-spacing:.04em}}
+#towLink{position:absolute;left:0;top:0;z-index:4;width:174px;height:116px;transform-origin:0 0;cursor:pointer;touch-action:manipulation}
+#towLink[hidden]{display:none}
+#towLink:is(:hover,:focus-visible){outline:2px solid #fff6bf;outline-offset:4px;box-shadow:0 0 18px #7bfff7;border-radius:5px}
+
+/* Keep summary copy legible over the transparent flight deck. */
+body .cabin .wind #portal[open] > p{
+ color:#fff!important;
+ line-height:1.5;
+ text-shadow:0 1px 3px #001323,0 0 6px #001323;
+}
+body .cabin .wind #portal[open] > .pHead + p{font-weight:700}
+body.hud .cabin .wind #portal[open]:has(> .pHead + p){
+ box-shadow:inset 0 0 0 100vmax #020e1f63;
+}

@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><meta charset=utf-8><script src="fieldbook.js"></script><title>Pool Garden at Dusk</title><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0;overflow:hidden;background:#091923}img,canvas{position:absolute;width:100%;height:100%}canvas{mix-blend-mode:screen;touch-action:none}</style>
+<img alt="A twilight garden pool with a tiled fountain, lanterns and cushioned daybeds." src="midway/pool-dusk.webp"><canvas width=1360 height=765></canvas>
+<script>
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),rings=[],water=new Path2D('M0 586 L388 476 L922 476 L1360 609 V765 H242 Q188 605 0 586 Z'),lamps=[[188, 248, 75], [314, 239, 38], [335, 394, 54], [821, 220, 74], [1196, 256, 40], [1325, 466, 72], [1114, 371, 36], [1136, 377, 26], [1154, 373, 26], [553, 257, 43]]
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+canvas.onpointerdown=e=>{
+ const x=e.clientX*1360/innerWidth,y=e.clientY*765/innerHeight
+ if(!reduced&&c.isPointInPath(water,x,y)){rings.push({x,y,start:performance.now()});if(rings.length>8)rings.shift()}
+}
+let last=-100
+function draw(ms){
+ requestAnimationFrame(draw)
+ if(ms-last<32)return
+ last=ms
+ const t=ms*.001
+ c.clearRect(0,0,1360,765)
+ lamps.forEach(([x,y,r],i)=>{
+ const g=c.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,'rgba(255,180,66,'+(.19+.07*Math.sin(t*3+i*23)+.035*Math.cos(t*7.4+i))+')')
+ g.addColorStop(1,'#fc730000');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ })
+ for(let j=0;j<23;j++){
+ const u=(t*(1.6+j%3*.15)+j*.381)%1
+ c.fillStyle='rgba(236,250,255,.43)'
+ c.fillRect(676+Math.sin(j*41)*10,290+u*u*67,1.4,2+u*8)
+ }
+ c.save();c.clip(water)
+ for(let i=0;i<340;i++){
+ const x=i*137.81%1360+6*Math.sin(i+t),y=420+i*57.23%345+2*Math.cos(i+t*.78)
+ c.globalAlpha=.2*Math.pow(.5+.5*Math.sin(i*3.83+t*(.6+i%5*.3)),4)
+ c.fillStyle=i%4?'#b5fffc':'#ffe0a2'
+ c.beginPath();c.ellipse(x,y,(5+i%17)*y/765,.9,0,0,7);c.fill()
+ }
+ while(rings.length&&ms-rings[0].start>2500)rings.shift()
+ for(const {x,y,start} of rings)for(let j=0;j<3;j++){
+ let a=(ms-start-j*210)/2000
+ if(a<=0||a>=1)continue
+ const r=166*Math.pow(a,.73)
+ c.globalAlpha=.48*(1-a)**2;c.strokeStyle='#c1faf6';c.lineWidth=1.8
+ c.beginPath();c.ellipse(x,y,r,r*.29,0,0,7);c.stroke()
+ }
+ c.restore()
+}
+if(!reduced)requestAnimationFrame(draw)
+
+</script></html>

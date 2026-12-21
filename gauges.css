@@ -1,0 +1,52 @@
+.stats .stat{touch-action:manipulation}
+#gaugeView{position:fixed;inset:0;margin:auto;width:min(1000px,94vw);height:min(790px,91dvh);max-width:none;max-height:none;padding:0 clamp(16px,3vw,40px) 28px;overflow:auto;overscroll-behavior:contain;background:linear-gradient(135deg,#0b4055f0,#04182bec 65%);color:#efffff;border:1px solid #79fff6ad;border-radius:22px;box-shadow:inset 0 0 35px #48faff16,0 0 55px #1ad7ef33;backdrop-filter:blur(20px);font:16px/1.4 system-ui;scrollbar-color:#5bc9c8 #032035}
+#gaugeView::backdrop{background:#010e20b8;backdrop-filter:blur(6px)}
+#gaugeView *{box-sizing:border-box}
+#gaugeView :is(a,button,input){font:inherit;color:#efffff;text-decoration:none}
+#gaugeView :is(button,input){background:#031e32;border:1px solid #88e7f778;border-radius:25px;padding:9px 16px;box-shadow:none}
+#gaugeView button{cursor:pointer}
+#gaugeView button[aria-pressed=true]{color:#031c2e;background:#7ff4df}
+#gaugeView :is(a:hover,button:hover,:focus-visible){outline:2px solid #7ff4df;outline-offset:2px}
+#gaugeView .gvHead,#gaugeView .gvRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#gaugeView .gvHead{position:sticky;top:0;z-index:4;padding:17px 0 14px;background:#072338fa;border-bottom:1px solid #76dede66}
+#gaugeView .gvHead button{font:24px system-ui;padding:4px 12px}
+#gaugeView h2{font:500 clamp(24px,3vw,38px) system-ui;letter-spacing:-.04em;color:white;margin:2px 0}
+#gaugeView small,#gaugeView time{font:600 12px/1.5 monospace;letter-spacing:.08em;color:#92f7ec;text-transform:uppercase}
+#gaugeView p{color:#daebf6;font:15px/1.5 system-ui;margin:15px 0}
+#gaugeView input{width:100%;padding:12px 18px}
+#gaugeView input::placeholder{color:#b4d5df}
+#gaugeView .gvFilters,#gaugeView .gvControl{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+#gaugeView .gvFilters button{font-size:14px}
+#gaugeView .gvGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:15px}
+#gaugeView .gvGrid a{background:#041b30b8;border:1px solid #83ffff4a;border-radius:12px;overflow:hidden}
+#gaugeView .gvGrid img{width:100%;aspect-ratio:1.7;object-fit:cover}
+#gaugeView .gvGrid small{display:block;margin:8px 12px 4px;font-size:10px}
+#gaugeView .gvGrid b{display:block;padding:0 12px 14px;font:550 15px system-ui}
+#gaugeView .gvGrid button{grid-column:1/-1}
+#gaugeView .gvJournal a{display:grid;grid-template-columns:132px 1fr 22px;gap:16px;border-top:1px solid #93e8f335;padding:20px 6px}
+#gaugeView .gvJournal time{border-left:3px solid #69ffe2;padding-left:12px}
+#gaugeView .gvJournal b{font-size:18px}
+#gaugeView .gvJournal p{margin:6px 0 0}
+#gaugeView :is(.gvRow a,.gvMore){color:#95fff1;white-space:nowrap}
+#gaugeView .gvStage{display:flex;justify-content:center;align-items:center;perspective:900px;margin:clamp(25px,6vh,60px) 0 22px;touch-action:pan-y}
+#gaugeView .gvStage :is(a,button){display:block;position:relative;width:57%;flex:none;aspect-ratio:1.6;padding:0;overflow:hidden;border-radius:14px;background:#031a2a;border:1px solid #70ffe0aa}
+#gaugeView .gvStage a{z-index:1;box-shadow:0 0 30px #51fff733}
+#gaugeView .gvStage button{width:27%;opacity:.68;transform:rotateY(32deg);margin-right:-5%}
+#gaugeView .gvStage button:last-child{transform:rotateY(-32deg);margin:0 0 0 -5%}
+#gaugeView .gvStage button:hover{opacity:1}
+#gaugeView .gvStage img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#gaugeView .gvStage a img{object-fit:contain}
+#gaugeView .gvInfo{text-align:center;min-height:88px}
+#gaugeView .gvInfo a{display:block;margin:8px auto;font:550 clamp(18px,2vw,25px) system-ui}
+#gaugeView .gvControl{justify-content:center}
+#gaugeView .gvMore{display:block;margin:auto;width:max-content}
+@media(max-width:600px){
+ #gaugeView .gvJournal a{grid-template-columns:1fr 20px;gap:8px}
+ #gaugeView time{grid-column:1/-1}
+ #gaugeView .gvStage a{width:76%}
+ #gaugeView .gvStage button{width:16%;aspect-ratio:.5}
+ #gaugeView .gvFilters button{padding:7px 11px}
+ #gaugeView .gvRow{font-size:13px}
+ #gaugeView .gvGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gaugeView .gvGrid b{font-size:13px;overflow-wrap:anywhere}
+}

@@ -1,0 +1,90 @@
+.radar .readout h2[role=button]{cursor:pointer;user-select:none;touch-action:manipulation;width:fit-content}
+.radar .readout h2:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+body:not(.ocean) .cabin .sky canvas.shoals{display:none!important}
+#eraJump.submerge:not([hidden]){background:linear-gradient(#01374bb3,#001322e8),url(reef.webp) center/cover;color:#c8ffff}
+#eraJump.submerge b{color:#acfff6;text-shadow:0 0 35px #06cbde}
+body.ocean{
+ --mint:#79ffec;--sun:#ffca64;--coral:#ff9566;
+ --glass:linear-gradient(155deg,#0a5366e6,#03293deb 48%,#031928f5);
+ --brass:linear-gradient(155deg,#fff1b7,#d89148 32%,#8b4a2b 50%,#ffd180 80%,#a76931);
+ --seal:inset 0 2px 3px #99ffff40,inset 0 -5px 10px #001a2e66,0 6px 14px #000d1c66;
+ background:radial-gradient(ellipse at top,#0b5e70,#032738 50%,#011525);
+ color:#ecfffa
+}
+body.ocean:before,body.ocean:after,body.ocean header:before,body.ocean .wind .sky>:not(.shoals),body.ocean .wind .taxi,body.ocean .wind:before,body.ocean .wind:after,body.ocean .plot:after{display:none!important}
+body.ocean header .logo{font:bold italic 26px/1 sans-serif;color:#ffdb86;letter-spacing:-1px;text-shadow:0 2px 5px #001527;white-space:nowrap}
+body.ocean header .logo em{color:var(--mint)}
+body.ocean header :is(#clock,#hudSwitch,#motion,#launchTime),body.ocean #flightMenu,body.ocean #chatTotal{
+ background:var(--glass);color:#dcffff;border:1px solid #5eacb5;border-radius:22px;box-shadow:var(--seal)}
+body.ocean header #clock{color:var(--mint);border-color:#dbad68}
+body.ocean #flightMenu button,body.ocean #flightMenu .controls button{color:#e1fffb}
+body.ocean #flightMenu button svg{color:inherit}
+body.ocean #flightMenu button:is(.on,:hover),body.ocean #flightMenu .controls button:is(.on,:hover),body.ocean .cabin .channels a,body.ocean #timeView .steering #flyNow{
+ background:linear-gradient(#ffe495,#ffaf40);color:#092532;border-color:#ffe5a2;text-shadow:none;box-shadow:inset 0 2px #fff1b4,0 3px #ad643d}
+body.ocean:not(.hud) .cabin .wind:not(:has(dialog[open])){height:clamp(350px,32vw,650px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0}
+body.ocean .cabin .wind .sky{
+ inset:0 calc(50% - 50vw) -38px;z-index:-2;overflow:hidden;
+ background:linear-gradient(0deg,#042b3c,transparent 15%),linear-gradient(90deg,#0019349e,transparent 50%),url(bathys.webp) center/cover no-repeat!important}
+body.ocean .cabin .wind .sky canvas.shoals{display:block!important;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:fill}
+body.ocean.hud .cabin .wind .sky{inset:0;background:linear-gradient(#00152645,transparent 48%,#00182e66),url(reef.webp) center/cover!important;box-shadow:inset 0 0 0 4px #e9c57e,inset 0 0 0 10px #043448,inset 0 0 70px 14px #001423}
+body.ocean:not(.hud) .cabin .wind h1,body.ocean:not(.hud) .cabin .wind h1 em{font:800 italic clamp(44px,5.7vw,98px)/.98 Georgia,serif;letter-spacing:-.05em;color:#fff4cd;text-shadow:0 3px 9px #001a33}
+body.ocean:not(.hud) .cabin .wind h1 em{color:#ffcf61}
+body.ocean .wind .signal,body.ocean #flightDay{color:#bafff4;text-shadow:0 2px 4px #002135}
+body.ocean.hud .cabin .wind h1,body.ocean.hud .cabin .wind h1 em{background:#002f42ce;color:#ffda86;border-color:#7fffea;text-shadow:none}
+body.ocean .cabin :is(.stat,.panel){background:var(--brass);border:2px solid #ffdda0;box-shadow:var(--seal);color:#e4fffb}
+body.ocean .cabin :is(.stat,.panel):before{background:linear-gradient(155deg,#0b5160,#052b41 60%,#031f34);box-shadow:inset 0 3px 10px #001324;border:1px solid #a6eade}
+body.ocean.hud .cabin :is(.stat,.panel){background:#03293bbd;border:1px solid #87fcea9e;backdrop-filter:blur(5px)}
+body.ocean.hud .cabin .stat:before{background:none;border:0;box-shadow:none}
+body.ocean .cabin .stat strong,body.ocean .cabin .panel h2{color:#ffe3a4;text-shadow:0 2px 4px #001725}
+body.ocean :is(.cabin .panel,.driftHead) h2:before{content:'≈';color:#67ffef}
+body.ocean .cabin .stat small,body.ocean .panel p{color:#cdf7fa}
+body.ocean .cabin :is(.receiver,.legend button,.panel select),body.ocean .wind :is(#portal,#report)[open],body.ocean #inspectTime[open]{background:#032637ed;border-color:#69c3c9;color:#e9fff5;box-shadow:var(--seal)}
+body.ocean.hud .wind :is(#portal,#report)[open]{background:#002433aa;backdrop-filter:blur(5px)}
+body.ocean .cabin .plot,body.ocean .cabin .radarScreen{background:linear-gradient(#002438a6,#00172bcb),url(reef.webp) center/cover;border-color:#609ba4}
+body.ocean .cabin .plot:before{background:repeating-linear-gradient(0deg,transparent 0 19.6%,#b2fffe42 19.6% 20%)}
+body.ocean .cabin .radarFace{background:repeating-radial-gradient(circle,#78ffe042 0 1px,transparent 2px 22%),radial-gradient(#0b696ab8,#001931ed);border-color:#8ffff1}
+body.ocean .cabin :is(.radarFace,.ring){box-shadow:0 0 0 4px #03334b,0 0 0 8px #dfae63,0 0 0 11px #593e24,0 8px 24px #001421}
+body.ocean .radarFace .sweep{background:conic-gradient(transparent 265deg,#00ffcc28 300deg,#59ffcc66 350deg,#cbfff9)}
+body.ocean .wind #portal .orbit .planet{background:radial-gradient(ellipse at 27% 22%,#fff,transparent 10%),radial-gradient(circle at 48% 48%,#001a340a 26%,#00557450 53%,var(--hue) 69%,white 71%);border-radius:50%;box-shadow:inset -4px -6px 13px #ffffff75,0 0 18px #aaffff36}
+body.ocean .wind #portal .planet:after,body.ocean .wind #portal .planet:before,body.ocean .wind #portal .orbit:before{display:none}
+body.ocean .wind #portal .chosen b,body.ocean .wind dialog h2{color:#ffdc89}
+body.ocean #timeView .skyline{background:#012432}
+body.ocean #timeView .cityscape{background:url(reef.webp) center/cover;transform-origin:center}
+body.ocean #timeView .windscreen{clip-path:none}
+body.ocean #timeView .windscreen canvas:not(#avenue):not(.reefLens){display:none}
+body.ocean #timeView .windscreen:after{background:linear-gradient(#001829ad,transparent 34% 63%,#001423d1);box-shadow:inset 0 0 85px #001927}
+body.ocean #timeView .timeCard{background:var(--glass);border:2px solid #80f8f2;border-radius:24px;color:white}
+body.ocean #timeView .timeCard.nearest{border-color:var(--sun);box-shadow:0 0 25px #ffba5177}
+body.ocean #timeView :is(.flightHead h1,.portal strong){color:#fff4be;text-shadow:0 2px 8px #00374a}
+body.ocean #timeView :is(#throttle,#odometer){background:radial-gradient(#04293bf5 0 61%,#e5ae5e 63% 66%,#072039 67%)}
+body.ocean #drift{--light:#ffdc85;--ink:#032f43;--rimline:#59bbbf;--curve:24px}
+@media(max-width:1000px){
+ body.ocean:not(.hud) .cabin .wind .sky{background-position:center,center,75% center!important}
+}
+@media(max-width:710px){
+ body.ocean:not(.hud) .cabin .wind:not(:has(dialog[open])){height:410px;justify-content:flex-start;padding-top:20px}
+ body.ocean:not(.hud) .cabin .wind .sky{background:linear-gradient(#012440 0% 29%,transparent 54% 87%,#032738),url(bathys.webp) 89% bottom/auto 66% no-repeat!important}
+ body.ocean:not(.hud) .cabin .wind h1{margin:9px 0;max-width:100%}
+ body.ocean header .logo{font-size:19px}
+}
+
+/* Deep Dive pressure glass and brass retaining ring */
+body.ocean #timeView .skyline{
+ background:radial-gradient(ellipse at 50% 50%,#0b4853 57%,#061e2a 68%,#020f1c 85%)
+}
+body.ocean #timeView .windscreen{
+ border-radius:50% / 41%;
+ box-shadow:0 0 0 3px #09232c,0 0 0 5px #f8d89b,0 0 0 9px #ae713d,
+ 0 0 0 12px #503628,0 0 0 17px #0c3942,0 0 0 19px #49717a,0 0 28px 20px #000b
+}
+body.ocean #timeView .windscreen .cityscape canvas.reefLens{
+ display:block;object-fit:cover;pointer-events:none
+}
+body.ocean #timeView .windscreen:after{
+ border-radius:inherit;
+ background:
+ radial-gradient(ellipse 36% 56% at 46% 59%,transparent 94%,#dcffff1a 97%,transparent 100%) 0 0/100% 100% no-repeat,
+ linear-gradient(#00192780,transparent 28% 68%,#001421b3),
+ radial-gradient(ellipse closest-side,transparent 68%,#00344b24 88%,#001c344d);
+ box-shadow:inset 0 0 0 2px #afffffb3,inset 0 7px 15px #73faff55,inset 0 0 38px 9px #001827c9,inset 0 0 8vmin 3vmin #021b31a1
+}

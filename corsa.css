@@ -1,0 +1,147 @@
+.grid .panel:nth-child(2) h2[role=button]{cursor:pointer;touch-action:manipulation;user-select:none;width:fit-content}
+.grid .panel:nth-child(2) h2:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#eraJump.startingGrid:not([hidden]){background:linear-gradient(#142225aa,#101b1ef5),url(circuito.webp) center/cover;color:#fff3cd}
+#eraJump.startingGrid b{font-family:Georgia,serif;font-style:italic;color:#fff4da;text-shadow:3px 4px #b92a19}
+#eraJump.startingGrid:after{content:'';width:200px;height:20px;background:repeating-conic-gradient(#fff0cc 0 25%,#142222 0 50%) 0 0/20px 20px}
+body.corsa{
+ --mint:#9cede1;--cream:#fff0cf;--rosso:#dc3926;
+ --chrome:linear-gradient(165deg,#fff7dd,#a6aea8 19%,#474c49 43%,#f3e5cd 66%,#888e89 88%,#f1dcc2);
+ --paint:linear-gradient(170deg,#21484a,#12292c 66%,#0b1d21);
+ --race:linear-gradient(#e84932,#b32217);
+ --flag:linear-gradient(90deg,#008358 0 33.33%,#fff6db 33.33% 66.66%,#d72a1c 66.66%);
+ --checker:repeating-conic-gradient(#ffedca 0 25%,#132222 0 50%) 0 0/16px 16px;
+ --shadow:inset 0 1px #fff5d66b,0 4px 10px #05131175;
+ background:radial-gradient(ellipse at top,#314746,#122829 45%,#07191b);color:var(--cream)
+}
+body.corsa:before,body.corsa:after,body.corsa header:before,body.corsa .wind .sky>*,body.corsa .wind .taxi,body.corsa .wind:before,body.corsa .wind:after,body.corsa .plot:after{display:none!important}
+body.corsa header .logo{font:900 italic 26px Georgia,serif;letter-spacing:-1px;white-space:nowrap;color:var(--cream);text-shadow:0 2px #030e13}
+body.corsa header .logo em{color:#ff7250}
+body.corsa header :is(#clock,#hudSwitch,#motion,#launchTime),body.corsa #chatTotal,body.corsa #flightMenu{background:var(--paint);color:var(--cream);border:1px solid #beb8a2;border-radius:24px;box-shadow:var(--shadow)}
+body.corsa header #clock{color:#ffdc91;text-shadow:0 0 9px #ff753680}
+body.corsa #flightMenu button,body.corsa #flightMenu .controls button{color:#fff3d5;text-shadow:0 1px 3px #041515}
+body.corsa #flightMenu button svg{color:inherit}
+body.corsa #flightMenu button:is(.on,:hover),body.corsa #flightMenu .controls button:is(.on,:hover),body.corsa .wind :is(#portal,#report) .brief,body.corsa #timeView .steering #flyNow,body.corsa .channels a{background:var(--race);color:#fffae9;box-shadow:var(--shadow);border-color:#ffbaa7}
+body.corsa #flightMenu:before,body.corsa #flightMenu:after{background:var(--checker);height:12px;border:none}
+body.corsa:not(.hud) .cabin .wind:not(:has(dialog[open])){height:clamp(348px,32vw,675px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0}
+body.corsa .cabin .wind .sky{inset:0 calc(50% - 50vw) -38px;z-index:-2;overflow:hidden;background:linear-gradient(0deg,#102526,transparent 14%),linear-gradient(90deg,#09161994,transparent 55%),url(fiat27.webp) center/cover no-repeat!important}
+body.corsa:not(.hud) .cabin .wind h1,body.corsa:not(.hud) .cabin .wind h1 em{font:900 italic clamp(43px,5.8vw,108px)/.97 Georgia,serif;color:#fff1cf;letter-spacing:-.055em;text-shadow:0 4px 10px #110c0a}
+body.corsa:not(.hud) .cabin .wind h1 em{color:#ff6a43;text-shadow:1px 2px #681007,0 4px 12px #140600}
+body.corsa .wind .signal,body.corsa #flightDay{color:#fff2cb;text-shadow:0 2px 4px #101413}
+body.corsa .wind .signal:before{content:'';display:inline-block;width:42px;height:10px;background:var(--flag);margin-right:10px}
+body.corsa .cabin :is(.stat,.panel){background:var(--chrome);border:1px solid #fff5dc;color:#fff1cc;box-shadow:var(--shadow)}
+body.corsa .cabin :is(.stat,.panel):before{background:var(--paint);border:1px solid #313d39;box-shadow:inset 0 2px 10px #001214}
+body.corsa .cabin .stat strong,body.corsa .cabin .panel h2{color:var(--cream);font-family:Georgia,serif;font-style:italic;text-shadow:0 2px 4px #0a1410}
+body.corsa :is(.cabin .panel,.driftHead) h2:before{content:'';display:inline-block;width:24px;height:16px;transform:skew(-12deg);background:var(--checker);margin-right:10px}
+body.corsa .cabin .stat small,body.corsa .panel p{color:#fff3d6}
+body.corsa .cabin :is(.receiver,.legend button,.panel select),body.corsa .wind :is(#portal,#report)[open],body.corsa #inspectTime[open]{background:#0d2325ef;border-color:#d3bc97;color:#fff1d1;box-shadow:var(--shadow)}
+body.corsa .cabin :is(.plot,.radarScreen){background:linear-gradient(#102122ab,#031517e0),url(circuito.webp) center/cover;border-color:#c5bba9}
+body.corsa .cabin .plot:before{background:repeating-linear-gradient(0deg,transparent 0 19.6%,#fff9da40 19.6% 20%)}
+body.corsa .plot button .bar{background:repeating-linear-gradient(#a0e5d4 0 10px,#285a51 10px 13px);box-shadow:0 0 9px #94e8c355}
+body.corsa .plot button:last-of-type .bar{background:linear-gradient(#ffb16a,#eb3520)}
+body.corsa .cabin :is(.radarFace,.ring){box-shadow:0 0 0 4px #192426,0 0 0 8px #dbd4bf,0 0 0 11px #535857}
+body.corsa .cabin .radarFace{background:repeating-radial-gradient(circle,#ffecb744 0 1px,transparent 2px 22%),radial-gradient(#354441cb,#101b1dfa);border-color:#f5e1bb}
+body.corsa .radarFace .sweep{background:conic-gradient(transparent 265deg,#eb392822 305deg,#ff6c4470 351deg,#fff9d9)}
+body.corsa .wind #portal .orbit .planet{background:radial-gradient(circle,#f9edd6 0 7%,var(--hue) 8% 13%,#2d3936 14% 20%,transparent 21% 47%,#e8e2d2 48% 52%,#242526 53% 61%,#424447 62% 64%,#141618 65%),repeating-conic-gradient(#d8d7cc 0 5deg,#243033 6deg 18deg);box-shadow:inset 0 1px 4px #ffffff88,0 5px 10px #0008}
+body.corsa .wind #portal .planet:before,body.corsa .wind #portal .planet:after,body.corsa .wind #portal .orbit:before{display:none}
+body.corsa .wind #portal .chosen b,body.corsa .wind dialog h2{color:#ffdc9f}
+body.corsa #drift{--light:#ffe4ae;--ink:#142729;--rimline:#d0b898;--curve:12px}
+body.corsa #drift .artifactTrack{border-color:#df4b32;background:linear-gradient(#0f2525db,#0f2525db),var(--checker)}
+
+/* Keep the straight visible through the glass and place the instruments at its edges. */
+body.corsa.hud .cabin .wind{min-height:clamp(510px,47vw,760px)}
+body.corsa.hud .cabin .wind .sky{inset:0;background:linear-gradient(#081a2045,transparent 37% 65%,#071b20ad),url(circuito.webp) center/cover!important;border-radius:8% 8% 4% 4% / 32% 32% 8% 8%;box-shadow:inset 0 0 0 5px #18201d,inset 0 0 0 8px #c0b7a4,inset 0 0 0 11px #832116,inset 0 0 48px #001116ba}
+body.corsa.hud .cabin .wind .sky:after{content:'';position:absolute;inset:0;background:linear-gradient(114deg,transparent 23%,#fffff615 23% 28%,transparent 28% 29%,#fffff60d 29% 30%,transparent 30%);pointer-events:none}
+body.corsa.hud .cabin .wind h1,body.corsa.hud .cabin .wind h1 em{background:#081e22a8;color:#fff6db;text-shadow:0 1px 4px #000;border-color:#ffb699}
+body.corsa.hud .cabin .wind h1{border-image:var(--flag) 1}
+body.corsa.hud .cabin :is(.stat,.panel){background:linear-gradient(110deg,#04191eb3,#07191d70);border:1px solid #fff1d695;backdrop-filter:blur(2px);box-shadow:inset 0 0 14px #fff4d211,0 3px 8px #0b141635}
+body.corsa.hud .cabin .stat:before{background:none;box-shadow:none;border:none}
+body.corsa.hud .cabin .stat :is(strong,small){color:#fff9e8;text-shadow:0 1px 3px #001013,0 0 8px #001013}
+body.corsa.hud .cabin .wind #flightMenu{background:#071b208c;border-color:#fff0ca91;backdrop-filter:blur(3px)}
+body.corsa.hud .cabin .wind:not(:has(dialog[open])) #flightMenu{bottom:5%}
+body.corsa.hud .cabin .wind :is(#portal,#report)[open]{background:linear-gradient(#04171bb0,#05191f75 45%,#05191fb0);backdrop-filter:blur(3px);border:1px solid #fff5d38c;box-shadow:inset 0 1px #fff8d840;text-shadow:0 1px 4px #000}
+body.corsa.hud .cabin .wind #portal[open]:has(.orbit){background:#061a205c;backdrop-filter:blur(1px)}
+body.corsa.hud .wind #portal .logLayout .entries button{background:#0c1a1f47;border-color:#ffe7b573}
+body.corsa.hud .wind #portal .logLayout .entries button[aria-pressed=true]{background:#982315a6;color:white}
+body.corsa #timeView .skyline{background:#0c191b}
+body.corsa #timeView .cityscape{background:url(circuito.webp) center/cover;transform-origin:48% 57%}
+body.corsa #timeView .windscreen{clip-path:none}
+body.corsa #timeView .windscreen canvas:not(#avenue){display:none}
+body.corsa #timeView .windscreen:after{background:linear-gradient(#041417bd,transparent 32% 65%,#06191ac7);box-shadow:inset 0 0 58px #09181b}
+body.corsa #timeView .timeCard{background:#0e2229ac;border:1px solid #fff0ce9c;border-radius:14px;color:#fff3d6}
+body.corsa #timeView .timeCard.nearest{border-color:#ff7953;box-shadow:0 0 16px #ff673870}
+body.corsa #timeView :is(.flightHead h1,.portal strong,small){color:#fff1cd;text-shadow:0 2px 5px #071518}
+body.corsa #timeView :is(#throttle,#odometer){background:radial-gradient(#0b171acc 0 60%,#d7d0bd 62% 64%,#1d2425 65% 68%,#c03929 69%)}
+@media(max-width:1080px){body.corsa:not(.hud) .cabin .wind .sky{background-position:center,center,92% center!important}}
+@media(max-width:790px){body.corsa.hud .cabin .wind{min-height:clamp(424px,63vw,510px)}}
+@media(max-width:710px){
+ body.corsa:not(.hud) .cabin .wind:not(:has(dialog[open])){height:420px;justify-content:flex-start;padding-top:20px}
+ body.corsa:not(.hud) .cabin .wind .sky{background:linear-gradient(#101d20 0% 27%,transparent 53% 87%,#102526),url(fiat27.webp) 94% bottom/auto 63% no-repeat!important}
+ body.corsa:not(.hud) .cabin .wind h1{margin:8px 0;max-width:100%}
+ body.corsa header .logo{font-size:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.corsa:not(.hud):not(.paused) .cabin .wind .sky:after{
+  content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(112deg,transparent 38%,#fff2b522 47%,#fff6d94d 49%,transparent 52%);
+  mask-image:linear-gradient(transparent 18%,black 52%,transparent 86%);
+  animation:paddockLight 15s linear infinite
+ }
+}
+@keyframes paddockLight{0%,70%{transform:translateX(0);opacity:0}79%{opacity:.52}91%,100%{transform:translateX(59%);opacity:0}}
+body .cabin .wind .sky canvas.fiatIdle{display:none!important}
+body.corsa:not(.hud):not(.paused) .cabin .wind .sky canvas.fiatIdle{display:block!important;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fiatPass,#artifactLap{display:none}
+body.corsa:not(.hud):not(.inTime) .wind:not(:has(dialog[open])) #fiatPass{display:block;position:absolute;z-index:3;border:0;background:none;box-shadow:none;border-radius:40%;touch-action:manipulation;cursor:pointer;transform:none}
+body.corsa:not(.hud):not(.inTime) .wind:not(:has(dialog[open])) #artifactLap:not([hidden]){display:block;position:absolute;inset:0 calc(50% - 50vw) -18px;overflow:hidden;pointer-events:none;z-index:5}
+#artifactLap .lapTrain{position:absolute;inset:0}
+#artifactLap svg{position:absolute;width:var(--carSize);height:auto;transform-origin:center bottom;animation:downTrack 2.6s linear both}
+@keyframes downTrack{
+ 0%{left:calc(var(--drop) + var(--carSize)*.65);top:var(--entry);transform:translate(-50%,-100%) scale(1.48)}
+ 26%{left:var(--drop);top:var(--ground);transform:translate(-50%,-100%) scale(.92)}
+ 45%{left:calc(var(--drop)*.55 + var(--bend)*.45);top:calc(var(--ground)*.55 + var(--horizon)*.45);transform:translate(-50%,-100%) scale(.49)}
+ 68%{left:calc(var(--drop)*.22 + var(--bend)*.78);top:calc(var(--ground)*.22 + var(--horizon)*.78);transform:translate(-50%,-100%) scale(.22)}
+ 91%{opacity:1;left:var(--bend);top:var(--horizon);transform:translate(-50%,-100%) scale(.09)}
+ 100%{opacity:0;left:calc(var(--bend) - var(--carSize)*.22);top:calc(var(--horizon) - 3px);transform:translate(-50%,-100%) scale(.06)}
+}
+#artifactLap a{
+ --paper:min(calc(var(--banner)*.71),13vw);
+ --target:clamp(calc(var(--paper)*.58),calc(var(--drop) - 6vw),calc(100vw - var(--paper)*.58));
+ --x:calc(var(--target) + var(--slot)*var(--paper)*1.18);
+ --y:calc(var(--ground) - 12px - var(--paper)*.32 - var(--side)*7px);
+ --originX:calc(var(--drop) + (var(--bend) - var(--drop))*var(--travel));
+ --originY:calc(var(--ground) + (var(--horizon) - var(--ground))*var(--travel) - var(--carSize)*.2*(1 - var(--travel)));
+ --lift:min(16vh,145px);
+ position:absolute;left:var(--x);top:var(--y);width:var(--paper);aspect-ratio:1.46;
+ display:block;pointer-events:auto;touch-action:manipulation;box-sizing:border-box;
+ background:#fff1ce;padding:0;box-shadow:0 4px 8px #130805ad;
+ transform:translate(-50%,-50%) perspective(500px) rotateX(25deg) rotate(var(--tilt));
+ animation:paperFall 4.8s var(--release) both linear,paperLife 19s both linear;
+}
+#artifactLap img{display:block;position:absolute;inset:5% 4% 10%;width:92%;height:85%;object-fit:cover}
+#artifactLap a::after{content:'';position:absolute;bottom:3%;left:4%;width:23%;height:4%;background:linear-gradient(90deg,#18724a 33%,white 33% 66%,#ce3325 66%)}
+#artifactLap a:is(.held,:focus-visible){animation-play-state:paused;z-index:2;outline:2px solid #ffdf96;box-shadow:0 0 16px #ffb443}
+@keyframes paperFall{
+ 0%{visibility:hidden;left:var(--originX);top:var(--originY);transform:translate(-50%,-50%) scale(.12) rotate(35deg)}
+ 1%{visibility:visible}
+ 20%{left:calc(var(--originX)*.55 + var(--x)*.45 + var(--side)*22px);top:calc(var(--originY) - var(--lift));transform:translate(-50%,-50%) perspective(400px) rotateY(35deg) rotate(calc(var(--side)*-32deg)) scale(.78);animation-timing-function:ease-in-out}
+ 42%{left:calc(var(--originX)*.27 + var(--x)*.73 - var(--side)*25px);top:calc(var(--y) - var(--lift)*.94);transform:translate(-50%,-50%) perspective(400px) rotateX(45deg) rotate(calc(var(--side)*22deg));animation-timing-function:ease-in-out}
+ 63%{left:calc(var(--x) + var(--side)*18px);top:calc(var(--y) - var(--lift)*.62);transform:translate(-50%,-50%) rotate(calc(var(--side)*-14deg));animation-timing-function:ease-in-out}
+ 84%{left:calc(var(--x) - var(--side)*9px);top:calc(var(--y) - var(--lift)*.25);transform:translate(-50%,-50%) perspective(500px) rotateX(35deg) rotate(calc(var(--side)*11deg))}
+}
+@keyframes paperLife{0%,95%{opacity:1}100%{opacity:0}}
+#artifactLap.still svg{display:none}
+#artifactLap.still a{animation:paperLife 19s steps(1) both}
+@media(max-width:1080px){#artifactLap a{--target:clamp(32vw,var(--drop),68vw)}}
+@media(max-width:710px){#artifactLap a{--paper:27vw;--target:50vw;--lift:100px;--originX:max(10px,calc(var(--drop) + (var(--bend) - var(--drop))*var(--travel)))}}
+#corsaTower{display:none}
+body.corsa:not(.hud):not(.inTime) .wind:not(:has(dialog[open])) #corsaTower{
+ display:grid;place-items:center;position:absolute;z-index:4;transform:translate(-50%,-50%);margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;cursor:pointer;width:max(32px,var(--face));height:max(32px,var(--face));touch-action:manipulation
+}
+#corsaTower svg{width:var(--face);height:var(--face);opacity:0;pointer-events:none}
+#corsaTower.rewinding svg{opacity:1;filter:drop-shadow(0 0 4px #ffbf59)}
+#corsaTower path{transform-origin:25px 25px;transform:rotate(var(--start))}
+#corsaTower path:first-child{--start:-44deg;--end:-404deg}
+#corsaTower path:last-child{--start:45deg;--end:-4275deg}
+#corsaTower.rewinding:not(.silent) path{animation:rewindCorsa 3s cubic-bezier(.42,0,.68,1) both}
+@keyframes rewindCorsa{from{transform:rotate(var(--start))}to{transform:rotate(var(--end))}}
+#corsaTimeVeil{position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:radial-gradient(ellipse,#fff0b9,#daa46a 44%,#482214)}

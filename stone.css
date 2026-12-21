@@ -1,0 +1,44 @@
+header .logo{user-select:none;cursor:pointer;touch-action:manipulation}
+#eraJump:not([hidden]){position:fixed;inset:0;z-index:99999;display:grid;align-content:center;justify-items:center;gap:16px;background:repeating-linear-gradient(transparent 0 3px,#03152542 3px 4px),radial-gradient(ellipse,#184548fa,#080e1b);color:#98fff6;font:bold clamp(13px,2vw,21px) monospace;letter-spacing:.13em;text-align:center}
+#eraJump b{font-size:clamp(42px,10vw,128px);color:#ffdb90;text-shadow:0 0 28px #ff743a99}
+#eraJump small{color:#ff9b64}
+body.stone{--mint:#8be0c2;--rock:radial-gradient(ellipse at 18% 34%,#553a233b 0 2px,transparent 3px) 0 0/33px 41px,radial-gradient(ellipse at 78% 12%,#fff0bd55 0 1px,transparent 2px) 0 0/21px 30px,linear-gradient(165deg,#f7ce8e,#cc8954 52%,#9c5937);--bark:repeating-linear-gradient(177deg,#32180e14 0 3px,transparent 4px 11px),linear-gradient(#85482b,#552c20);--rim:inset 0 3px #ffedb85c,inset 0 -4px #37170850,0 4px #231915,0 7px 11px #160c084a;background:radial-gradient(ellipse at top,#275445,#122d29 65%,#0e2423);color:#fff2ca}
+body.stone:before,body.stone:after,body.stone header:before,.stone .wind .sky>*,.stone .wind .taxi,.stone .wind:before,.stone .wind:after,.stone .plot:after{display:none!important}
+body.stone header .logo{font:bold italic 25px Georgia,serif;color:#ffe0a2;text-shadow:1px 3px #311d19;letter-spacing:-1px;white-space:nowrap}
+body.stone header .logo em{color:#ffa25d}
+body.stone header :is(#clock,#hudSwitch,#motion,#launchTime),body.stone #flightMenu,body.stone #chatTotal{background:var(--bark);color:#ffe9bc;border:2px solid #301d17;border-radius:17px 12px 18px 10px;box-shadow:var(--rim)}
+body.stone #flightMenu{position:relative}
+body.stone.hud #flightMenu{position:absolute}
+body.stone #flightMenu:before,body.stone #flightMenu:after{height:12px;background:linear-gradient(135deg,transparent 45%,#efa95d 46% 55%,transparent 56%) 0 0/14px 14px;border:0}
+body.stone #flightMenu button{color:#ffebc2}
+body.stone #flightMenu button svg{color:#98dec2}
+body.stone #flightMenu button.on,body.stone #flightMenu button:hover{background:var(--rock);color:#372018;box-shadow:var(--rim);border-radius:18px 12px 15px 10px}
+body.stone #flightMenu button.on svg,body.stone #flightMenu button:hover svg{color:#412518}
+.stone #flightMenu button.on:after{display:none}
+body.stone:not(.hud) .wind:not(:has(dialog[open])){height:clamp(360px,32vw,630px);display:flex;align-items:flex-start;justify-content:center;flex-direction:column;padding:0}
+body.stone .cabin .wind .sky{inset:0 calc(50% - 50vw) -38px;background:linear-gradient(0deg,#142d29 0%,transparent 15%),linear-gradient(90deg,#06201fd1,transparent 48%),url(valley.webp) center center/cover no-repeat!important;z-index:-2}
+body.stone.hud .cabin .wind .sky{inset:0}
+body.stone:not(.hud) .cabin .wind h1,body.stone:not(.hud) .cabin .wind h1 em{font:bold italic clamp(42px,5.1vw,93px)/.96 Georgia,serif;color:#ffe4a1;text-shadow:2px 4px #381d14,0 4px 9px #070e0d;letter-spacing:-.055em}
+body.stone:not(.hud) .cabin .wind h1 em{color:#ffa25c}
+body.stone .wind .signal,body.stone #flightDay{color:#fff1bc;text-shadow:1px 1px 4px black}
+body.stone.hud .cabin .wind h1,body.stone.hud .cabin .wind h1 em{background:#492b1f;color:#ffdb97;border-color:#ed9c51;text-shadow:none}
+.stone.hud .wind h1 em br:after{content:' '}
+body.stone .cabin .stat,body.stone .cabin .panel{border:3px solid #30211a;background:var(--rock);box-shadow:var(--rim);border-radius:24px 37px 21px 30px}
+body.stone .cabin .stat:nth-child(even){border-radius:34px 20px 31px 19px}
+body.stone .cabin .stat:before,body.stone .cabin .panel:before{background:linear-gradient(155deg,#31493b,#162f2c);border-radius:inherit;box-shadow:inset 0 4px 6px #051415bb;border:1px solid #67422b}
+body.stone .stat strong,body.stone .panel h2{font-family:Georgia,serif;color:#ffe4ad;text-shadow:1px 2px #21140d}
+body.stone .stat small,body.stone .panel p{color:#f7ddaf}
+body.stone .stat svg{filter:none}
+body.stone .cabin .plot,body.stone .cabin .radarScreen,body.stone .cabin .receiver,body.stone .cabin .legend button,body.stone .cabin .panel select,body.stone .wind :is(#portal,#report)[open]{background:#102d28ed;border-color:#b28a59;color:#ffebc4;box-shadow:inset 0 4px 9px #06120f88}
+body.stone .plot button .bar{background:var(--rock);border-radius:10px 5px 0 0;box-shadow:inset 2px 2px #ffdb94}
+body.stone .plot button:last-of-type .bar{background:#fa7540}
+body.stone .wind:has(dialog[open]) .sky{filter:brightness(.55)}
+@media(max-width:900px){body.stone:not(.hud) .cabin .wind .sky{background-size:cover,cover,auto 100%!important;background-position:65% center!important}body.stone:not(.hud) .cabin .wind h1,body.stone:not(.hud) .cabin .wind h1 em{font-size:clamp(34px,6vw,52px)}}
+@media(max-width:620px){body.stone:not(.hud) .cabin .wind .sky{background:linear-gradient(#0d262bfa 0%,#0d262ba8 29%,transparent 64%,#122d29 100%),url(valley.webp) 84% bottom/auto 66% no-repeat!important}body.stone:not(.hud) .wind:not(:has(dialog[open])){height:415px;justify-content:flex-start;padding-top:22px}body.stone header .logo{font-size:21px}}
+body.stone:not(.hud) #flightDay{padding:0;border:0;margin:6px 0 0}
+body.stone.hud .cabin .stat{background:#1a342bd9;border-color:#c38c54}
+body.stone.hud .cabin .stat:before{background:none;box-shadow:none;border:0}
+body.stone.hud .cabin .panel{background:#1c382f;border-color:#b2794a}
+body.stone.hud .cabin .wind h1{max-width:98%;text-align:center}
+body.stone .logo:focus-visible{outline:2px solid #ffc967;outline-offset:5px}
+@media(max-width:620px){body.stone:not(.hud) .cabin .wind h1{margin:10px 0;max-width:100%}body.stone.hud .cabin .wind h1{letter-spacing:.5px}}

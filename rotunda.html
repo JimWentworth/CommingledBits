@@ -1,0 +1,70 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="fieldbook.js"></script><title>The Upper Library · The Architecture of Influence</title>
+<style>
+body{margin:0;background:#070403;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main{width:min(100vw,177.6833dvh);aspect-ratio:1672/941;position:relative;background:center/cover url(rotunda.png);overflow:hidden;animation:arrival 1s ease-out}
+@keyframes arrival{from{opacity:0;transform:translateY(-6%) scale(1.14)}to{opacity:1;transform:none}}
+main:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 7% 10% at 59.6% 8%,#b7dfff77,transparent),linear-gradient(112deg,transparent 44%,#abcfff20 49%,transparent 54%);mask-image:linear-gradient(black,transparent 86%);animation:breathe 8s ease-in-out alternate infinite}
+@keyframes breathe{from{opacity:.32}to{opacity:.96}}
+i{position:absolute;width:12%;height:20%;top:42%;background:radial-gradient(ellipse,#ffd86455,transparent 68%);mix-blend-mode:screen;animation:breathe 3s infinite alternate;pointer-events:none}
+b{position:absolute;background:#ffe2a8;border-radius:50%;animation:dust 12s linear infinite;pointer-events:none}
+@keyframes dust{0%,100%{opacity:0}40%{opacity:.68}to{transform:translate(2vw,-12vh)}}
+button{position:absolute;left:15%;top:52%;width:10%;height:12.5%;cursor:pointer;background:none;border:none;transform:skewX(18deg);border-radius:8%}
+button:hover,button:focus-visible{background:radial-gradient(#ffdb7255,transparent 70%);box-shadow:inset 0 0 1vw #febf4b55}
+button:focus-visible{outline:1px solid #ffce85}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}b{display:none}}
+#flower{left:45%;top:80%;width:10%;height:9%;transform:none;border-radius:50%;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:default}
+#flower:hover:not(.pressed){background:none;box-shadow:none}
+#flower.pressed{background:radial-gradient(#ffcb6870,transparent 69%);transition:background 1s}
+</style><main aria-label="Upper reading room"><button aria-label="Open the lion volume, The Veldt"></button><button id="flower" aria-label="Hold to return to the main library"></button></main>
+<script src="volumes.js"></script><script>
+const hall=document.querySelector('main'),book=document.querySelector('button')
+const still=location.hash==='#quiet'||matchMedia('(prefers-reduced-motion:reduce)').matches
+if(location.hash==='#swirl'){
+ hall.style.animation='none'
+ history.replaceState(null,'',location.pathname+location.search)
+}
+if(still)hall.style.animation='none'
+else{
+ for(const x of [19,32,44.5,56.5,69,81.5]){
+ const light=document.createElement('i');light.style.left=x-6+'%';light.style.animationDelay=-Math.random()*5+'s';hall.append(light)}
+ for(let j=0;j<54;j++){
+ const mote=document.createElement('b'),r=.6+Math.random()*1.6
+ mote.style.cssText='width:'+r+'px;height:'+r+'px;top:'+(24+Math.random()*50)+'%;left:'+(36+Math.random()*27)+'%;animation-delay:-'+Math.random()*12+'s';hall.append(mote)}
+}
+const flower=document.querySelector('#flower')
+let timer,leaving=false
+function cancel(){clearTimeout(timer);timer=null;flower.classList.remove('pressed')}
+function hold(){
+ if(timer||leaving)return
+ flower.classList.add('pressed')
+ timer=setTimeout(async()=>{
+  leaving=true;book.disabled=true
+  hall.style.transformOrigin='50% 84.5%'
+  if(!still)await hall.animate([{transform:'scale(1)'},{transform:'scale(3)',opacity:0}],{duration:850,easing:'ease-in',fill:'forwards'}).finished
+  if(parent!==window)parent.postMessage('lowerLibrary',location.origin)
+  location.replace('pierrot.html'+location.hash)
+ },1600)
+}
+flower.onpointerdown=e=>{if(e.isPrimary&&e.button===0){e.preventDefault();hold()}}
+flower.onpointerup=flower.onpointercancel=flower.onpointerleave=flower.onblur=flower.onkeyup=cancel
+flower.oncontextmenu=e=>e.preventDefault()
+flower.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)hold()}}
+window.addEventListener('blur',cancel)
+document.addEventListener('visibilitychange',cancel)
+volumes.forEach(([num,title,author,work],i)=>{
+ const b=document.createElement('button'),x=[32,44,56,68,81][i]
+ b.ariaLabel=author+' · '+work
+ b.style.cssText='left:'+(x-4.35)+'%;width:8.7%;top:51%;height:12%;transform:skewX('+(11-6*i)+'deg)'
+ b.onclick=()=>read(b,x,'influence.html?v='+(i+2))
+ hall.append(b)
+})
+book.onclick=()=>read(book,19.7,'nursery.html')
+async function read(target,x,path){
+ if(leaving)return
+ cancel();leaving=true
+ book.disabled=true
+ hall.style.transformOrigin=x+'% 58%'
+ if(!still)await hall.animate([{transform:'scale(1)'},{transform:'scale(2.3)',opacity:1,offset:.68},{transform:'scale(4)',opacity:0}],{duration:1450,easing:'ease-in-out',fill:'forwards'}).finished
+ location.replace(path+location.hash)
+}
+</script></html>

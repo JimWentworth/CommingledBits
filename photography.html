@@ -1,0 +1,299 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Denver Photo Gallery · The Academic Years</title>
+<script src="fieldbook.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;place-items:center;background:#100e0b;color:#fff5dc;font:16px Georgia,serif}main{overflow:hidden;width:min(100vw,177.68dvh);aspect-ratio:1672/941;position:relative;isolation:isolate;overflow:hidden}
+.scene{position:absolute;inset:0;background:center/cover no-repeat;transition:filter .6s}
+button,a{cursor:pointer;color:inherit;background:none;border:none;text-decoration:none;font:inherit;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid #ffdb92;outline-offset:3px}
+.hit{position:absolute}.hit img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.94) sepia(.13);transition:filter .2s}
+.hit:hover img{filter:brightness(1.1)}.hit:hover,.hit:focus-visible{box-shadow:0 0 20px #ffda8d88}
+.hit:after{content:attr(aria-label);position:absolute;left:50%;top:100%;transform:translate(-50%,8px);background:#130e09ed;color:ivory;padding:6px 10px;font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;z-index:3}
+.hit:hover:after,.hit:focus-visible:after{opacity:1}
+nav{position:absolute;top:2%;left:1.5%;display:flex;gap:6px;transition:opacity .3s;opacity:.65}
+nav>*{background:#100d09ca;padding:8px 12px;border-radius:3px;font-size:clamp(12px,1.1vw,18px)}
+main:not(:hover) nav:not(:focus-within){opacity:.55}nav:hover,nav:focus-within{opacity:1}nav>*:hover,footer button:hover{color:#ffd191}
+dialog{background:#100e0beF;border:none;color:inherit;width:100vw;max-width:none;height:100dvh;max-height:none;padding:0;margin:0}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto}dialog::backdrop{background:#000b}
+header,footer{display:flex;justify-content:center;align-items:center;gap:1em;padding:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #ffffff29;color:#fbddb0}
+#stage{min-height:0;display:grid;place-items:center;overflow:auto}
+#stage>img{max-width:94vw;max-height:calc(100dvh - 145px);border:clamp(6px,1vw,18px) solid #f8f3e4;box-shadow:0 6px 30px black}
+#stage.sheet{grid-template-columns:repeat(auto-fit,minmax(min(200px,75vw),1fr));gap:20px;padding:4vw}
+.sheet img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#e5decc;padding:6px;display:block;margin-bottom:10px}.sheet button:hover{color:#ffd191}
+footer button,header button{padding:6px}footer output{text-align:center}
+@media(max-width:650px){header,footer{font-size:13px;padding:6px;gap:4px}footer output{width:100%;order:-1}nav>*{padding:5px}}
+@media(prefers-reduced-motion:no-preference){main{animation:enter .55s ease-out}@keyframes enter{from{opacity:.1}}}
+.depart{position:absolute;inset:0;background:center/cover no-repeat;z-index:2}
+.moving{pointer-events:none}.moving nav,.moving .hit:after{visibility:hidden}
+.left:after{left:5%;transform:none;top:80%}.right:after{left:auto;right:2%;transform:none;top:76%}
+.hit.left:hover,.hit.right:hover{box-shadow:none}
+nav{max-width:97%;flex-wrap:wrap;gap:3px}nav select{color:inherit;border:0;font-family:inherit;cursor:pointer}nav select option{background:#23180e;color:ivory}nav button:disabled{opacity:.38;cursor:default}
+#left,#right{font:18px Arial;min-width:38px}nav select:focus-visible{outline:2px solid ivory}
+@media(max-width:540px){nav{top:auto;bottom:1%;justify-content:center;width:97%}nav>*{padding:5px;font-size:11px}#left,#right{min-width:30px}#catalog{order:5}}
+[data-lighting]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:rgba(0,0,0,0);transition:background-color .65s}
+[data-lighting="dim"]::after{background-color:rgba(0,0,0,.48)}
+.hit.projection{z-index:2}
+.hit.projection img{transition:filter .65s;filter:brightness(.94) sepia(.13)}
+[data-lighting="dim"] .hit.projection img{filter:brightness(1.19) contrast(1.04)}
+@media(prefers-reduced-motion:reduce){[data-lighting]::after,.hit.projection img{transition:none}}
+main{container-type:inline-size}
+.hit.projection{background:#140f0c;transform-origin:0 0;overflow:hidden}
+.hit.projection img{object-fit:contain;transform:none}
+.projection:after{display:none}
+/* Recessed timer on the front grille of the carousel. */
+.timerRail{position:absolute;z-index:4;left:48.45%;top:42.25%;width:5.8%;height:2.25%;display:flex;align-items:center;transform:rotate(2deg);color:#ffcd79;background:#1d150e;border-radius:2px;box-shadow:inset 0 0 0 1px #795638;font:bold .72cqw monospace}
+.timerRail{transition:filter .65s}
+[data-lighting="dim"] .timerRail{filter:brightness(.68)}
+[data-lighting="dim"] .timerRail:is(:hover,:focus-within){filter:brightness(.86)}
+@media(prefers-reduced-motion:reduce){.timerRail{transition:none}}
+.timerRail input{cursor:ew-resize;min-width:0;width:74%;margin:0;height:100%;appearance:none;background:linear-gradient(#876d50,#876d50) center/90% 1px no-repeat;touch-action:none}
+.timerRail input::-webkit-slider-thumb{appearance:none;width:.46cqw;height:.77cqw;background:#edca92;border-radius:1px}
+.timerRail input::-moz-range-thumb{width:.46cqw;height:.77cqw;background:#edca92;border:none}
+.timerRail:focus-within,.timerRail:hover{outline:1px solid #ffce8f}
+.timerRail span{pointer-events:none;white-space:nowrap}
+.machine:after{display:none}
+.machine[aria-pressed=true]:before{content:"";position:absolute;width:3%;aspect-ratio:1;left:68%;top:70%;border-radius:50%;background:#ffbc45;box-shadow:0 0 5px 2px #ff9527}
+@media(pointer:coarse){.timerRail input{height:190%}}
+</style>
+<main><div class="scene"></div><nav><a href="campus.html">← Academic Years</a><button id="catalog">Autumn Harbors</button><button id="left" aria-label="Previous room">←</button><select id="rooms" aria-label="Choose a room"><option value="parlor">1 · Photo Gallery</option><option value="hall">2 · Gallery Hall</option><option value="eighties">3 · 1980s</option><option value="nineties">4 · 1990s</option><option value="critique">Critique Room · Optional</option></select><button id="right" aria-label="Next room">→</button></nav></main>
+<dialog aria-label="Autumn Harbors"><header><button id="sheet">▦ All prints</button><span>Autumn Harbors</span><button id="close">Close ×</button></header><div id="stage"></div><footer><button id="prev">‹ Previous</button><output aria-live="polite"></output><button id="next">Next ›</button><button id="play">Slideshow</button></footer></dialog>
+<script>
+const harbors=[["studio-harbor.webp", "Golden Harbor Wildlife Sunset"], ["studio-garden.webp", "Autumn Garden Marina Sunset"], ["studio-coast.webp", "Autumn Coastal Harbor Overlook"], ["studio-reflections.webp", "Autumn Harbor Reflections in New England"], ["studio-panorama.webp", "Autumn Marina Harbor Panorama"]]
+const q=s=>document.querySelector(s),d=q('dialog'),stage=q('#stage')
+const exhibits={"eighties": [["eighties0.webp", "Breakwater", [19.139, 33.9, 15.61, 21.679]], ["eighties1.webp", "Deckhand", [39.115, 31.562, 9.27, 24.761]], ["eighties2.webp", "Crossing the Bar", [52.811, 34.113, 14.892, 21.467]], ["eighties3.webp", "Mooring Lines", [72.249, 32.094, 9.031, 24.23]]], "nineties": [["nineties0.webp", "Rail Yards at Dusk", [16.687, 31.987, 23.026, 23.592]], ["nineties1.webp", "Light and Concrete", [43.84, 28.693, 9.45, 28.799]], ["nineties2.webp", "Front Range", [57.536, 32.625, 12.261, 22.104]]]}
+const route=['parlor','hall','eighties','nineties','critique']
+const names=['Photo Gallery','Gallery Hall','1980s · On Assignment','1990s · Denver','Critique Room']
+const loop=route.filter(id=>id!=='critique')
+function adjacent(room,n){
+ const i=loop.indexOf(room)
+ if(i<0)return n>0?loop[0]:loop.at(-1)
+ return loop[(i+n+loop.length)%loop.length]
+}
+const current=()=>route.includes(location.hash.slice(1))?location.hash.slice(1):'parlor'
+let page=current(),crit=false,photos=harbors
+let at=0,timer,sound,projector,intervalSeconds=5
+function clickSlide(){
+ try{
+ sound??=new AudioContext();sound.resume()
+ for(const delay of [0,.085]){
+ const b=sound.createBuffer(1,Math.floor(sound.sampleRate*.055),sound.sampleRate),a=b.getChannelData(0)
+ for(let i=0;i<a.length;i++)a[i]=(Math.random()-.5)*Math.exp(-7*i/a.length)*.15
+ const src=sound.createBufferSource(),f=sound.createBiquadFilter();f.type='lowpass';f.frequency.value=delay?1100:1900
+ src.buffer=b;src.connect(f).connect(sound.destination);src.start(sound.currentTime+delay)
+ }
+ }catch{}
+}
+function photo(i){
+ const img=new Image();img.src=photos[i][0];img.alt=photos[i][1];return img
+}
+function stop(){clearInterval(timer);timer=null;q('#play').textContent='Slideshow'}
+function show(n){
+ if(crit){if(d.open)d.close();projector.select(n);return}
+ at=(n+photos.length)%photos.length
+ stage.className='';stage.replaceChildren(photo(at))
+ q('output').textContent=(at+1)+' / '+photos.length+'　'+photos[at][1]
+ if(!d.open)d.showModal()
+
+}
+function play(){if(crit){if(d.open)d.close();projector.toggle();return}if(timer)return stop();show(at);timer=setInterval(()=>show(at+1),6500);q('#play').textContent='Pause'}
+function sheet(){
+ projector?.pause()
+ stop();stage.className='sheet';stage.replaceChildren();q('output').textContent=photos.length+' prints'
+ photos.forEach(([src,title],i)=>{const b=document.createElement('button');b.append(photo(i),title);b.onclick=()=>show(i);stage.append(b)})
+ if(!d.open)d.showModal()
+}
+function hit(rect,label,action,i){
+ const [x,y,w,h]=rect,b=document.createElement('button')
+ b.className='hit';b.setAttribute('aria-label',label)
+ b.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%'
+ if(i!=null)b.append(photo(i))
+ b.onclick=action;q('.scene').append(b);return b
+}
+let walking=false
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const preload=route.map(name=>{const i=new Image();i.src=name+'.webp';return i})
+function hang(room){
+ projector?.destroy();projector=null
+ const scene=q('.scene'),index=route.indexOf(room)
+ scene.replaceChildren();scene.removeAttribute('data-lighting')
+ scene.style.backgroundImage='url('+room+'.webp)'
+ window.folioStamp(room)
+ document.title=names[index]+' · The Academic Years'
+ q('#rooms').value=room
+ for(const [key,n] of [['#left',-1],['#right',1]]){
+  const target=names[route.indexOf(adjacent(room,n))]
+  q(key).title=target;q(key).setAttribute('aria-label',(n<0?'Previous room · ':'Next room · ')+target)
+ }
+ crit=room==='critique';photos=exhibits[room]||harbors;at=room==='parlor'?2:0
+ d.onclose=stop
+ const label=exhibits[room]?names[index]+' · Concept prints':'Autumn Harbors'
+ q('#catalog').textContent=exhibits[room]?'Concept prints':'Autumn Harbors'
+ d.setAttribute('aria-label',label);q('header span').textContent=label
+ function door(r,target,side){hit(r,names[route.indexOf(target)],()=>walk(target)).classList.add(side)}
+ if(crit){
+ const boxes=[[22.4,17,7.2,18.2],[30.8,19.7,6.4,14.8],[38.2,19,4.4,17.4],[43.7,20.7,5.9,13.5],[50.6,20.5,4.9,14.4]]
+ boxes.forEach((r,i)=>hit(r,photos[i][1],()=>show(i),i))
+ let auto=null
+ const slides=photos.map((_,i)=>photo(i))
+ const machine=hit([48.2,36.8,10.4,9],'Start projector',toggle)
+ // Map the entire 4:3 slide plane onto the measured corners of the screen.
+ // Source plate (1672 × 941): TL 1082,111 TR 1489,69 BR 1489,380 BL 1082,368.
+ const screen=hit([1082/16.72,69/9.41,407/16.72,305.25/9.41],'Next slide',()=>select(at+1))
+ screen.classList.add('projection')
+ scene.setAttribute('data-lighting','lit')
+ function alignScreen(){
+  const box=scene.getBoundingClientRect()
+  const w=box.width*407/1672,h=box.height*305.25/941
+  if(!w||!h)return
+  const ratio=257/311,top=42*box.height/941
+  screen.style.transform='matrix3d('+[ratio,-top/w,0,(ratio-1)/w, 0,257/305.25,0,0, 0,0,1,0, 0,top,0,1].join(',')+')'
+ }
+ const observer=new ResizeObserver(alignScreen)
+ observer.observe(scene);alignScreen()
+ machine.classList.add('machine')
+ const rail=document.createElement('div')
+ rail.className='timerRail'
+ const slider=document.createElement('input'),duration=document.createElement('span')
+ slider.type='range';slider.min='1';slider.max='8';slider.step='1';slider.value=String(intervalSeconds)
+ slider.setAttribute('aria-label','Seconds per slide')
+ function setSpeed(){
+  intervalSeconds=Number(slider.value)
+  duration.textContent=intervalSeconds+'s'
+  slider.setAttribute('aria-valuetext',intervalSeconds+(intervalSeconds===1?' second':' seconds'))
+  if(auto)schedule()
+ }
+ slider.oninput=setSpeed;setSpeed()
+ rail.append(slider,duration)
+ scene.append(rail)
+ let resume=false
+ function status(){
+  const label=auto?'Pause projector':resume?'Resume projector':'Start projector'
+  machine.setAttribute('aria-pressed',String(!!auto))
+  machine.setAttribute('aria-label',label);machine.title=label+' · Adjust seconds on the grille'
+ }
+ function pause(){if(auto)resume=true;clearInterval(auto);auto=null;status()}
+ function schedule(){
+  clearInterval(auto)
+  auto=setInterval(()=>project(at+1),intervalSeconds*1000)
+ }
+ function project(n,click=true){
+  at=(n+slides.length)%slides.length
+  screen.replaceChildren(slides[at])
+  screen.title=photos[at][1]+' · '+(at+1)+' / '+slides.length
+  screen.setAttribute('aria-label',photos[at][1]+' · Next slide')
+  if(click){
+   clickSlide()
+   if(!reduced.matches)slides[at].animate([{opacity:0},{opacity:0,offset:.22},{opacity:1}],{duration:200})
+  }
+ }
+ function select(n){pause();resume=false;status();project(n)}
+ function toggle(){
+  if(auto)return pause()
+  if(!resume)project(0)
+  resume=false;schedule();status()
+ }
+ projector={pause,select,toggle,destroy(){pause();observer.disconnect()}}
+ status();project(at,false)
+ hit([0,70,26,26],'Lightbox',sheet);hit([51,78,18,17],'Contact sheet',sheet)
+ hit([73,74,26,23],'Open portfolio',sheet)
+ door([96,10,4,52],'hall','right')
+ let dimmed=false
+ const lightSwitch=hit([93.8,31,2,5],'Dim the room',()=>{
+  dimmed=!dimmed
+  scene.setAttribute('data-lighting',dimmed?'dim':'lit')
+  lightSwitch.setAttribute('aria-label',dimmed?'Restore room lights':'Dim the room')
+ })
+
+
+ }else if(exhibits[room]){
+  photos.forEach(([,title,r],i)=>hit(r,title,()=>show(i)))
+  if(index===2){door([1,18,12,68],'hall','left');door([86,23,13,63],'nineties','right')}
+  else{door([0,16,12,65],'eighties','left');door([95,20,5,60],'parlor','right')}
+ }else{
+ const hall=room==='hall'
+ const frames=hall?[[26.96,27.48,19.82,34.15],[54.52,27.48,19.85,34.15]]:[[24.45,28.22,15.1,18.85],[43.92,28.2,15.05,18.9],[63.3,28.2,15.4,18.86]]
+ frames.forEach((r,j)=>{
+  const i=hall?j:j+2
+  const print=hit(r,photos[i][1],()=>show(i),i).firstChild
+  print.style.filter='grayscale(1) sepia(.32) brightness(.96)'
+ })
+
+ if(hall){door([1,14,12.6,76],'parlor','left');door([92.6,22,7.4,55],'eighties','right');door([85.3,36,7.3,25.5],'critique','right')}
+ else {door([0,13,11,66],'nineties','left');door([89.6,12,10.4,69],'hall','right')}
+ }
+}
+async function walk(room,remember=true){
+ if(walking||page===room)return
+ projector?.pause()
+ walking=true
+ const main=q('main'),scene=q('.scene'),forward=room===adjacent(page,1)||(room!==adjacent(page,-1)&&route.indexOf(room)>route.indexOf(page)),sign=forward?1:-1
+ const origin=page;const previous=scene.cloneNode(true)
+ previous.inert=true
+ main.classList.add('moving')
+ main.insertBefore(previous,q('nav'))
+ previous.className='depart'
+ try{
+ await preload[route.indexOf(room)].decode().catch(()=>{})
+ hang(room)
+ page=room
+ if(remember)history.pushState(null,'','#'+room)
+ await Promise.all([...scene.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})))
+ if(!reduced.matches){
+ // Keep the near doorpost in front of the new room as it passes the viewer.
+ const edge=origin==='hall'&&room==='critique'?85.3:(forward?[89.65,92.6,87,97,96]:[10,13.5,11,9.6,8])[route.indexOf(origin)]
+ previous.style.transformOrigin=edge+'% 49%'
+ previous.style.clipPath=forward?'inset(0 '+(100-edge)+'% 0 0)':'inset(0 0 0 '+edge+'%)'
+ const reveal=previous.cloneNode(true)
+ reveal.style.clipPath='none'
+ main.append(reveal)
+ reveal.animate([{opacity:1},{opacity:0}],{duration:360,fill:'forwards'}).finished.then(()=>reveal.remove())
+ const move=(x,y,s)=>'translate('+x+'%,'+y+'%) scale('+s+')'
+ const duration=1400
+ const old=previous.animate([
+ {transform:move(0,0,1),offset:0},
+ {transform:move(-sign*9,.45,1.17),offset:.27},
+ {transform:move(-sign*39,-.35,1.45),offset:.51},
+ {transform:move(-sign*104,.2,1.94),offset:1}
+ ],{duration:duration*.82,easing:'cubic-bezier(.42,0,.68,1)',fill:'forwards'})
+ const next=scene.animate([
+ {transform:move(sign*41,0,1.06),filter:'brightness(.72)',offset:0},
+ {transform:move(sign*28,.4,1.09),filter:'brightness(.86)',offset:.42},
+ {transform:move(sign*6,-.28,1.04),filter:'brightness(.98)',offset:.77},
+ {transform:move(0,0,1),filter:'brightness(1)',offset:1}
+ ],{duration,easing:'cubic-bezier(.33,0,.35,1)'})
+ await Promise.all([old.finished,next.finished])
+ }
+ }finally{
+ previous.remove();main.classList.remove('moving');walking=false
+ if(current()!==page)walk(current(),false)
+ }
+}
+hang(page)
+function step(n){return walk(adjacent(page,n))}
+q('#left').onclick=()=>step(-1)
+q('#right').onclick=()=>step(1)
+q('#rooms').onchange=e=>{walk(e.target.value);e.target.blur()}
+let touch
+q('.scene').addEventListener('touchstart',e=>{touch=!e.target.closest('.timerRail')&&e.touches.length===1?e.touches[0]:null},{passive:true})
+q('.scene').addEventListener('touchend',e=>{
+ if(!touch||walking)return
+ const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY
+ if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(dy)){if(e.cancelable)e.preventDefault();step(dx<0?1:-1)}
+ touch=null
+},{passive:false})
+
+q('#catalog').onclick=q('#sheet').onclick=sheet
+q('#close').onclick=()=>d.close()
+q('#prev').onclick=()=>show(at-1);q('#next').onclick=()=>show(at+1);q('#play').onclick=play
+document.addEventListener('keydown',e=>{
+ if(crit&&e.target===q('.machine')&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const dial=q('.timerRail input');dial.value=String(Math.min(8,Math.max(1,intervalSeconds+(e.key==='ArrowUp'?1:-1))));dial.oninput();return}
+ if(walking||e.target===q('#rooms')||e.target.type==='range')return
+ if(crit&&!d.open&&e.code==='Space'&&e.target===document.body){e.preventDefault();if(!e.repeat)projector.toggle();return}
+ if(!d.open&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();if(!e.repeat){const delta=e.key==='ArrowRight'?1:-1;if(crit)projector.select(at+delta);else step(delta)};return}
+ if(d.open){if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)}
+ else if(e.key==='Escape')location.href='campus.html'
+})
+window.onhashchange=()=>{if(d.open)d.close();walk(current(),false)}
+window.onpagehide=()=>{stop();projector?.pause()}
+document.onvisibilitychange=()=>{if(document.hidden){stop();projector?.pause()}}
+</script></html>

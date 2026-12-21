@@ -1,0 +1,59 @@
+body #travelBook[open]{position:fixed;inset:0;margin:auto;border:0;padding:0;width:min(1160px,97vw)!important;max-width:97vw!important;max-height:95dvh;height:fit-content;overflow:auto;overscroll-behavior:contain;color:#432918;background:#492313;border-radius:20px;box-shadow:0 25px 90px #000b;font:16px Georgia,serif;container-type:inline-size;text-align:left}
+#travelBook::backdrop{background:#0e0a08cc;backdrop-filter:blur(7px)}
+#travelBook .spread{display:grid;grid-template-columns:1fr 1fr;background:url(passport-book.webp) center/100% 100%;min-height:66cqw}
+#travelBook section{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:6cqw 4cqw 5cqw 6.5cqw;background:none;border:none;box-shadow:none}
+#travelBook section+section{padding-inline:4cqw 6.5cqw}
+#travelBook small,#travelBook .rule{font:bold clamp(10px,1.12cqw,14px)/1.3 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;color:#784427}
+#travelBook section>small{text-align:center}
+#travelBook h2{font:italic bold 4.4cqw/1 Georgia,serif;letter-spacing:-.055em;color:#402416;text-align:center;text-transform:none;margin:1cqw 0 1.6cqw}
+#travelBook .rule,#travelBook .folio{display:flex;justify-content:space-between;align-items:center;border-block:1px solid #75472175;padding:.6cqw 0}
+#travelBook .rule b{color:#8b3720;font-size:1.35em}
+#travelBook .folio{margin-top:auto;border-bottom:none}
+#travelBook button{display:inline-block;cursor:pointer;background:none;border:0;color:#762d1a;box-shadow:none;border-radius:3px;text-transform:none;letter-spacing:normal;min-width:0;min-height:0;padding:7px 3px;font:italic bold clamp(15px,1.65cqw,20px) Georgia}
+#travelBook button:disabled{opacity:.45;cursor:default}
+#travelBook button:hover,#travelBook a:hover strong{text-decoration:underline}
+#travelBook :focus-visible{outline:2px solid #74351e;outline-offset:2px}
+#travelBook .closeBook{position:absolute;z-index:2;right:4.8%;top:0;background:linear-gradient(90deg,#5f1410,#9c3425,#6c1b13);color:#ffe3ad;width:3.7cqw;min-width:34px;padding:1.4cqw 0 2cqw;font:25px Georgia;clip-path:polygon(0 0,100% 0,100% 100%,50% 83%,0 100%)}
+#travelBook .closeBook:focus-visible{background:#173a42}
+#travelBook :is(.worldMarks,.roomMarks){display:grid;grid-template-columns:1fr 1fr;gap:0 1cqw;flex:1;margin:1cqw 0}
+#travelBook .imprint{display:flex;gap:.6cqw;align-items:center;padding:.7cqw 0;border-bottom:1px dotted #77472765;min-width:0}
+#travelBook .imprint span{display:grid;place-items:center;flex:none;width:3.8cqw;aspect-ratio:1;border:1px dashed #78583c99;border-radius:50%;color:#947459;transform:rotate(var(--tilt));opacity:.78}
+#travelBook .ink span{color:var(--dye);border:3px double currentColor;opacity:1;mix-blend-mode:multiply}
+#travelBook .imprint svg{width:68%;height:68%;display:block}
+#travelBook .imprint strong{font:bold clamp(13px,1.4cqw,17px)/1.1 Georgia;display:block;color:#402412}
+#travelBook .imprint small{display:block;letter-spacing:.02em;font-size:clamp(9px,.94cqw,12px);margin:.25em 0;color:#72533c}
+#travelBook .ink small{color:var(--dye)}
+#travelBook em,#travelBook p{display:block;color:#614429;font:italic clamp(12px,1.22cqw,15px)/1.18 'Bradley Hand','Segoe Print',Georgia,serif;letter-spacing:0}
+#travelBook .worldMarks .imprint{flex-direction:column;text-align:center;justify-content:center;border:0;gap:.55cqw}
+#travelBook .worldMarks span{width:6.5cqw;outline:1px solid #83533757;outline-offset:3px}
+#travelBook .worldMarks .ink span{outline-color:var(--dye)}
+#travelBook .worldMarks strong{font-size:1.8cqw}
+#travelBook p{font-size:1.6cqw;text-align:center;margin:1cqw auto 2cqw;transform:rotate(-2deg)}
+#travelBook .print{display:block;background:#fff3d5;padding:1cqw;margin:auto 0;box-shadow:1px 4px 10px #51260755;transform:rotate(-2deg);text-decoration:none;color:#402416;border:1px solid #bc9759}
+#travelBook section+section .print{transform:rotate(2deg)}
+#travelBook .print img{width:100%;aspect-ratio:1.65;object-fit:cover;filter:sepia(.23)}
+#travelBook .print strong{display:block;font:bold 2.2cqw Georgia;margin:1cqw 0}
+#travelBook .print em{font-size:1.55cqw;margin-bottom:1cqw}
+#travelBook .print small{color:#155852}
+#travelBook .indexLink,#travelBook .filter,#travelBook .reset,#travelBook .confirm{font-size:clamp(14px,1.4cqw,18px);margin:1cqw auto}
+@container(max-width:800px){
+ #travelBook .spread{display:block;background:none}
+ #travelBook .spread section{padding:12cqw 10cqw 10cqw;background:url(passport-book.webp) left/200% 100%;min-height:128cqw}
+ #travelBook .spread section+section{background-position:right}
+ #travelBook h2{font-size:8cqw}
+ #travelBook .imprint span{width:8cqw}
+ #travelBook .worldMarks span{width:13cqw}
+ #travelBook .worldMarks strong,#travelBook .print em,#travelBook p{font-size:max(15px,3.6cqw)}
+ #travelBook .print strong{font-size:5cqw}
+ #travelBook .print{padding:3cqw;margin:5cqw 0}
+ #travelBook .imprint{padding:2cqw 0;gap:1.5cqw}
+ #travelBook .roomMarks{grid-template-columns:1fr 1fr}
+ #travelBook .folio{margin-top:3cqw}
+}
+@container(max-width:440px){#travelBook .roomMarks{grid-template-columns:1fr}#travelBook .roomMarks span{width:11cqw}}
+#travelBook .ledger h2{font-size:clamp(19px,3.1cqw,36px);line-height:1.1;margin:.65em 0}
+#travelBook .ledger ul{padding:0;margin:1cqw 0;list-style:none}
+#travelBook .ledger li{display:flex;gap:.6em;align-items:center;border-bottom:1px dotted #63321466;padding:.45cqw 0;font:clamp(13px,1.72cqw,21px)/1.24 Georgia;color:#624931}
+#travelBook .ledger li b{display:grid;place-items:center;width:1.6em;height:1.6em;font: bold .86em Georgia}
+#travelBook .ledger .stamped{color:#155449;font-weight:bold}
+#travelBook .ledger .stamped b{border:2px double currentColor;border-radius:50%;transform:rotate(-13deg)}

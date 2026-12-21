@@ -1,0 +1,118 @@
+*{box-sizing:border-box}
+dialog{width:min(1190px,96vw);max-width:96vw;max-height:94dvh;overscroll-behavior:contain;background:repeating-linear-gradient(2deg,#41271955 0px,transparent 2px 6px),linear-gradient(115deg,#775339,#30190e 85%);border:3px solid #9c7446;padding:clamp(12px,2vw,32px);color:#fff2d2;border-radius:16px;font:16px system-ui;box-shadow:0 18px 70px #000}
+dialog::backdrop{background:#030a12e8;backdrop-filter:blur(6px)}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1,h2{margin:4px 0;font:italic bold clamp(26px,3vw,42px) Georgia}
+small,footer{font:bold 12px monospace;text-transform:uppercase;letter-spacing:.1em}
+button{font:600 15px system-ui;cursor:pointer;background:#172534;border:1px solid #a38961;color:#fff3ce;border-radius:6px;padding:10px 15px}
+.exit{border-radius:50%;font:26px Arial;padding:7px 15px}
+button:hover,button:focus-visible,a:focus-visible{outline:2px solid #ffd67a;outline-offset:3px}
+button[aria-pressed=true]{background:#ffda8f;color:#112542;border-color:#ffedbd}
+nav{margin:16px 0 12px}
+nav button{flex:1;border-radius:9px 9px 1px 1px;font-size:clamp(13px,1.2vw,17px);padding:12px 4px}
+main{display:grid;grid-template-columns:2.25fr 1fr;gap:16px;align-items:start}
+section,aside{box-shadow:0 7px 15px #110900ba}
+section{background:radial-gradient(ellipse at 60% 40%,#0b5591,#042653);border:1px solid #84cdec;padding:8px;color:#caedff}
+.ruler{height:22px;background:repeating-linear-gradient(90deg,#5d3514 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#653b15 0 1px,transparent 1px 8px) bottom/100% 42% no-repeat,linear-gradient(#e3b86f,#ffdc96);margin-bottom:8px}
+.plan{position:relative;container-type:inline-size;transform-origin:top}
+.plan>svg{width:100%;display:block;pointer-events:none}
+.plan button{position:absolute;transform:translate(-50%,-50%);padding:0;border-radius:50%;width:clamp(32px,6.8cqw,52px);aspect-ratio:1;font:700 clamp(12px,2.4cqw,20px) monospace;border:2px solid #fed583}
+.plan span{position:absolute;top:120%;left:50%;transform:translateX(-50%);font:bold clamp(9px,1.85cqw,15px) monospace;color:#fff1bf;text-transform:uppercase}
+.zoom{cursor:crosshair;touch-action:none}
+footer{padding:6px;text-align:right}
+aside{background:linear-gradient(113deg,#fff7da,#e7d8b0);color:#142e43;padding:clamp(16px,2vw,28px);transform:rotate(.6deg)}
+aside small{color:#923d23}
+h2{font-size:clamp(23px,2.1vw,32px);margin-top:12px}
+p{line-height:1.5}
+a{color:inherit;display:block;text-align:center;font-weight:700}
+.file{background:#103754;color:#fff8df;text-decoration:none;padding:5px}
+img{width:100%;aspect-ratio:1.9;object-fit:contain;background:#071c31}
+b{display:block;padding:8px}
+.record{margin-top:16px;font-size:14px}
+@media(max-width:820px){main{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}nav button{padding:7px 2px}aside{transform:none}footer{font-size:10px;letter-spacing:0}small{font-size:10px}aside img{max-height:180px}.plan span{font-size:8px}}
+
+/* Walnut drafting bench */
+dialog::backdrop{background:radial-gradient(ellipse,#203039ef,#020509fa)}
+dialog{
+ background:
+ radial-gradient(ellipse at 54% 0%,#ffce7940,transparent 54%),
+ repeating-linear-gradient(0deg,#14080380 0 1px,#ffcd7d24 2px,transparent 3px 106px),
+ repeating-linear-gradient(178deg,#1c0c0544 0,transparent 2px 7px,#ffc27910 8px 9px,transparent 11px 17px),
+ linear-gradient(112deg,#30180e,#784225 36%,#47210f 87%,#23120a);
+ border:1px solid #c59056;border-radius:12px;
+ box-shadow:inset 0 0 0 4px #271309,inset 0 0 0 5px #ae7843,inset 0 0 38px #110703,0 9px #241209,0 24px 74px #000;
+}
+header{position:relative;min-height:72px;text-shadow:0 2px 4px #130901}
+header small{color:#ffda95}
+header div{z-index:1}
+.lamp{position:absolute;right:10%;width:34%;max-width:330px;bottom:0;background:none;border:none;padding:0;filter:drop-shadow(3px 6px 4px #140900aa)}
+.lamp svg{display:block;width:100%;overflow:visible}
+.bulb{fill:#fffce1;filter:drop-shadow(0 0 5px #fff4aa) drop-shadow(0 2px 10px #ffae40)}
+.dim .bulb{fill:#bda378;filter:none}
+dialog::after{content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse 36% 76% at 66% 12%,#ffcf773b,transparent 88%);transition:opacity .45s}
+.dim::after{opacity:0}
+nav{margin:12px 0 20px;padding:5px;background:#190d08;border-radius:7px;box-shadow:0 1px #e3a86d77,inset 0 2px 4px #000}
+nav button,.exit,.lens{border-radius:5px;background:linear-gradient(#284044,#0e2228);box-shadow:inset 0 1px #ffffff26,0 3px 4px #0007}
+.exit{border-radius:50%}
+nav button[aria-pressed=true],.lens[aria-pressed=true]{background:linear-gradient(#ffe7a9,#db9e4c);box-shadow:inset 0 1px #fff9c0,0 0 10px #ffa93555}
+section{position:relative;box-shadow:0 0 0 4px #ecdcb7,0 0 0 6px #49301e,3px 12px 17px #100903bd;background:radial-gradient(ellipse at 64% 5%,#1567a0,#053469 68%,#031d40)}
+.ruler{box-shadow:0 3px 5px #021327;border-radius:2px}
+aside{margin:5px 3px 15px;box-shadow:2px 3px #c4ab7e,4px 6px #edddb7,6px 16px 20px #120801aa;background:repeating-linear-gradient(#50658113 0 1px,transparent 1px 24px),linear-gradient(115deg,#fff8df,#e6d5ac)}
+aside:before{content:"";position:absolute;width:25%;height:20px;left:37.5%;top:-9px;border-radius:4px;background:linear-gradient(#674121,#ffe6a2 20%,#be8742 42%,#724820 78%,#fdd997);box-shadow:0 3px 4px #44230980}
+aside:after{content:"";display:block;width:76%;margin:24px auto -7px;height:11px;transform:rotate(-4deg);background:linear-gradient(90deg,#292022 3%,#e1b77f 3% 11%,transparent 11% 87%,#ba9252 87% 89%,#302927 89% 96%,#dcab5a 96%),linear-gradient(#ffd075 30%,#d48815 30% 70%,#915012 70%);clip-path:polygon(0 50%,11% 0,100% 0,100% 100%,11% 100%)}
+@media(max-width:820px){.lamp{width:28%;right:54px;bottom:5px}.lamp svg{min-height:44px}header small{display:block;max-width:155px}header h1{font-size:clamp(18px,4.8vw,26px)}nav{gap:4px}main{gap:25px}}
+@media(max-width:480px){.lamp{width:48px;overflow:hidden}.lamp svg{width:96px}header small{max-width:130px}}
+.lamp[aria-pressed]{background:none;border:none}
+
+/* Keep the studio fixed behind the loose sheets. */
+dialog::backdrop{background:#071319 url("drafting-studio.webp") center/100% 100% no-repeat;backdrop-filter:none}
+dialog{background:none;border:none;box-shadow:none;width:min(72vw,1110px);max-width:100vw;max-height:98dvh;padding:16px 20px 32px;right:6vw;top:6vh;border-radius:0}
+dialog:after{display:none}
+dialog:before{content:"";position:fixed;inset:0;pointer-events:none;background:url("drafting-studio.webp") 0 0/100vw 100vh no-repeat;clip-path:polygon(3.89% 8%,5.76% 8%,5.76% 18%,3.89% 18%);z-index:-1}
+@media(prefers-reduced-motion:no-preference){dialog[open]:not(.still):before{animation:moonrise 42s ease-in-out infinite alternate}}
+@keyframes moonrise{to{background-position:0 -.58vh}}
+header{min-height:64px}
+h1{font-size:clamp(28px,3vw,44px)}
+.lamp{width:42px;right:66px;bottom:12px;height:42px;border-radius:50%;background:#091616aa}
+.lamp svg{display:none}
+.lamp:before{content:"☼";color:#ffe8ae;text-shadow:0 0 14px orange;font:34px/1 Georgia}
+.dim .lamp:before{color:#a7b9c3;text-shadow:none}
+dialog.dim::backdrop{background-color:#94a3b5;background-blend-mode:multiply}
+.dim:before{filter:brightness(.64)}
+nav{background:none;padding:0;box-shadow:none;margin:12px 0 6px;gap:5px}
+nav button{border-radius:9px 9px 0 0;box-shadow:0 3px 6px #0009;padding:10px 4px;font-size:clamp(13px,1.1vw,16px)}
+main{gap:3%;grid-template-columns:2fr 1fr}
+section{transform:rotate(-.65deg);transform-origin:top right;box-shadow:0 0 0 3px #d3dbc8,0 5px 0 #b9ad92,0 14px 16px #000a}
+aside{transform:rotate(1.3deg);padding:clamp(15px,1.25vw,22px)}
+h2{font-size:clamp(22px,1.85vw,30px)}
+p{font-size:15px;line-height:1.4;margin:10px 0 14px}
+section,aside{transition:filter .4s}
+.dim section,.dim aside{filter:brightness(.8)}
+@media(max-width:1100px){dialog{width:86vw;right:0;top:0}}
+@media(max-height:820px){dialog{top:0}header{min-height:52px}h1{font-size:30px}nav{margin-top:6px}aside:after{margin-top:15px}}
+@media(max-width:820px){dialog{width:98vw;padding:12px 16px 28px}main{grid-template-columns:1fr;gap:25px}section,aside{transform:none}nav button{font-size:12px;padding:8px 1px;border-radius:4px}nav{margin-bottom:14px}h1{font-size:clamp(18px,5vw,30px)}.lamp{right:50px;bottom:4px}dialog::backdrop{background-size:cover;background-position:right center}dialog:before{display:none}}
+@media(min-width:1101px){dialog{top:0;bottom:0;margin:auto auto 2vh;max-height:96dvh}main{align-items:end}aside{margin-bottom:5px}}
+
+dialog{inset:0;margin:auto}
+@media(min-width:1101px){dialog{top:5dvh;bottom:auto;margin:0 auto;max-height:91dvh;width:min(69vw,1110px)}}
+header .lamp{right:3px;bottom:6px;width:46px;height:46px;touch-action:none;user-select:none;-webkit-touch-callout:none}
+header .lamp svg{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;transform:rotate(-90deg);pointer-events:none;fill:none;stroke:#ffe2a1;stroke-width:2;stroke-dasharray:100;stroke-dashoffset:100}
+.lamp.holding circle{animation:leaveDesk 2s linear forwards}
+@keyframes leaveDesk{to{stroke-dashoffset:0}}
+@media(min-width:821px){
+ dialog:after{content:"";display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;transform-origin:5% 13%;background:conic-gradient(from 90deg at 5% 13%,transparent 5deg,#9aeaff33 12deg,transparent 15deg,#99edff4d 20deg,transparent 27deg,#88e2ff35 32deg,transparent 39deg,#98ecff29 44deg,transparent 53deg);mask-image:radial-gradient(ellipse 43% 56% at 5% 13%,transparent 5%,black 21%,transparent 95%);opacity:.48}
+ .dim:after{opacity:.32}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]:not(.still):after{animation:windowLight 8s ease-in-out infinite alternate}
+ @keyframes windowLight{0%{opacity:.32;transform:rotate(-1deg)}40%{opacity:.82}65%{opacity:.52}100%{opacity:.92;transform:rotate(2deg)}}
+}
+@media(prefers-reduced-motion:reduce){.lamp.holding circle{animation:none;stroke-dashoffset:0}}
+.at-door .doorLight{opacity:.55;filter:drop-shadow(0 0 6px #ffc15e)}
+@media(prefers-reduced-motion:no-preference){
+ dialog:not(.still) .at-door .doorLight{animation:doorway 1.6s ease-in forwards}
+ @keyframes doorway{from{opacity:.1}70%{opacity:.58}to{opacity:1;fill:#fff5d5}}
+}
+footer .paint{margin-right:auto;padding:6px;color:#ffda92;background:transparent;border:0;cursor:pointer}footer .paint:hover{filter:drop-shadow(0 0 5px gold)}
+
+footer .paint[hidden]{display:none}

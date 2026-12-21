@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+dialog{margin:auto;padding:0;border:0;color:#ffebc3;font-family:Georgia,serif}
+button{appearance:none;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid #fff1a8;outline-offset:3px}
+#hall{width:100vw;height:100dvh;max-width:none;max-height:none;background:radial-gradient(#462619,#100906 78%);overflow:hidden}
+#hall::backdrop{background:#100906}
+#hall[open]{display:grid;place-items:center}
+#gallery{position:relative;width:min(100vw,177.68dvh);aspect-ratio:1672/941;background:url(agora.webp) center/100% 100%;container-type:inline-size}
+.statue{position:absolute;top:23%;height:51%;width:13.3%;transform:translateX(-50%);border-radius:45% 45% 8% 8%;text-shadow:0 1px 3px black}
+.statue span{position:absolute;top:92.4%;left:50%;transform:translate(-50%,-50%);font:bold 1.13cqw Georgia;letter-spacing:.018em;color:#eec687}
+.statue:is(:hover,:focus-visible){background:radial-gradient(ellipse at 50% 36%,#ffdc8538,transparent 68%)}
+.statue:is(:hover,:focus-visible) span,.visited span{color:#fff8cc;text-shadow:0 0 9px #ffb637}
+#back{position:absolute;bottom:3vh;left:3vw;font:italic clamp(14px,1.35vw,22px) Georgia;text-shadow:0 2px 4px black;background:#23130bb8;border:1px solid #d9a66288;border-radius:40px;padding:9px 17px}
+#back:hover{background:#432616}
+.fire,.sun{position:absolute;pointer-events:none;mix-blend-mode:screen}
+.fire{left:-2.5%;top:25%;width:10%;height:21%;background:radial-gradient(ellipse,#fff990cc,#ff732552 30%,transparent 70%);animation:flicker 1.8s infinite alternate}
+.east{left:92.5%;animation-delay:-1.2s;animation-duration:2.3s}
+.sun{inset:0;background:radial-gradient(circle at 57% 23%,#fffbd1aa,transparent 11%),linear-gradient(123deg,transparent 46%,#ffd58224 49%,transparent 51%);animation:ray 7s infinite alternate}
+@keyframes flicker{0%,43%,68%,91%{opacity:.3;transform:scale(.84)}15%,50%,77%,100%{opacity:.9;transform:scale(1.14)}}
+@keyframes ray{to{opacity:.18}}
+.still :is(.fire,.sun){animation:none}
+#talk{width:min(690px,94vw);max-height:89dvh;background:linear-gradient(110deg,#352215,#180e0b);border:4px double #cca263;box-shadow:0 20px 80px #000a;border-radius:6px}
+#talk::backdrop{background:#130c07b8;backdrop-filter:blur(4px)}
+#close{position:absolute;right:5px;top:3px;font-size:26px;width:42px;height:42px;z-index:2}
+#portrait{float:left;width:26%;aspect-ratio:.65;background:url(agora.webp) no-repeat;background-size:714.2857% auto;mask-image:linear-gradient(black 57%,transparent);pointer-events:none}
+#page{margin-left:26%;padding:42px 6% 40px 4%}
+small{font:600 11px monospace;color:#d3ac70;text-transform:uppercase;letter-spacing:.15em}
+h2{font:italic bold clamp(32px,4vw,48px) Georgia;margin:8px 0 12px}
+p{font:clamp(19px,2vw,24px)/1.35 Georgia;margin:0 0 22px}
+blockquote{border-left:2px solid #af864c;margin:18px 0;padding-left:14px;font:italic 17px/1.4 Georgia;color:#e3caa6}
+#lines button{display:block;width:100%;margin-top:10px;text-align:left;padding:12px 14px;border:1px solid #aa895766;border-radius:4px;font:16px/1.35 Georgia}
+#lines button:is(:hover,:focus-visible){background:#efbd7426;border-color:#dfb26b}
+@media(max-width:600px){
+ #portrait{width:24%;margin-right:14px}
+ #page{margin:0;padding:36px 18px 20px}
+ #lines{clear:both}
+ .statue span{font-size:1.25cqw}
+}

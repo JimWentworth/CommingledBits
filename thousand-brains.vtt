@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00.520 --> 00:02.159
+Welcome  to  this  video  on  a
+
+00:02.159 --> 00:04.240
+thousand  brains,  reverse  engineering
+
+00:04.240 --> 00:06.200
+intelligence,  exploring  the  journey
+
+00:06.200 --> 00:07.680
+from  biological  tissue  to  the
+
+00:07.680 --> 00:09.280
+future  of  AI  and  medicine.
+
+00:09.281 --> 00:11.041
+Your  brain  can  be  thought  of  as
+
+00:11.041 --> 00:13.200
+having  two  major  parts.  The  new
+
+00:13.200 --> 00:15.761
+brain  or  neocortex  accounts  for
+
+00:15.761 --> 00:18.281
+70%  of  total  brain  volume  and  is
+
+00:18.281 --> 00:20.121
+the  soul  organ  of  intelligence.
+
+00:20.121 --> 00:22.121
+The  old  brain  is  responsible  for
+
+00:22.121 --> 00:24.281
+primitive  survival,  breathing  and
+
+00:24.281 --> 00:25.121
+reflexes.
+
+00:25.642 --> 00:27.042
+A  breakthrough  idea  is  that  the
+
+00:27.042 --> 00:29.522
+neocortex  achieved  its  size  not  by
+
+00:29.522 --> 00:31.562
+inventing  new  structures,  but  by
+
+00:31.562 --> 00:33.041
+making  copies  of  a  single
+
+00:33.041 --> 00:35.282
+fundamental  circuit.  This  universal
+
+00:35.282 --> 00:37.002
+algorithm  is  replicated  across
+
+00:37.002 --> 00:39.721
+about  150,000  identical  cortical
+
+00:39.721 --> 00:41.362
+columns  in  the  human  brain,
+
+00:41.362 --> 00:44.082
+handling  vision,  touch,  language,
+
+00:44.082 --> 00:45.242
+and  high  level  thought.
+
+00:45.563 --> 00:47.402
+The  brain  constantly  predicts  what
+
+00:47.402 --> 00:49.323
+it  will  sense  next.  When  distal
+
+00:49.323 --> 00:51.243
+synapses  detect  a  pattern,  they
+
+00:51.243 --> 00:53.483
+create  a  dendrite  spike,  priming
+
+00:53.483 --> 00:55.403
+the  neuronte  fire  earlier,  similar
+
+00:55.403 --> 00:56.483
+to  a  runner  waiting  for  the
+
+00:56.483 --> 00:57.243
+starting  gun.
+
+00:57.684 --> 00:59.284
+To  predict  sensory  input,  the
+
+00:59.284 --> 01:01.603
+brain  uses  reference  frames  and
+
+01:01.603 --> 01:03.643
+invisible  3D  grid  attached  to
+
+01:03.643 --> 01:06.044
+objects.  Cortical  grid  cells  and
+
+01:06.044 --> 01:08.124
+place  cells  help  organize  knowledge
+
+01:08.124 --> 01:10.124
+from  physical  objects  to  abstract
+
+01:10.124 --> 01:11.883
+concepts  using  these  reference
+
+01:11.883 --> 01:12.484
+frames.
+
+01:12.844 --> 01:14.685
+A  static  brain  learns  nothing.  The
+
+01:14.685 --> 01:16.565
+neocortex  learns  through  sensory
+
+01:16.565 --> 01:18.125
+motor  learning,  observing  how
+
+01:18.125 --> 01:20.364
+sensory  inputs  change  as  we  move.
+
+01:20.364 --> 01:21.725
+Abstract  thought  works  the  same
+
+01:21.725 --> 01:23.405
+way.  Thinking  is  mentally  moving
+
+01:23.405 --> 01:24.685
+through  a  conceptual  reference
+
+01:24.685 --> 01:26.165
+frame  to  recall  knowledge.
+
+01:26.686 --> 01:28.766
+The  traditional  50-year-old  theory
+
+01:28.766 --> 01:30.166
+of  perception  assumes  a  strict
+
+01:30.166 --> 01:32.485
+hierarchy,  processing  sensory  input
+
+01:32.485 --> 01:34.566
+step  by  step.  This  model  fails
+
+01:34.566 --> 01:36.086
+because  it  ignores  constant  eye
+
+01:36.086 --> 01:37.845
+movements  and  cannot  explain  why
+
+01:37.845 --> 01:39.166
+low  level  brain  regions  are  the
+
+01:39.166 --> 01:39.806
+largest.
+
+01:39.967 --> 01:41.447
+The  paradigm  shift  known  as  a
+
+01:41.447 --> 01:43.567
+thousand  brains,  posit  that  there
+
+01:43.567 --> 01:45.767
+is  no  single  model  of  an  object.
+
+01:45.767 --> 01:47.407
+Knowledge  is  distributed  across
+
+01:47.407 --> 01:49.406
+thousands  of  complementary  models.
+
+01:49.406 --> 01:50.847
+Every  cortical  column  is  a
+
+01:50.847 --> 01:52.526
+complete  sensory  motor  system
+
+01:52.526 --> 01:54.127
+capable  of  learning  on  its  own.
+
+01:54.448 --> 01:56.287
+The  binding  problem  is  solved  via
+
+01:56.287 --> 01:58.407
+consensus.  Columns  broadcast  their
+
+01:58.407 --> 02:00.248
+guesses  based  on  local  sensory
+
+02:00.248 --> 02:01.967
+input.  The  network  eliminates
+
+02:01.967 --> 02:04.048
+mismatches  until  a  stable  consensus
+
+02:04.048 --> 02:06.088
+is  reached.  Only  the  winning  vote
+
+02:06.088 --> 02:07.808
+reaches  our  conscious  perception.
+
+02:08.329 --> 02:09.648
+Deep  learning  relies  on
+
+02:09.648 --> 02:11.728
+hierarchical  flowcharts  and  static
+
+02:11.728 --> 02:13.889
+2D  pattern  matching,  struggling  to
+
+02:13.889 --> 02:15.929
+generalize  outside  its  training.
+
+02:15.929 --> 02:18.328
+Neocortical  intelligence  by  contrast
+
+02:18.328 --> 02:20.568
+uses  map-like  reference  frames  and
+
+02:20.568 --> 02:22.169
+active  sensory  motor  learning,
+
+02:22.169 --> 02:23.928
+allowing  for  rapid  generalization
+
+02:23.928 --> 02:24.969
+across  domains.
+
+02:25.450 --> 02:27.129
+The  thousand  brains  project  is  a
+
+02:27.129 --> 02:29.090
+non-profit  initiative  translating
+
+02:29.090 --> 02:31.329
+cortical  biology  into  code.  Its
+
+02:31.329 --> 02:33.210
+goal  is  to  integrate  sensory  motor
+
+02:33.210 --> 02:35.130
+learning,  reference  frames  and
+
+02:35.130 --> 02:37.210
+modularity.  The  Monty  framework  is
+
+02:37.210 --> 02:39.050
+an  open-source  architecture  designed
+
+02:39.050 --> 02:41.329
+to  revolutionize  AI  and  robotics
+
+02:41.329 --> 02:42.650
+by  moving  beyond  the  classic
+
+02:42.650 --> 02:43.930
+neural  network  hierarchy.
+
+02:44.451 --> 02:45.971
+The  bottle  neck  in  brain  medicine
+
+02:45.971 --> 02:47.650
+is  that  most  human  brain  tissue
+
+02:47.650 --> 02:49.611
+samples  are  locked  in  silos,
+
+02:49.611 --> 02:51.091
+unavailable  for  computational
+
+02:51.091 --> 02:53.490
+analysis.  This  forces  researchers
+
+02:53.490 --> 02:55.730
+to  rely  on  disconnected  biomarkers,
+
+02:55.730 --> 02:57.490
+severely  slowing  the  discovery  of
+
+02:57.490 --> 02:58.810
+cross  disease  patterns  for
+
+02:58.810 --> 03:00.130
+conditions  like  alzheimers  and
+
+03:00.130 --> 03:00.891
+parkinsons.
+
+03:01.412 --> 03:02.972
+Path  and  D  is  a  groundbreaking
+
+03:02.972 --> 03:04.811
+digital  brain  banking  platform  that
+
+03:04.811 --> 03:06.852
+digitizes  thousands  of  brain  tissue
+
+03:06.852 --> 03:08.852
+cases  into  ultra  high  resolution
+
+03:08.852 --> 03:10.812
+AI  ready  formats.  This  moves
+
+03:10.812 --> 03:12.852
+beyond  silo  diseases  to  identify
+
+03:12.852 --> 03:14.852
+cross  disease  patterns,  unlocking  a
+
+03:14.852 --> 03:16.652
+new  era  of  precision  brain  health.
+
+03:17.173 --> 03:19.613
+Humanity  faces  a  choice.  Be  driven
+
+03:19.613 --> 03:21.093
+by  the  old  brains  primitive
+
+03:21.093 --> 03:23.173
+survival  instincts  or  embrace  the
+
+03:23.173 --> 03:24.572
+new  brains  intelligence  and
+
+03:24.572 --> 03:26.733
+knowledge.  Our  long-term  survival
+
+03:26.733 --> 03:28.412
+depends  on  letting  intelligence  and
+
+03:28.412 --> 03:30.253
+knowledge  define  our  future.
+
+03:30.574 --> 03:31.894
+You  can  explore  the  theory  by
+
+03:31.894 --> 03:33.734
+reading  a  thousand  brains,  a  new
+
+03:33.734 --> 03:35.854
+theory  of  intelligence.  Participate
+
+03:35.854 --> 03:37.974
+in  the  AI  project  with  the  open
+
+03:37.974 --> 03:39.933
+source  Monty  framework.  Support  the
+
+03:39.933 --> 03:41.454
+medical  project  by  advancing
+
+03:41.454 --> 03:43.254
+digital  neuropatology  with  path  and
+
+03:43.254 --> 03:43.654
+D.

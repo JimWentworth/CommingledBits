@@ -1,0 +1,105 @@
+.grid .panel:first-child h2[role=button]{cursor:pointer;touch-action:manipulation;user-select:none}
+.grid .panel:first-child h2:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+body:not(.jungle) .wind .sky canvas.canopyAir{display:none!important}
+#eraJump.trail:not([hidden]){background:linear-gradient(#10271594,#041c10dd),url(jungle.webp) center/cover;color:#fff2bd}
+#eraJump.trail b{color:#ffd188;text-shadow:0 4px 10px #10210e}
+body.jungle{
+ --mint:#d1eca1;--gold:#ffcc70;
+ --canvas:repeating-linear-gradient(90deg,#ffd38309 0 1px,transparent 1px 4px),linear-gradient(140deg,#314e32,#102e22 75%);
+ --rim:inset 0 2px #fff8cd36,inset 0 -4px #10170f70,0 4px 12px #02190bcc;
+ --leather:linear-gradient(#ab592e,#67321b);
+ background:radial-gradient(ellipse at top,#3b5736,#0d291d 60%,#071b15);color:#fff3cd
+}
+body.jungle:before,body.jungle:after,body.jungle header:before,body.jungle .wind .sky>:not(.canopyAir),body.jungle .wind .taxi,body.jungle .wind:before,body.jungle .wind:after,body.jungle .plot:after{display:none!important}
+body.jungle header .logo{font:bold 25px Georgia,serif;letter-spacing:1px;color:#fff0bf;white-space:nowrap;text-shadow:0 2px #051d10}
+body.jungle header .logo em{color:#ffa450}
+body.jungle header :is(#clock,#hudSwitch,#motion,#launchTime),body.jungle #flightMenu,body.jungle #chatTotal{background:var(--canvas);border:1px solid #ac945e;border-radius:12px;color:#ffedbb;box-shadow:var(--rim)}
+body.jungle #flightMenu{outline:1px dashed #d9bf8077;outline-offset:-5px}
+body.jungle #flightMenu button,body.jungle #flightMenu .controls button,body.jungle #flightMenu button svg{color:#fff2ce}
+body.jungle #flightMenu button:is(.on,:hover),body.jungle #flightMenu .controls button:is(.on,:hover),body.jungle .cabin .channels a,body.jungle #timeView .steering #flyNow,body.jungle .wind :is(#report,#portal) .brief{background:linear-gradient(#ffce77,#fa8c40);color:#2b1c0c;border-radius:9px;box-shadow:var(--rim);text-shadow:none}
+body.jungle #flightMenu :is(button.on,button:hover) svg{color:#2b1c0c}
+body.jungle:not(.hud) .cabin .wind:not(:has(dialog[open])){height:clamp(350px,32vw,650px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0}
+body.jungle .cabin .wind .sky{inset:0 calc(50% - 50vw) -38px;z-index:-2;overflow:hidden;background:linear-gradient(0deg,#0d291d,transparent 16%),linear-gradient(90deg,#001709a6,transparent 49%),url(jeep.webp) center/cover no-repeat!important}
+body.jungle .cabin .wind .sky canvas.canopyAir{display:block!important;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:fill}
+body.jungle.hud .cabin .wind .sky{inset:0;background:linear-gradient(#0b210b52,transparent 55%,#061e1388),url(jungle.webp) center/cover!important;box-shadow:inset 0 0 69px #071c10}
+body.jungle:not(.hud) .cabin .wind h1,body.jungle:not(.hud) .cabin .wind h1 em{font:900 clamp(46px,5.7vw,105px)/.95 Georgia,serif;color:#fff1c4;text-shadow:0 4px 12px #031609;letter-spacing:-.045em}
+body.jungle:not(.hud) .cabin .wind h1 em{color:#ffb34e;font-style:italic}
+body.jungle .wind .signal,body.jungle #flightDay{color:#fff2bc;text-shadow:0 2px 5px #001705}
+body.jungle.hud .cabin .wind h1,body.jungle.hud .cabin .wind h1 em{background:#0c251ad9;color:#ffde8e;border-color:#eeb663;text-shadow:none}
+body.jungle .cabin :is(.stat,.panel){background:var(--leather);border:2px solid #b3834e;border-radius:17px;box-shadow:var(--rim);color:#fff0c2}
+body.jungle .cabin :is(.stat,.panel):before{background:var(--canvas);border-radius:12px;border:1px dashed #ddbe7899;box-shadow:inset 0 0 12px #021a0c}
+body.jungle.hud .cabin :is(.stat,.panel){background:#0b2619cd;border-color:#dbb56f;backdrop-filter:blur(5px)}
+body.jungle.hud .cabin .stat:before{background:none;box-shadow:none;border:0}
+body.jungle .cabin .stat strong,body.jungle .cabin .panel h2{color:#ffdf99;font-family:Georgia,serif;text-shadow:0 2px 4px #081b0b}
+body.jungle :is(.cabin .panel,.driftHead) h2:before{content:'✥';color:#fb9946}
+body.jungle .cabin .stat small,body.jungle .panel p{color:#fff2cf}
+body.jungle .cabin :is(.receiver,.legend button,.panel select),body.jungle .wind :is(#portal,#report)[open],body.jungle #inspectTime[open]{background:#0b251cef;border-color:#be9655;color:#ffefc3;box-shadow:var(--rim)}
+body.jungle.hud .wind :is(#portal,#report)[open]{background:#0b251bbb;backdrop-filter:blur(5px)}
+body.jungle .cabin :is(.plot,.radarScreen){background:linear-gradient(#072514b3,#041e13e0),url(jungle.webp) center/cover;border-color:#987244}
+body.jungle .cabin .plot:before{background:repeating-linear-gradient(0deg,transparent 0 19.6%,#ffeeae40 19.6% 20%)}
+body.jungle .plot button .bar{background:repeating-linear-gradient(#c0e373 0 11px,#426133 11px 14px);box-shadow:0 0 9px #bde68255}
+body.jungle .plot button:last-of-type .bar{background:#ff9c46}
+body.jungle .cabin .radarFace{background:repeating-radial-gradient(circle,#fff6bd55 0 1px,transparent 2px 22%),radial-gradient(#345832ce,#102519eb);border-color:#dabe72}
+body.jungle .cabin :is(.radarFace,.ring){box-shadow:0 0 0 5px #47311b,0 0 0 9px #dca95e,0 0 0 12px #412713}
+body.jungle .radarFace .sweep{background:conic-gradient(transparent 260deg,#efba4f22 300deg,#ffcb5588 350deg,#ffe6a8)}
+body.jungle .wind #portal .orbit .planet{background:radial-gradient(circle,#14291d 60%,transparent 61%),repeating-conic-gradient(#f5db98 0 2deg,#273b24 2deg 10deg);border:4px solid #ba884c;box-shadow:0 3px 8px #051609;border-radius:50%}
+body.jungle .wind #portal .orbit .planet:before{content:'';display:block;position:absolute;inset:12%;background:linear-gradient(var(--hue) 50%,#f6dca0 50%);clip-path:polygon(50% 0,64% 50%,50% 100%,36% 50%);transform:rotate(var(--tilt));border:none;width:auto;height:auto}
+body.jungle .wind #portal .planet:after,body.jungle .wind #portal .orbit:before{display:none}
+body.jungle .wind #portal .chosen b,body.jungle .wind dialog h2{color:#ffcd76}
+body.jungle #timeView .skyline{background:#081b11}
+body.jungle #timeView .cityscape{background:url(jungle.webp) center/cover;transform-origin:48% 62%}
+body.jungle #timeView .windscreen{clip-path:none}
+body.jungle #timeView .windscreen canvas:not(#avenue){display:none}
+body.jungle #timeView .windscreen:after{background:linear-gradient(#061811bf,transparent 33% 62%,#08180fdf);box-shadow:inset 0 0 68px #041709}
+body.jungle #timeView .timeCard{background:var(--canvas);border:2px solid #e8cb88;border-radius:12px;color:#fff2ca}
+body.jungle #timeView .timeCard.nearest{border-color:#ffad54;box-shadow:0 0 19px #ffbf517c}
+body.jungle #timeView :is(.flightHead h1,.portal strong,small){color:#ffdf98;text-shadow:0 2px 6px #081709}
+body.jungle #timeView :is(#throttle,#odometer){background:radial-gradient(#152b1df5 0 61%,#da9e4c 63% 66%,#291b10 67%)}
+body.jungle #drift{--light:#ffcb72;--ink:#102b1c;--rimline:#af844e;--curve:12px}
+@media(max-width:1080px){body.jungle:not(.hud) .cabin .wind .sky{background-position:center,center,92% center!important}}
+@media(max-width:710px){
+ body.jungle:not(.hud) .cabin .wind:not(:has(dialog[open])){height:415px;justify-content:flex-start;padding-top:18px}
+ body.jungle:not(.hud) .cabin .wind .sky{background:linear-gradient(#102919 0% 31%,transparent 55% 88%,#0d291d),url(jeep.webp) 96% bottom/auto 63% no-repeat!important}
+ body.jungle:not(.hud) .cabin .wind h1{margin:10px 0;max-width:100%}
+ body.jungle header .logo{font-size:19px}
+}
+
+/* The glass sits behind the instruments and leaves open dialogs at full height. */
+body.jungle.hud .cabin .wind{min-height:clamp(520px,48vw,760px)}
+body.jungle.hud .cabin .wind .sky::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:url(windshield.svg) center/100% 100% no-repeat
+}
+body.jungle.hud .cabin .wind .sky{
+ clip-path:polygon(3.7% 0,96.3% 0,100% 92%,100% 100%,0 100%,0 92%);
+ background-color:#102218
+}
+body.jungle.hud .cabin .wind:not(:has(dialog[open]))>#flightMenu{bottom:6%;width:91%}
+@media(max-width:790px){
+ body.jungle.hud .cabin .wind{min-height:clamp(435px,66vw,520px)}
+ body.jungle.hud .cabin .wind:not(:has(dialog[open]))>#flightMenu{width:94%}
+}
+#toucanTasks{display:none}
+body.jungle:not(.hud):not(.inTime) .wind:not(:has(dialog[open])) #toucanTasks{display:block;position:absolute;z-index:5;transform:translate(-50%,-50%);background:none;padding:0;box-shadow:none;border:none;border-radius:50%;cursor:pointer}
+#toucanTasks:is(:hover,:focus-visible){outline:2px dotted #ffda82;outline-offset:2px;filter:drop-shadow(0 0 5px gold)}
+dialog#trailList{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(460px,92vw);height:fit-content;max-height:88dvh;overflow:auto;background:linear-gradient(140deg,#214837f7,#081f19fa);border:1px solid #daba77;border-radius:25px;padding:26px;color:#fff4ce;font:16px/1.4 system-ui;box-shadow:0 22px 70px #0009;text-align:left}
+#trailList::backdrop{background:#0217088c;backdrop-filter:blur(3px)}
+#trailList button{float:right;font:26px/1 system-ui;background:none;border:1px solid #ffffff50;color:inherit;padding:4px 10px;border-radius:50%;cursor:pointer}
+#trailList small,#trailList footer{font: bold 12px monospace;letter-spacing:1px;color:#ffcf79}
+#trailList h2{margin:8px 0 15px;color:inherit;font: bold 32px Georgia}
+#trailList section{padding:15px 0;border-top:1px solid #cce6bd40}
+#trailList label{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+#trailList input{width:21px;height:21px;margin:2px 0;flex:none;accent-color:#c7ef91}
+#trailList span span{display:block;font-size:14px;color:#d7eada;margin-top:4px}
+#trailList input:checked+span strong{text-decoration:line-through;color:#bbdfa2}
+#trailList a{display:inline-block;color:#ffcf79;margin:6px 0 0 33px;font-size:14px}
+#trailList .birdVoice{float:none;margin-top:12px;border-radius:20px;padding:7px 15px;font:600 14px system-ui;color:#ffdf99;border-color:#ffdf9966}
+#trailList section[aria-current] strong{color:#ffce72}
+#trailList .birdVoice[hidden]{display:none!important}
+body.jungle #timeView .portal:after,body.jungle #timeView .portal strong:after,body.jungle #timeView .guideRing{display:none}
+body.jungle #timeView .portal{left:auto;right:5%;top:14%;font:700 clamp(15px,2vw,35px) Georgia,serif;letter-spacing:.06em;transform-origin:90% 40%;filter:drop-shadow(2px 6px 4px #07170499)}
+body.jungle #timeView .portal:before{content:"";position:absolute;right:9%;bottom:-2em;height:44vh;width:2em;background:repeating-linear-gradient(97deg,#39280e66 0 4px,transparent 7px 15px),linear-gradient(90deg,#151c0e,#604729 38%,#92663d 60%,#282616);clip-path:polygon(0 0,100% 0,90% 69%,100% 94%,85% 100%,18% 92%,14% 64%);transform:rotate(5deg)}
+body.jungle #timeView .portal strong{display:block;position:relative;padding:.5em 1.05em .5em 1.45em;transform:rotate(-5deg);background:radial-gradient(circle at 92% 50%,#dfba72 0 2px,#301907 3px 5px,transparent 6px),repeating-linear-gradient(178deg,#efa44a22 0 2px,transparent 3px 8px),linear-gradient(#965627,#502910);border-block:3px solid #e6aa60;clip-path:polygon(0 50%,13% 0,100% 0,98% 26%,100% 72%,98% 100%,13% 100%);color:#fff2bd}
+body.jungle #timeView .portal strong:before{content:"";display:block;position:absolute;width:.32em;height:.32em;top:40%;left:.42em;background:#ffe6ad;border-radius:50%;box-shadow:none;margin:0}
+@media(max-width:650px){body.jungle #timeView .portal{top:18%;right:3%}}
+#timeView .reefCrossing{position:absolute;inset:0;width:100%;height:100%;z-index:1000;background:transparent}

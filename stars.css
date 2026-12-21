@@ -1,0 +1,67 @@
+#solarKey{display:none}
+body.bridge:not(.inTime) .wind #solarKey{display:block;position:absolute;z-index:5;top:0;left:0;width:56px;height:56px;border-radius:50%;padding:0;border:0;cursor:pointer;background:none;box-shadow:none;offset-path:var(--solarPath);offset-rotate:0deg;transform:none}
+body.bridge.hud .wind #solarKey{offset-path:none;left:50%;top:var(--hudSun);transform:translate(-50%,-50%)}
+#solarKey:is(:hover,:focus-visible){outline:1px solid #fff4c588;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ body.bridge:not(.hud):not(.paused) #solarKey{animation:solarTrack 48s linear infinite}
+ @keyframes solarTrack{0%{offset-distance:0%}98%{offset-distance:100%}100%{offset-distance:0%}}
+}
+#starAtlas{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100dvh;max-width:none;max-height:none;background:radial-gradient(ellipse,#0d142742,#020514d9),linear-gradient(#0808218a,#060a20b5),url(nebula.webp) center/cover;color:#f4f5ff;overflow:auto;border:none;border-radius:0;font:16px system-ui}
+#starAtlas::backdrop{background:#020416cc}
+#starAtlas *{box-sizing:border-box}
+#starAtlas :is(button,a,input){font:inherit;letter-spacing:normal;box-shadow:none;text-decoration:none;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+#starAtlas :focus-visible{outline:2px solid #ffe392;outline-offset:3px}
+#starAtlas .starLayout{width:min(100%,1520px);height:100%;min-height:640px;padding:3vh 4vw;margin:auto;display:flex;flex-direction:column}
+#starAtlas .starTop{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #badbff44;padding-bottom:12px}
+#starAtlas h2{font:400 clamp(26px,3vw,46px)/1.15 system-ui;color:white;letter-spacing:-.04em;margin:5px 0}
+#starAtlas small{display:block;font:600 11px monospace;color:#c5ccff;text-transform:uppercase;letter-spacing:.13em}
+#starAtlas .starTop button{border:1px solid #bbccff77;border-radius:50%;font-size:24px;width:44px;height:44px}
+#starAtlas .starFoot{color:#c4d8ee;text-align:center;border-top:1px solid #bbccff44;padding:14px 0 0;font-size:14px}
+#starAtlas .starMap{position:relative;flex:1}
+#starAtlas .starPaths{position:absolute;inset:0;width:100%;height:100%;stroke:#c8d9ff55;stroke-dasharray:3 7;fill:none;pointer-events:none}
+#starAtlas .lit{stroke:#ffc679;stroke-width:2;filter:drop-shadow(0 0 4px orange)}
+#starAtlas .starMap button{position:absolute;translate:-50% -50%;width:26%;text-align:center;text-shadow:0 1px 5px #000,0 0 9px #060727}
+#starAtlas .starMap button svg{width:min(13vw,16vh);overflow:visible;display:block;margin:0 auto 10px;stroke:var(--hue);fill:none;filter:drop-shadow(0 0 5px var(--hue))}
+#starAtlas .starMap circle{fill:white;filter:drop-shadow(0 0 3px var(--hue))}
+#starAtlas .starMap b{display:block;font:550 clamp(15px,1.55vw,23px) system-ui}
+#starAtlas .starMap small{color:var(--hue);margin-top:5px}
+#starAtlas .starMap button:is(:hover,:focus-visible,.near) b{color:var(--hue)}
+#starAtlas .starMap button:is(:hover,:focus-visible) svg{filter:drop-shadow(0 0 12px var(--hue));stroke-width:2}
+#starAtlas .starLayout[inert]{opacity:.52}
+#starAtlas .starSheet{position:fixed;inset:3% 2% 3% auto;overflow:auto;overscroll-behavior:contain;width:min(535px,96%);padding:0 22px 25px;background:#070e23ee;border:1px solid #9bbfff99;border-radius:18px;box-shadow:0 0 65px #568dff29;backdrop-filter:blur(17px)}
+#starAtlas .starSheet h2{font-size:30px}
+#starAtlas .starBack{display:block;padding:20px 0;color:#a5eaff}
+#starAtlas .starTabs{display:flex;gap:6px;padding:15px 0;position:sticky;top:0;background:#080f24;z-index:2}
+#starAtlas .starTabs button{flex:1;border:1px solid #b5cdff60;padding:11px 0;border-radius:8px;font-size:14px}
+#starAtlas .starTabs [aria-pressed=true]{color:#09112a;background:#c0caff}
+#starAtlas input{width:100%;background:#172746;padding:12px;border-radius:8px;cursor:text}
+#starAtlas input::placeholder{color:#cbd3ef}
+#starAtlas .starResults :is(a,button){display:block;padding:16px 0;border-bottom:1px solid #cbd3ef38;text-align:left;width:100%}
+#starAtlas .starResults a:not(.starEntry){display:flex;align-items:center;gap:14px}
+#starAtlas .starResults img{width:23%;aspect-ratio:1.65;object-fit:cover;border-radius:6px}
+#starAtlas .starResults p{font:15px/1.5 system-ui;color:#c7d6f3;margin:6px 0}
+#starAtlas .starResults b{display:block;font-weight:550}
+#starAtlas .starResults small{color:#ffcb86;margin-bottom:6px}
+#starAtlas :is(a,button):hover{color:#ffdfa1}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.paused) #starAtlas[open] .starMap g{animation:gatherStars 1.2s var(--lag) cubic-bezier(.18,.7,.22,1) backwards}
+ body:not(.paused) #starAtlas[open] .starMap :is(polyline,b,small,.starPaths){animation:chartStars .8s .95s backwards}
+ @keyframes gatherStars{from{translate:var(--dx) var(--dy);opacity:.1}}
+ @keyframes chartStars{from{opacity:0}}
+}
+@media(max-width:750px){
+ #starAtlas .starMap{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ #starAtlas .starMap button{position:relative;left:auto!important;top:auto!important;translate:none;width:100%}
+ #starAtlas .starMap button svg{width:87px}
+ #starAtlas .starMap small{font-size:10px}
+ #starAtlas .starSheet{padding:0 12px 22px}
+ #starAtlas .starTabs button{font-size:12px}
+ #starAtlas .starTop h2{font-size:22px}
+ #starAtlas .starTop small{font-size:9px}
+}
+#starAtlas .starMap button{display:block;min-width:0;white-space:normal}
+#starAtlas .starMap{overflow:clip}
+#starAtlas .starResults b{overflow-wrap:anywhere}
+#starAtlas .starResults :is(a,button){white-space:normal}
+#starAtlas .starTop button{display:grid;place-items:center}
+body.bridge .wind:has(dialog[open]) #solarKey{visibility:hidden}

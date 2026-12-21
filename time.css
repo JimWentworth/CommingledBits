@@ -1,0 +1,236 @@
+#launchTime{background:#061c30dd;color:#ecffff;font-size:13px;font-weight:bold;border:1px solid #8bbabb;white-space:nowrap}
+@media(max-width:1350px){body:not(.hud) header{flex-wrap:wrap;height:auto;padding-block:10px}body #flightMenu{order:4;width:100%;justify-content:center}}
+@media(max-width:800px){#launchTime{padding:8px;font-size:12px}header .user{width:100%;justify-content:space-between}}
+.inTime{overflow:hidden}
+#timeView,#inspectTime{color:#efffff;background:#021126;border:0;padding:0;box-shadow:none;border-radius:0}
+#timeView{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;isolation:isolate;margin:0}
+#timeView .skyline,#timeView canvas,#timeView .planeField{position:absolute;inset:0;width:100%;height:100%}
+#timeView .skyline{background:linear-gradient(#010c21ed,#03112b38 35%,#00102b1a 56%,#031227bf 77%,#010c1e),url(roads.webp) center / 100% 100%}
+#timeView .planeField{perspective-origin:50% 52%;transform-style:preserve-3d}
+#timeView .flightHead{position:absolute;z-index:50;left:5%;right:5%;top:5%;display:flex;justify-content:space-between;align-items:center}
+#timeView small{color:#94ffed;font:600 12px monospace;letter-spacing:1.6px}
+#timeView h1{font-size:clamp(25px,3.4vw,56px);letter-spacing:-.05em;margin:6px 0;font-style:italic}
+#timeView button,#timeView select,#timeView a{color:white;border:1px solid #72c6d680;background:#041d31df;border-radius:9px;font-size:14px}
+#timeView button:hover,#timeView button:focus-visible,#timeView button[aria-pressed=true]{border-color:#abfff9;background:#125261}
+#timeView .timeCard{display:block;position:absolute;left:50%;top:48%;width:min(28vw,45vh);padding:10px;background:linear-gradient(150deg,#0b4257ef,#031022f7);border:1px solid #6ffcf8;box-shadow:0 0 18px #50fcee60,inset 0 0 24px #4affff1c;text-align:left;will-change:transform}
+#timeView .timeCard[hidden]{display:none}
+#timeView .timeCard small{display:flex;justify-content:space-between;letter-spacing:.6px;font-size:clamp(10px,1vw,14px)}
+#timeView .timeCard img{display:block;width:100%;aspect-ratio:1.92;object-fit:cover;border-radius:4px;margin:9px 0}
+#timeView .timeCard b{font-size:clamp(14px,1.5vw,24px);display:block;padding:4px}
+#timeView .nearest{border-color:#ffd7a0;box-shadow:0 0 20px #ff92475c,inset 0 0 0 2px #ffaf6999}
+#timeView .nearest small{color:#ffdaab}
+.guideRing{position:absolute;left:50.5%;top:56.7%;transform:translate(-50%,-50%);width:7vmin;aspect-ratio:1;border:1px solid #ddffffad;border-radius:50%;display:grid;place-items:center;outline:1px dashed #d6ffff99;outline-offset:8px;pointer-events:none;text-shadow:0 0 4px #142d43}
+#timeView input{accent-color:#72f5de;width:100%;padding:0;margin:8px 0}
+.steering{display:flex;justify-content:center;gap:7px}
+#timeView #flyNow,#timeView a{background:#7dfce9;color:#032033;font-weight:bold;justify-content:center;min-width:98px}
+#inspectTime{padding:20px;width:min(92vw,640px);max-width:92vw;border:1px solid #6cf1de;border-radius:18px}
+#inspectTime::backdrop{background:#000e24b8;backdrop-filter:blur(7px)}
+#inspectTime img{width:100%;max-height:48vh;object-fit:contain;margin:16px 0}
+#inspectTime h2{margin:10px 0 18px}
+#inspectTime a{padding:12px}
+@media(max-width:700px){#timeView .skyline{background-size:auto 100%}#timeView .timeCard{width:54vw;padding:6px}#timeView .steering>*{padding:9px 6px;font-size:12px}#timeView #flyNow{min-width:64px}#timeView small{font-size:10px}#timeView .flightHead button{padding:8px;font-size:12px}}
+@media(max-height:590px){#timeView .steering>*{padding:4px}#timeView input{margin:0}}
+#timeView .windscreen,#timeView .cityscape,#timeView .windscreen:after{position:absolute;inset:0;pointer-events:none}
+#timeView .windscreen{clip-path:url(#glassMask);overflow:hidden}
+#timeView .cityscape{background:url(roads.webp) center/100% 100%;transform-origin:50.5% 56.7%;will-change:transform}
+#timeView .windscreen:after{content:'';background:linear-gradient(#010c21ed,#03112b38 35%,#00102b1a 56%,#031227bf 77%,#010c1e)}
+@media(max-width:700px){#timeView .windscreen{clip-path:none}#timeView .cityscape{background-size:auto 100%}}
+#timeView .steering{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);z-index:61}
+#timeView .steering button{border-radius:30px;backdrop-filter:blur(6px);box-shadow:0 0 14px #03213677;padding:12px 16px}
+#odometer,#throttle{width:clamp(138px,min(17vw,26vh),232px);aspect-ratio:1;position:absolute;bottom:3%;right:5%;border-radius:50%;background:radial-gradient(circle,#042537e0 20%,#021323ae 66%,#60d8e14d 69%,transparent 70%);touch-action:none;user-select:none;cursor:grab;z-index:62;filter:drop-shadow(0 3px 8px #022038)}
+#throttle:active{cursor:grabbing}
+#throttle:focus-visible{outline:2px solid #fff}
+#odometer svg,#throttle svg{display:block;width:100%;height:100%;pointer-events:none}
+#pointer,#power{filter:drop-shadow(0 0 4px currentColor)}
+#timeView .timeCard img[src*="/year"]{object-fit:contain;background:#01172d}
+@media(max-width:760px){#timeView .steering{bottom:2%;gap:4px}#timeView .steering button{padding:9px 10px;white-space:nowrap}#throttle{width:116px;bottom:9%;right:2%}#timeView h1{font-size:20px}#timeView .flightHead{left:3%;right:3%}#timeView .flightHead small{letter-spacing:.3px}}
+@media(max-height:520px){#throttle{bottom:1%;width:110px}#timeView .steering{bottom:2%}#timeView .steering button{padding:6px 8px}}
+#timeView .portal{position:absolute;z-index:45;left:50%;top:22%;white-space:nowrap;pointer-events:none;color:#edffff;font:700 clamp(21px,3vw,52px)/1.2 monospace;text-transform:uppercase;letter-spacing:.13em;text-shadow:0 2px 4px #001224,0 0 5px #00fff2,0 0 14px #00fff2,0 0 32px #00deff,0 0 58px #007bff}
+.portal strong:before,.portal strong:after{content:"";display:inline-block;width:6vw;height:2px;margin:0 .55em;vertical-align:middle;background:#dfffff;box-shadow:0 0 5px cyan,0 0 13px cyan}
+#timeView{--gauge:clamp(124px,min(16vw,22vh),218px);--inset:4vw}
+#odometer,#throttle{width:var(--gauge);bottom:calc(4% + 47px)}
+#odometer{left:var(--inset);right:auto;cursor:default;pointer-events:none}
+#throttle{right:var(--inset)}
+#timeView #exitTime{position:absolute;bottom:4%;left:calc(var(--inset) + var(--gauge)/2);transform:translateX(-50%);border-radius:32px;padding:10px 15px;z-index:63;white-space:nowrap}
+#timeView .steering{bottom:4%}
+#traveled{filter:drop-shadow(0 0 3px #36fff9)}
+@media(max-width:760px){#timeView{--gauge:110px;--inset:2vw}#timeView #exitTime{font-size:12px;padding:9px}#timeView .steering{left:60%}#timeView .portal{top:23%;font-size:4.7vw}}
+@media(max-height:520px){#timeView{--gauge:98px}#timeView .portal{top:26%;font-size:4vh}#timeView #exitTime{padding:6px 10px}#odometer,#throttle{bottom:calc(4% + 32px)}}
+body:not(.hud) header{flex-wrap:wrap;height:auto;padding-block:12px}
+body #flightMenu{order:4;width:100%;justify-content:center;flex-wrap:wrap}
+body .cabin .wind h1{color:#f0fffe;text-shadow:0 3px 8px #001529,0 0 .08em #99fff9,0 0 .28em #00f2ff9e,0 0 .62em #00d5ff70}
+body .cabin .wind h1 em{color:#ffca90;text-shadow:0 3px 7px #421c1e,0 0 .1em #ff924c,0 0 .32em #ff623aba,0 0 .62em #ff603c85}
+body.hud .cabin .wind h1{text-shadow:0 0 5px #91fff5a8,0 0 16px #00eaff94}
+body.hud .cabin .wind h1 em{color:#99fff7;text-shadow:0 0 4px #11f9ed,0 0 13px #00fff2,0 0 24px #00dfed99}
+.wind h1 .bootLetter.pending{visibility:hidden}
+.wind h1 .bootLetter.typing{position:relative}
+.wind h1 .bootLetter.typing:after{content:"";position:absolute;top:15%;left:108%;height:78%;width:max(2px,.045em);background:#dffffc;box-shadow:0 0 5px #45fff1,0 0 10px turquoise}
+header #motion{height:38px;padding:0 13px;font-weight:bold}
+@media(max-width:800px){header .user{justify-content:center}header #motion{height:34px;padding:0 8px}}
+@media(max-width:620px){header{flex-wrap:wrap;justify-content:center}header .logo{width:100%;justify-content:center}body.hud header #hudSwitch{margin-left:0}header :is(#hudSwitch,#motion,#launchTime){font-size:11px;padding:6px;gap:4px}header #hudSwitch span{width:29px}}
+header #launchTime:hover,header #launchTime:focus-visible{background:#14354b;border-color:#b2e3e9}
+body #flightMenu{gap:0;padding:5px 12px;border:1px solid #76b7bf99;border-radius:36px;background:linear-gradient(180deg,#184453d9,#082537ef 48%,#07192dee 52%,#0a2535ee);box-shadow:inset 0 1px 2px #d3fff959,inset 0 -3px 5px #0008,0 2px 0 #52899180,0 6px 16px #010e1b66}
+#flightMenu:before,#flightMenu:after{content:"";flex:1;max-width:140px;height:5px;border-block:1px solid #88dedb61;margin-inline:2vw;transform:skew(-32deg);background:linear-gradient(90deg,transparent 75%,#81e5df66 75%) 0 0/7px 100%}
+#flightMenu:after{transform:rotate(180deg) skew(-32deg)}
+#flightMenu .controls{align-items:center;gap:0;border-left:1px solid #85e6df55;padding-left:8px;margin-left:8px}
+body #flightMenu button,body #flightMenu .controls button{position:relative;justify-content:center;white-space:nowrap;font:bold 14px Arial;gap:9px;padding:12px clamp(12px,1.7vw,32px);border:0;border-radius:24px;color:#e6f5fa;background:none;box-shadow:none}
+#flightMenu button svg{color:#8ce9e2;pointer-events:none}
+body #flightMenu button:hover,body #flightMenu .controls button:hover{background:#75e7ff18;color:white}
+body #flightMenu button.on,body #flightMenu .controls button.on{color:#ffcf9b;background:linear-gradient(#ff974408,#ff854529);text-shadow:0 0 12px #ff9f545c}
+#flightMenu button.on svg{color:#ffb278}
+#flightMenu button.on:after{content:"";position:absolute;bottom:0;left:17%;right:17%;height:3px;border-radius:5px;background:#ffbf85;box-shadow:0 0 8px #ff813a}
+.controls .find kbd{font:12px monospace;border:1px solid #94d5db66;border-radius:4px;padding:1px 5px}
+@media(max-width:1050px){#flightMenu:before,#flightMenu:after{display:none}}
+@media(max-width:860px){
+body #flightMenu{border-radius:23px;padding:5px}
+#flightMenu .controls{width:100%;justify-content:center;border:0;border-top:1px solid #85e6df30;padding:4px 0 0;margin:4px 0 0}
+body #flightMenu button,body #flightMenu .controls button{font-size:clamp(11px,3vw,14px);gap:5px;padding:9px 2vw}
+}
+@media(max-width:450px){#flightMenu>button svg{display:none}}
+#timeView #flightRoute{padding:10px 15px;border-radius:24px;font:bold 14px Arial;color:#acfff6;cursor:pointer}
+#timeView .timeCard b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2;padding-block:0;overflow-wrap:anywhere}
+#timeView .timeCard img[src*="gallery/"]{object-fit:contain;background:#041323}
+@media(max-width:760px){#timeView #flightRoute{font-size:11px;padding:6px;max-width:42vw}#timeView .flightHead{top:3%}#timeView h1{font-size:4.5vw}#timeView .timeCard small{font-size:9px}}
+
+.hud .wind>#flightMenu{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:94%;display:flex;z-index:2;backdrop-filter:blur(8px)}
+.hud .wind:has(dialog[open])>#flightMenu{bottom:7px}
+#flightMenu>.controls{background:none;box-shadow:none;border-radius:0;margin-bottom:0;padding-block:0;padding-right:0}
+@media(max-width:860px){.hud .cabin .wind :is(#portal,#report)[open]{height:calc(100% - 122px)}#flightMenu>.controls{padding:4px 0 0}}
+#flightMenu button{backdrop-filter:none!important}
+body:not(.hud) header{padding-top:21px;row-gap:21px;justify-content:flex-start}
+body:not(.hud) header:before{content:"";position:absolute;z-index:-1;top:0;left:50%;transform:translateX(-50%);width:100vw;height:82px;background:linear-gradient(90deg,#52dcff0c 1px,transparent 1px) 0 0/44px 44px,linear-gradient(#52dcff0c 1px,transparent 1px) 0 0/44px 44px,radial-gradient(ellipse 70% 1100px at top,#153f56,#010918 78%)}
+body:not(.hud) header #hudSwitch{margin-left:auto}
+header #launchTime{border-radius:5px}
+body:not(.hud) header .logo{color:#ebffff}
+body:not(.hud) header .logo em{color:#7cffff}
+@media(max-width:950px){body:not(.hud) header{justify-content:center;row-gap:10px;padding-top:12px}body:not(.hud) header:before{height:100%}body:not(.hud) header #hudSwitch{margin-left:0}body:not(.hud) header .user{width:100%;justify-content:center}}
+.panel:has(#ring){filter:saturate(1.24)}
+#timeView .flightHead{pointer-events:none}
+#timeView #flightRoute,#timeView #exitTime{position:absolute;bottom:4%;z-index:65;width:clamp(135px,var(--gauge),194px);height:40px;padding:0 8px;text-align:center;color:#d3fff8;border-radius:24px;background:#041c30eb;border:1px solid #77d6de99;font:bold 14px Arial;cursor:pointer}
+#timeView #flightRoute{left:calc(var(--inset) + var(--gauge)/2);transform:translateX(-50%)}
+#timeView #exitTime{left:auto;right:calc(var(--inset) + var(--gauge)/2);transform:translateX(50%);display:flex;justify-content:center}
+#timeView #throttle{cursor:default;pointer-events:none}
+#timeView .lever{position:absolute;bottom:calc(4% + 47px);height:var(--gauge);width:44px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:63;color:var(--tone);font:700 11px monospace;letter-spacing:1px;padding:10px 0 9px;background:linear-gradient(90deg,#051a2bec,#123645e6,#051a2bec);border:1px solid #80edec80;border-radius:15px;box-shadow:inset 0 1px 3px #bfffff55,0 4px 14px #01112685}
+.timelineLever{--tone:#79fff0;left:calc(var(--inset) + var(--gauge) + 8px)}
+.speedLever{--tone:#ffae71;right:calc(var(--inset) + var(--gauge) + 8px)}
+#timeView .lever input{writing-mode:vertical-lr;direction:rtl;appearance:none;min-height:0;height:100%;width:36px;margin:0;cursor:ns-resize;accent-color:var(--tone);background:linear-gradient(to top,var(--tone) var(--progress),#041522 var(--progress)) center/5px 100% no-repeat,repeating-linear-gradient(#a7f3ff99 0 1px,transparent 1px 8px) center/22px 100% no-repeat;touch-action:none}
+.lever input::-webkit-slider-thumb{appearance:none;width:36px;height:22px;border-radius:6px;border:1px solid #a5cace;background:linear-gradient(#6790a1,#122839 40%,var(--tone) 44% 56%,#25465b 62%,#081f32);box-shadow:0 3px 6px #000b}
+.lever input::-moz-range-thumb{width:34px;height:20px;border-radius:6px;background:var(--tone)}
+#timeView .portal:after{content:'';position:absolute;left:50%;top:calc(32vh + 50%);width:65vw;height:64vh;border-radius:50% 50% 10% 10%;border:3px solid #a2fff7;outline:2px dashed #ffce94;outline-offset:10px;box-shadow:0 0 20px cyan,inset 0 0 20px cyan;transform:translate(-50%,-50%) scale(var(--zoom));opacity:var(--light);mask-image:linear-gradient(black 45%,transparent 95%)}
+@media(max-width:760px){#timeView{--inset:4vw}#timeView .lever{width:34px;font-size:10px}#timeView #flightRoute,#timeView #exitTime{width:122px;font-size:12px;height:34px}#timeView .steering{left:50%}}
+@media(max-width:480px){#timeView{--gauge:clamp(94px,26vw,110px);--inset:6vw}#timeView .lever,#odometer,#throttle{bottom:calc(4% + 86px)}#timeView #flightRoute,#timeView #exitTime{bottom:calc(4% + 46px)}}
+@media(max-height:520px){#timeView .lever,#odometer,#throttle{bottom:calc(4% + 43px)}}
+@media(max-width:950px){#timeView #flightRoute{font-size:11px;padding-inline:2px}}
+
+/* One short marker per section, independent of how long a card is on screen. */
+body:is(.corsa,.ocean) #timeView .portal{
+ opacity:0;top:21%;font-size:clamp(16px,2vw,34px);letter-spacing:.035em;
+ transform:translate(-50%,-50%);text-shadow:none
+}
+body:is(.corsa,.ocean) #timeView .portal:after,
+body:is(.corsa,.ocean) #timeView .portal strong:before,
+body:is(.corsa,.ocean) #timeView .portal strong:after{display:none}
+body.corsa #timeView .portal{
+ left:auto;right:4%;top:38%;transform:translateY(-50%);transform-origin:right center;font-size:clamp(14px,1.55vw,26px);perspective:550px;filter:drop-shadow(0 4px 6px #070d0d66)
+}
+body.corsa #timeView .portal:before{
+ content:'';position:absolute;left:-4px;top:-6px;height:235%;width:5px;
+ border-radius:4px;background:linear-gradient(90deg,#765f43,#fff4d6,#746759)
+}
+body.corsa #timeView .portal strong{
+ display:block;transform-origin:left center;padding:.52em 1.12em .52em .76em;
+ color:#fff7de;font:900 italic 1em Georgia,serif;text-shadow:0 1px 2px #740f09;
+ background:linear-gradient(110deg,#aa2118,#e8442b 35%,#b32118 72%,#ef5132);
+ clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%)
+}
+body.corsa #timeView .portal strong:before{
+ content:'';display:inline-block;width:1.2em;height:.8em;vertical-align:middle;
+ background:repeating-conic-gradient(#fff5da 0 25%,#171e1f 0 50%) 0 0/.4em .4em;
+ margin:0 .45em 0 0;box-shadow:none
+}
+body.corsa #timeView .portal.passing{animation:trackPass var(--pass-time) ease-in forwards}
+body.corsa #timeView .portal.passing strong{animation:flagBreeze .42s ease-in-out infinite alternate}
+@keyframes flagBreeze{from{transform:rotateY(-9deg) skewY(-2deg)}to{transform:rotateY(8deg) skewY(2deg)}}
+@keyframes trackPass{
+ 0%{opacity:0;transform:translate(-11vw,-70%) scale(.55)}
+ 18%{opacity:1;transform:translate(-6vw,-60%) scale(.86)}
+ 63%{opacity:1;transform:translate(0,-42%) scale(1)}
+ 100%{opacity:0;transform:translate(34vw,22%) scale(1.28)}
+}
+body.ocean #timeView .portal strong{
+ display:block;color:#dcfffa;text-shadow:0 1px 5px #00222c,0 0 12px #35ffeb;
+ background:#00283485;border-radius:2em;padding:.36em .85em;letter-spacing:.09em
+}
+body.ocean #timeView .portal.passing{animation:sonarLabel var(--pass-time) ease-out forwards}
+body.ocean #timeView .portal.passing:before,body.ocean #timeView .portal.passing:after{
+ content:'';display:block;position:absolute;z-index:-1;left:50%;top:50%;
+ width:2.6em;height:2.6em;border:1px solid #a7fff8;border-radius:50%;
+ outline:none;mask-image:none;box-shadow:0 0 6px #50ffec85;opacity:0;
+ animation:sonarWave var(--pass-time) ease-out forwards
+}
+body.ocean #timeView .portal.passing:after{animation-delay:calc(var(--pass-time)*.16)}
+@keyframes sonarWave{
+ 0%{transform:translate(-50%,-50%) scale(.3);opacity:0}
+ 14%{opacity:.9}
+ 90%,100%{transform:translate(-50%,-50%) scale(4.5);opacity:0}
+}
+@keyframes sonarLabel{
+ 0%{opacity:0;transform:translate(-50%,0)}
+ 18%,63%{opacity:.5;transform:translate(-50%,-50%)}
+ 100%{opacity:0;transform:translate(-50%,-85%)}
+}
+@media(max-width:700px){
+ body.corsa #timeView .portal{right:3%;top:36%;font-size:clamp(11px,3vw,15px)}
+ body.ocean #timeView .portal{left:50%;top:24%;font-size:clamp(13px,3.7vw,19px)}
+}
+body.paused:is(.corsa,.ocean) #timeView .portal.passing{animation:markerFade 1.35s forwards}
+body.paused.corsa #timeView .portal.passing strong,body.paused.ocean #timeView .portal.passing:before,body.paused.ocean #timeView .portal.passing:after{animation:none}
+@keyframes markerFade{0%,75%{opacity:1}100%{opacity:0}}
+
+body.paused.ocean #timeView .portal.passing{animation-name:sonarFade}
+@keyframes sonarFade{0%,75%{opacity:.5}100%{opacity:0}}
+#timeView .warpCrossing{position:absolute;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#05031d 9%,#251264 28%,#13758c 43%,#070520 69%,#020312);isolation:isolate}
+#timeView .warpCrossing i{position:absolute;width:82vmax;height:82vmax;max-width:none;max-height:none;border-radius:50%;border:3px solid #c5ffff;box-shadow:0 0 2vmin cyan,inset 0 0 5vmin #75faff,0 0 8vmin #965bff;background:repeating-conic-gradient(#beffff88 0 .14deg,transparent .3deg 4deg,#bd8eff80 4.2deg 4.6deg,transparent 5deg 9deg);mask-image:radial-gradient(closest-side,transparent 35%,#000 98%)}
+#timeView .warpCrossing strong{position:relative;color:white;font:bold clamp(16px,3vw,52px) monospace;letter-spacing:.32em;text-shadow:0 0 12px cyan,0 0 36px #aa7cff}
+@media(prefers-reduced-motion:reduce){#timeView .warpCrossing i{display:none}}
+#timeView .stoneImpact{position:absolute;inset:0;z-index:9999;display:grid;place-items:center;text-align:center;color:#ffdf99;background:linear-gradient(#0a0618c9,#341906b5),url(canyon.webp) center/cover;font:bold clamp(13px,1.4vw,24px) monospace;letter-spacing:.14em;text-shadow:0 3px 10px #170904}
+#timeView .stoneImpact svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 2px #010417)}
+#timeView .stoneImpact div{position:relative}
+#timeView .stoneImpact strong{display:block;color:#fff4d9;font:bold clamp(44px,8vw,128px) Georgia;letter-spacing:-.04em;margin:12px 0}
+#timeView #flightLimit.portalCue{fill:#ffab57!important;font-weight:bold;filter:drop-shadow(0 0 4px #ff822a)}
+#timeView #finishHint{display:block;position:absolute;z-index:130;top:42%;left:50%;transform:translate(-50%,-50%);width:min(90%,430px);height:auto;padding:22px 14px;border-radius:20px;border:1px solid #ffc187aa;background:linear-gradient(140deg,#122e40f7,#061322fa);color:#fff4da;box-shadow:0 8px 36px #0008,0 0 24px #52eaff33;cursor:pointer;text-align:center;text-transform:none;letter-spacing:normal;font:16px/1.4 system-ui;isolation:isolate}
+#timeView #finishHint[hidden]{display:none}
+#finishHint :is(strong,span,small){display:block}
+#timeView #finishHint strong{font:bold 21px/1.25 system-ui;color:#ffca87;margin-bottom:6px}
+#timeView #finishHint small{margin-top:14px;color:#89fff1;font:600 14px system-ui;text-transform:none;letter-spacing:normal}
+#timeView #finishHint:is(:hover,:focus-visible){outline:2px solid #89fff1}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.paused) #flightLimit.portalCue{animation:maxCue .7s ease-in-out infinite alternate}
+ body:not(.paused) #timeView #finishHint{animation:hintLife 8s both}
+ body:not(.paused) #finishHint:before{content:'';position:absolute;pointer-events:none;z-index:-1;left:50%;top:50%;width:min(70vw,52vh);aspect-ratio:1;border-radius:50%;border:2px solid #96ffff;box-shadow:0 0 26px #39ebff,inset 0 0 26px #39ebff,0 0 0 10px #faac5a55;animation:portalEcho 1.55s both}
+}
+@keyframes maxCue{from{opacity:.55}to{opacity:1}}
+@keyframes hintLife{0%,100%{opacity:0}4%,93%{opacity:1}}
+@keyframes portalEcho{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}28%,62%{opacity:.76}45%{opacity:.22}100%{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+/* Paris roadside marquee */
+body.corsa #timeView .timeCard.coffeeStop{
+ width:min(31vw,49vh);padding:15px;border:2px solid #ffc575;border-radius:25px 25px 17px 17px;
+ background:linear-gradient(165deg,#963929,#48131b 40%,#210c13 78%,#701e20);
+ color:#ffedbd;box-shadow:0 0 0 3px #441c10,0 0 24px #ff902382,inset 0 0 0 10px #320e0b,inset 0 0 0 11px #e69d4f
+}
+body.corsa #timeView .coffeeStop::before{
+ content:"";position:absolute;inset:2px;pointer-events:none;border-radius:21px 21px 14px 14px;
+ --lamp:radial-gradient(circle,#fffde6 1.3px,#ffcd66 2px,#ff8c2766 3px,transparent 4px);
+ background:var(--lamp) top/16px 7px round no-repeat,var(--lamp) bottom/16px 7px round no-repeat,var(--lamp) left/7px 16px no-repeat round,var(--lamp) right/7px 16px no-repeat round;
+ filter:drop-shadow(0 0 3px #ffac39)
+}
+body.corsa #timeView .coffeeStop small{justify-content:center;align-items:center;gap:.8em;text-transform:uppercase;letter-spacing:.28em;color:#ffdc91}
+body.corsa #timeView .coffeeStop small span:last-child{font:1.55em Georgia;letter-spacing:0}
+body.corsa #timeView .coffeeStop img{border:1px solid #eab167;border-radius:48% 48% 4px 4px/22% 22% 4px 4px;margin:3px 0}
+body.corsa #timeView .coffeeStop b{font:italic bold clamp(16px,2.35vw,38px) Georgia;text-align:center;text-shadow:0 0 10px #ffa64d94}
+body.corsa #timeView .timeCard.coffeeStop.nearest{border-color:#fff6c0;filter:drop-shadow(0 0 12px #ff9d3899)}
+@media(max-width:700px){body.corsa #timeView .timeCard.coffeeStop{width:57vw}}
+@media(prefers-reduced-motion:no-preference){
+ body.corsa:not(.paused) #timeView .coffeeStop.nearest::before{animation:parisLights 1s ease-in-out infinite alternate}
+}
+@keyframes parisLights{from{opacity:.68}to{opacity:1;filter:drop-shadow(0 0 5px #ffac39) brightness(1.35)}}

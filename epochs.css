@@ -1,0 +1,67 @@
+:is(#clock,#stoneClock,#driftTitle,.radar h2){position:relative;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+:is(#clock,#stoneClock,#driftTitle,.radar h2).tmHold:after{content:"";position:absolute;bottom:0;left:0;height:3px;width:100%;background:#abfff7;box-shadow:0 0 12px cyan;transform-origin:left;animation:tmCharge 3s linear}
+@keyframes tmCharge{from{transform:scaleX(0)}}
+#driftTitle[data-rewind]:after{content:attr(data-rewind);position:absolute;inset:0;display:grid;place-items:center;background:#031728;color:#c9ffff;text-shadow:0 0 12px cyan;font:bold 24px monospace;letter-spacing:.25em}
+#timeMachine{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:none;background:radial-gradient(ellipse at 50% 53%,#08627a52,#001126ad 63%,#000811ef),linear-gradient(#51eeff08 1px,transparent 1px) 0 0/100% 5px;color:#f0ffff;font:16px system-ui;overflow:auto;overscroll-behavior:contain}
+#timeMachine::backdrop{background:#000e1d9c;backdrop-filter:blur(7px)}
+#timeMachine *{box-sizing:border-box}
+#timeMachine :is(button,a){font:inherit;color:inherit;background:none;cursor:pointer;padding:0;border:none;box-shadow:none;text-decoration:none}
+#timeMachine :focus-visible{outline:2px solid #ffd394;outline-offset:3px}
+#timeMachine .tmShell{width:min(100%,1550px);margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:3vh 4vw}
+#timeMachine :is(.tmHead,.tmFoot){display:flex;align-items:center;gap:22px;font:600 12px monospace;letter-spacing:.18em;color:#9af7ff}
+#timeMachine .tmHead{border-bottom:1px solid #63efff55;padding-bottom:12px}
+#timeMachine .tmHead span{color:#b4d4e6;margin-left:auto}
+#timeMachine .tmHead button{border:1px solid #8befff80;border-radius:50%;width:40px;height:40px;font-size:25px;margin-left:0}
+#timeMachine .tmDate{text-align:center;position:relative;isolation:isolate;font:300 clamp(44px,8vh,92px)/1 monospace;letter-spacing:.1em;text-shadow:0 0 10px #76fcffb0,0 0 40px #00dfff}
+#timeMachine .tmDate:before{content:"";position:absolute;inset:40% 10%;z-index:-1;background:repeating-linear-gradient(90deg,#7aedff99 0 1px,transparent 1px 10px);mask:linear-gradient(90deg,transparent,#000 30%,transparent 40% 60%,#000 70%,transparent)}
+#timeMachine .tmStage{display:grid;grid-template-columns:8% 80% 8%;gap:2%;align-items:center;perspective:1100px}
+#timeMachine .tmGlass{position:relative;display:grid;grid-template-columns:52% 1fr;gap:4%;align-items:center;padding:clamp(18px,3vw,46px);background:linear-gradient(120deg,#1e607586,#041a32da 65%);border:1px solid #83f5ff9e;box-shadow:inset 0 0 40px #32edff17,0 0 40px #00eaff21,0 30px 85px #0007;border-radius:5px 30px;backdrop-filter:blur(18px)}
+#timeMachine .tmGlass:before,#timeMachine .tmGlass:after{content:"";position:absolute;width:17%;height:3px;background:#beffff;box-shadow:0 0 14px cyan}
+#timeMachine .tmGlass:before{top:-2px;left:0}
+#timeMachine .tmGlass:after{bottom:-2px;right:0}
+#timeMachine .tmMedia{position:relative;aspect-ratio:479/279;background:#020913;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 1px #8eefff80,0 0 24px #00d9ff33}
+#timeMachine .tmMedia img{width:100%;height:100%;object-fit:contain;position:absolute}
+#timeMachine .tmMedia:has(img+img:last-child) img{position:static;height:auto}
+#timeMachine .tmPast{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#timeMachine .tmMedia span{position:absolute;top:10px;left:10px;background:#031627da;padding:4px 8px;font:13px monospace}
+#timeMachine .tmMedia span:last-child{left:auto;right:10px}
+#timeMachine .tmMedia:has(input):after{content:"";position:absolute;inset:0 auto 0 var(--split);width:2px;background:white;box-shadow:0 0 10px cyan;pointer-events:none}
+#timeMachine input{position:absolute;bottom:4%;left:0;width:100%;height:24px;margin:0;accent-color:#60fff2;cursor:ew-resize;z-index:1}
+#timeMachine small{font:600 12px/1.5 monospace;letter-spacing:.13em;text-transform:uppercase;color:#86fff3}
+#timeMachine h2{font:500 clamp(24px,2.6vw,46px)/1.05 system-ui;letter-spacing:-.045em;color:white;margin:12px 0}
+#timeMachine p{font:clamp(14px,1.15vw,18px)/1.52 system-ui;color:#d5e9f5;margin:0 0 20px}
+#timeMachine a{display:inline-block;background:#a2fff4;color:#042539;font-weight:700;border-radius:5px;padding:11px 18px;box-shadow:0 0 20px #44ffe642}
+#timeMachine .tmWing{height:68%;position:relative;overflow:hidden;transform:rotateY(38deg);border:1px solid #65faffaa;box-shadow:0 0 22px #19eaff30;background:#004562;border-radius:8px}
+#timeMachine .tmWing:last-child{transform:rotateY(-38deg)}
+#timeMachine .tmWing img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+#timeMachine .tmWing b{position:relative;font:60px system-ui;text-shadow:0 0 14px cyan}
+#timeMachine .tmWing:disabled{visibility:hidden}
+#timeMachine nav{display:flex;position:relative;width:82%;margin:0 auto;justify-content:space-between;background:linear-gradient(#61eeff77,#61eeff77) center 16px/100% 1px no-repeat}
+#timeMachine nav button{position:relative;display:block;width:30px;padding:34px 0 2px;text-align:center;white-space:nowrap;display:flex;justify-content:center;font:12px monospace;color:#d1faff}
+#timeMachine nav button:before{content:"";position:absolute;top:10px;left:9px;width:10px;height:10px;border-radius:50%;background:#09364f;border:1px solid #85e2fa}
+#timeMachine nav button[aria-current=true]:before{background:#fff;box-shadow:0 0 6px cyan,0 0 20px cyan;transform:scale(1.45)}
+#timeMachine .tmFoot{justify-content:center;gap:5vw}
+#timeMachine .tmFoot button{font:600 14px system-ui;padding:10px 14px;border:1px solid #59dfea88;border-radius:6px}
+#timeMachine button:disabled{opacity:.3;cursor:default}
+#timeMachine button:enabled:hover{color:white;box-shadow:0 0 18px #71faff55}
+@media(max-width:850px){
+ #timeMachine .tmHead span,#timeMachine .tmWing{display:none}
+ #timeMachine .tmHead{justify-content:space-between}
+ #timeMachine .tmStage{display:block}
+ #timeMachine .tmGlass{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+ #timeMachine .tmMedia{width:min(100%,425px);margin:auto}
+ #timeMachine .tmDate{font-size:42px}
+ #timeMachine nav{width:100%}
+ #timeMachine nav button{font-size:0}
+ #timeMachine .tmFoot{gap:12px;letter-spacing:0}
+ #timeMachine .tmFoot button{padding:10px;font-size:13px}
+}
+#timeMachine{border-radius:0}
+#timeMachine nav{border:0;box-shadow:none;border-radius:0;padding:0;position:relative;top:auto;bottom:auto}
+#timeMachine .tmWing b{display:grid;place-items:center;width:100%;height:100%}
+#timeMachine .tmStage:after{content:"";position:absolute;pointer-events:none;inset:100% 17% auto;height:25px;background:radial-gradient(ellipse,#5deaff4a,transparent 68%);filter:blur(5px)}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.paused) #timeMachine[open] .tmStage{animation:tmHover 8s ease-in-out infinite alternate}
+ #timeMachine .tmStage:focus-within,#timeMachine .tmStage:hover{animation-play-state:paused!important}
+ @keyframes tmHover{from{translate:0 -4px}to{translate:0 4px}}
+}

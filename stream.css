@@ -1,0 +1,58 @@
+#drift{--light:#79fff1;--ink:#071c2e;--rimline:#437c91;--curve:18px;margin:28px 0 36px;color:#fff6d8}
+.stone #drift{--light:#ffbd73;--ink:#301f18;--rimline:#ab7752;--curve:20px 12px 24px 14px}
+.bridge #drift{--light:#ffc37a;--ink:#100e1b;--rimline:#b8a4ff;--curve:22px 4px 4px 4px}
+#drift .driftHead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+#drift h2{margin:0;color:inherit}
+#drift .driftHead div{display:flex;gap:6px;margin-left:auto}
+#drift button{border:1px solid var(--rimline);background:var(--ink);color:var(--light);min-width:40px;height:38px;border-radius:24px;padding:0 12px;font-weight:bold;box-shadow:none}
+#drift button:hover{background:var(--light);color:var(--ink)}
+#drift .artifactTrack{display:flex;box-sizing:border-box;height:147px;overflow-x:auto;scrollbar-width:none;position:relative;padding:12px 0;gap:16px;
+ border-block:2px solid var(--rimline);
+ background:
+  repeating-linear-gradient(90deg,var(--rimline) 0 2px,transparent 2px 12px) center top 4px/100% 4px no-repeat,
+  repeating-linear-gradient(90deg,var(--rimline) 0 2px,transparent 2px 12px) center bottom 4px/100% 4px no-repeat,
+  linear-gradient(#0005,#0009),var(--ink);
+ box-shadow:inset 0 0 18px #0009,0 1px 0 var(--light);
+ overscroll-behavior-x:contain}
+#drift .artifactTrack::-webkit-scrollbar{display:none}
+#drift a{display:grid;grid-template-columns:39% 1fr;grid-template-rows:1fr 1.8fr;flex:0 0 304px;min-width:0;text-decoration:none;background:var(--ink);border:1px solid var(--rimline);border-radius:var(--curve);overflow:hidden;color:inherit;transition:transform .2s}
+#drift a:is(:hover,:focus-visible){transform:translateY(-4px);border-color:var(--light);outline:2px solid var(--light);outline-offset:-2px}
+#drift img{display:block;width:100%;grid-row:1/3;height:100%;min-height:0;object-fit:cover;border-right:2px solid var(--rimline)}
+#drift small{display:block;align-self:end;margin:0 10px 6px;color:var(--light);font:600 11px monospace;letter-spacing:.6px;text-transform:uppercase}
+#drift strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;align-self:start;margin:0 10px;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:600px){#drift .artifactTrack{height:129px}#drift a{flex-basis:268px}#drift strong{font-size:14px}}
+#drift .driftHead{container-type:inline-size}
+.streamDiscoveries,.streamDiscoveries>span{display:flex;align-items:center;justify-content:center}
+.streamDiscoveries{flex:1;gap:clamp(10px,1.6cqw,23px)}
+.streamDiscoveries>span{gap:clamp(0px,calc(5cqw - 47px),6px)}
+.sceneVisits{border-left:1px solid #73afbc59;padding-left:clamp(10px,1.6cqw,23px)}
+#drift .streamDiscoveries button{display:grid;place-items:center;position:relative;width:clamp(32px,3.15cqw,36px);height:38px;min-width:0;padding:0;margin:0;background:transparent;border:0;color:#ffae60!important;box-shadow:none;cursor:pointer;touch-action:manipulation;user-select:none}
+#drift .streamDiscoveries button[data-scene=locked]{color:#76a4c6!important;cursor:help;opacity:.8}
+#drift .streamDiscoveries svg{width:24px;height:24px;transition:transform .2s}
+#drift .sceneVisits svg{width:21px;height:21px}
+#drift #cutKey svg{width:30px}
+#drift .streamDiscoveries button:is(:hover,:focus-visible) svg{transform:scale(1.12);filter:drop-shadow(0 0 4px currentColor)}
+#drift .sceneVisits [aria-current=true]:after{content:'';position:absolute;bottom:1px;width:4px;height:4px;background:currentColor;border-radius:50%}
+@container(max-width:970px){
+ .streamDiscoveries{order:3;flex:0 0 100%}
+ #drift .streamDiscoveries button{width:clamp(27px,5.1cqw,40px)}
+}
+@container(max-width:610px){
+ .streamDiscoveries{flex-direction:column;gap:5px}
+ .sceneVisits{border:0;border-top:1px solid #73afbc59;padding:4px 0 0}
+ #drift .streamDiscoveries button{width:8cqw}
+ #drift .sceneVisits button{width:14cqw}
+ #drift .streamDiscoveries svg{max-width:8cqw}
+}
+@container(max-width:420px){
+ #drift .driftHead h2{font-size:clamp(15px,5cqw,19px)}
+ #drift .driftHead div{gap:4px}
+ #drift .driftHead div button{min-width:34px;padding:0 7px}
+}
+#drift .driftHead div button:nth-child(2){width:42px;touch-action:manipulation;user-select:none}
+#resetDiscoveries{margin:auto;width:min(400px,90vw);padding:24px;box-sizing:border-box;background:#071c2e;color:#fff6d8;border:1px solid #488696;border-radius:18px;font:16px/1.5 system-ui;box-shadow:0 20px 60px #0009}
+#resetDiscoveries::backdrop{background:#030e19cc}
+#resetDiscoveries strong{font-size:21px}
+#resetDiscoveries form{display:flex;gap:12px;justify-content:flex-end}
+#resetDiscoveries button{border:1px solid #75afbc;background:#102e40;color:#dbffff;padding:10px 16px;border-radius:15px;font-weight:700;cursor:pointer}
+#resetDiscoveries button:last-child{background:#ffad68;color:#132331;border-color:transparent}

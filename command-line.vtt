@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00.160 --> 00:02.040
+The  interface  is  intention.  The
+
+00:02.040 --> 00:04.080
+shift  from  command  line  to  canvas
+
+00:04.080 --> 00:05.520
+is  a  transition  from  learning  the
+
+00:05.520 --> 00:07.160
+machine's  language  to  the  machine
+
+00:07.160 --> 00:08.040
+adapting  to  us.
+
+00:08.561 --> 00:10.281
+The  friction  funnel  shows  how  for
+
+00:10.281 --> 00:13.161
+decades,  executing  an  idea  required
+
+00:13.161 --> 00:14.681
+mastering  specific  software
+
+00:14.681 --> 00:16.841
+paradigms  and  syntax.  Today,  the
+
+00:16.841 --> 00:19.001
+interface  is  natural  language.
+
+00:19.001 --> 00:21.201
+Intention  flows  directly  to  output,
+
+00:21.201 --> 00:22.840
+bypassing  the  syntax  bottleneck
+
+00:22.840 --> 00:23.321
+entirely.
+
+00:23.842 --> 00:25.281
+This  chart  outlines  the  new
+
+00:25.281 --> 00:26.922
+diagnostic  framework  for  human
+
+00:26.922 --> 00:28.722
+computer  interaction,  contrasting
+
+00:28.722 --> 00:30.562
+legacy  computing  with  AI  native
+
+00:30.562 --> 00:32.562
+computing.  The  transition  changes
+
+00:32.562 --> 00:34.041
+the  foundational  definition  of
+
+00:34.041 --> 00:35.002
+digital  literacy.
+
+00:35.602 --> 00:37.003
+And  that's  where  bits  come  in.
+
+00:37.003 --> 00:38.682
+The  shift  fundamentally  changes  the
+
+00:38.682 --> 00:40.643
+medium  itself.  We  are  moving  from
+
+00:40.643 --> 00:42.603
+siloed  file  formats  to  raw
+
+00:42.603 --> 00:44.803
+potential.  Information  is  no  longer
+
+00:44.803 --> 00:45.963
+locked  in  its  container.
+
+00:46.284 --> 00:48.324
+Because  bits  are  bits,  modality
+
+00:48.324 --> 00:49.564
+shifts  are  now  fluid  and
+
+00:49.564 --> 00:51.644
+continuous.  Any  input  can  become
+
+00:51.644 --> 00:53.644
+any  output.  The  underlying  data
+
+00:53.644 --> 00:55.004
+remains  intact  while  the
+
+00:55.004 --> 00:57.164
+presentation  layer  adapts  instantly.
+
+00:57.524 --> 00:59.365
+To  harness  this  shift,  limitless
+
+00:59.365 --> 01:01.165
+possibility  requires  precise
+
+01:01.165 --> 01:03.484
+requests.  Without  parameters,  fluid
+
+01:03.484 --> 01:05.245
+modality  leads  to  hallucination  and
+
+01:05.245 --> 01:07.165
+generic  output.  The  practitioner's
+
+01:07.165 --> 01:09.085
+tool  shifts  from  creation  to
+
+01:09.085 --> 01:11.004
+accurate  specification.  You  are
+
+01:11.004 --> 01:12.365
+steering  the  system.
+
+01:12.686 --> 01:13.926
+grounding  the  model  involves
+
+01:13.926 --> 01:15.926
+retrieval  augmented  generation  or
+
+01:15.926 --> 01:18.806
+RAG.  RAG  ensures  the  AI  doesn't
+
+01:18.806 --> 01:20.606
+just  guess.  It  equips  the  model
+
+01:20.606 --> 01:22.766
+with  your  specific  retrieve  data
+
+01:22.766 --> 01:24.366
+before  generating  an  answer,
+
+01:24.366 --> 01:25.966
+ensuring  factual  accuracy.
+
+01:26.247 --> 01:27.967
+Yet  we  must  remember  that  greater
+
+01:27.967 --> 01:29.686
+context  demands  deeper  data
+
+01:29.686 --> 01:31.647
+awareness.  This  shifts  the  user's
+
+01:31.647 --> 01:33.607
+responsibility.  We  are  no  longer
+
+01:33.607 --> 01:35.167
+just  software  operators  but
+
+01:35.167 --> 01:37.007
+stewards  of  the  data  foundation.
+
+01:37.007 --> 01:39.486
+Responsibility,  security  and  context
+
+01:39.486 --> 01:41.167
+control  are  non-negotiable.
+
+01:41.208 --> 01:43.127
+personalization  is  achieved  through
+
+01:43.127 --> 01:44.807
+persistent  memory  and  active
+
+01:44.807 --> 01:46.447
+revision.  The  machine  adapts
+
+01:46.447 --> 01:48.047
+through  iterative  feedback  and  the
+
+01:48.047 --> 01:49.648
+need  for  precise  specification
+
+01:49.648 --> 01:51.448
+decreases  as  the  system  retains
+
+01:51.448 --> 01:52.888
+your  operational  context.
+
+01:53.169 --> 01:55.129
+Synthesizing  the  new  paradigm  is
+
+01:55.129 --> 01:57.168
+the  AI  practitioner's  stack.
+
+01:57.168 --> 01:59.369
+Mastering  AI  requires  orchestrating
+
+01:59.369 --> 02:01.169
+this  entire  stack  from  ethical
+
+02:01.169 --> 02:03.009
+data  stewardship  at  the  foundation
+
+02:03.009 --> 02:04.809
+to  fluid  modality  execution  at  the
+
+02:04.809 --> 02:05.409
+surface.
+
+02:05.730 --> 02:07.530
+To  deepen  the  skill,  consider  the
+
+02:07.530 --> 02:09.689
+AI  certificate.  The  program  trains
+
+02:09.689 --> 02:11.090
+professionals  in  the  complete
+
+02:11.090 --> 02:13.010
+practitioner  stack,  equipping  you
+
+02:13.010 --> 02:15.009
+to  lead  the  transition  from  syntax
+
+02:15.009 --> 02:15.650
+to  synergy.

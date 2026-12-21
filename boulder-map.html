@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Guide · The Academic Years</title>
+<script src="fieldbook.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#252621;color:#242520;font-family:Arial,sans-serif}
+main{margin:auto;width:min(100%,134dvh);background:#faf6e9;container-type:inline-size}
+body{min-height:100dvh;display:grid;align-content:center}
+header,footer{background:#191c19;color:white;display:flex;align-items:center;padding:0 2cqw;gap:1.4cqw}
+header{height:7cqw;border-bottom:.4cqw solid #cfb579}
+header svg{width:6cqw;color:#e6cb90}
+h1{font:normal 3.15cqw Georgia;margin:0;letter-spacing:-.04em}
+header span{font-size:1.15cqw;border-left:1px solid #978b69;padding:.6em 1.3em;color:#e8cf95;letter-spacing:.18em;font-weight:bold;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+header a{margin-left:auto;font-size:1.26cqw;color:#f2dfb6;padding:.7em;border:1px solid #958765}
+header a:hover{background:#423e31}
+section{display:grid;grid-template-columns:65% 35%}
+#viewport{overflow:auto;position:relative;scrollbar-width:thin}
+figure{position:relative;aspect-ratio:1/1;margin:0;background:#dfd6b7 url(boulder-guide.webp) center/100% 100% no-repeat}
+.land{position:relative;min-width:0;aspect-ratio:1/1;width:100%}
+#viewport{position:absolute;inset:0}
+.controls{position:absolute;bottom:1cqw;left:1cqw;display:flex;box-shadow:0 2px 7px #0005}
+button{background:#fffbec;color:#25251e;border:0;border-right:1px solid #d0c9b6;width:max(2.65cqw,34px);height:max(2.65cqw,34px);font:bold 20px Arial;cursor:pointer}
+button:hover{background:#efd597}
+nav{border-left:.42cqw solid #cfb579;display:flex;flex-direction:column;padding:1cqw 1.5cqw 1.25cqw;justify-content:space-between}
+h2{font:bold 1.68cqw Georgia;margin:0}
+h3{margin:0;color:var(--c);font-size:1.13cqw;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid #c6bda5;padding-top:.4cqw}
+nav a{display:flex;align-items:center;font-size:1.32cqw;gap:.68cqw;line-height:1.25;padding:.035cqw .2cqw}
+b,.pin{color:white;background:var(--c);display:grid;place-items:center;border-radius:50%;font:bold 1.05cqw Arial;width:1.85cqw;aspect-ratio:1}
+nav a.active{background:#e7d5a8}
+.pin{position:absolute;transform:translate(-50%,-50%);width:max(2.65cqw,23px);font-size:max(1.26cqw,12px);border:max(2px,.18cqw) solid #fffbed;box-shadow:0 2px 4px #0009,0 0 0 1px #0005}
+.pin.active{z-index:2;box-shadow:0 0 0 4px #ffda74,0 3px 8px #0008}
+#label{position:absolute;top:1cqw;left:50%;transform:translateX(-50%);white-space:nowrap;color:white;background:#181e1bed;padding:.6em 1em;font:bold max(13px,1.3cqw) Arial;pointer-events:none;z-index:4}
+footer{justify-content:space-between;height:2.8cqw;font-size:1cqw;color:#ebdeb9}
+footer a{text-decoration:underline}
+@media(max-width:850px){
+main{width:100%}header{height:auto;padding:14px 3vw}h1{font-size:5vw}header span{font-size:2vw;padding:.5em;letter-spacing:.06em}header a{font-size:12px}section{display:block}.land{aspect-ratio:1/1}nav{border:0;display:block;padding:15px 6vw}h2{font-size:24px}h3{font-size:13px;margin:12px 0 5px;padding:10px 0 3px}nav a{font-size:17px;gap:12px;padding:6px 0}b{width:25px;font-size:14px}footer{font-size:12px;height:auto;padding:14px;flex-wrap:wrap}.controls{bottom:6px;left:6px}}
+
+#card{position:absolute;z-index:5;left:33%;top:8%;width:60%;background:#fff9e9;color:#292920;padding:1.1%;box-shadow:0 6px 25px #18120c70;pointer-events:none;font: bold max(13px,1.45cqw) Georgia}
+#card img{display:block;width:100%;clip-path:inset(0 0 0 0);aspect-ratio:2.19;object-fit:cover;object-position:top;margin-bottom:2%}
+#card span:not([hidden]){display:block;font:normal max(11px,1.1cqw) Arial;margin-top:.32em}
+#card:not([hidden]){animation:reveal .18s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(5px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){#card:not([hidden]){animation:none}}
+.pin.center{background:#9a351b;box-shadow:0 0 0 3px #f7c257,0 3px 6px #0009}
+.center:after{position:absolute;content:'';inset:-30% -75% -135%}
+@media(max-width:850px){#card{width:66%;left:32%;top:5%}}
+</style>
+<main>
+<header><svg viewBox="0 0 96 56" fill="currentColor" aria-hidden="true"><path d="M0 48L28 15 34 23 53 1 71 27 77 19 96 48H89L76 29 69 38 52 11 24 48H16L30 29 28 25 8 48ZM34 48L52 21 57 31 49 29 45 40 61 35 68 48ZM0 52H96V55H0Z"/></svg><h1>The Academic Years</h1><span>Campus Guide</span><a href="index.html">← Jetson 3030</a></header>
+<section>
+<div class="land"><div id="viewport"><figure aria-label="Illustrated campus with numbered destinations"></figure></div>
+<div id="card" hidden><img src="ceps-center.webp" alt="White brick façade and Continuing Education Center sign">Continuing Education Center<span>CU Boulder　 ·　 2006–11</span><span id="tap" hidden>Tap 19 again to visit →</span></div><div class="controls"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button aria-label="Fit map">⤢</button></div><output id="label" hidden></output></div>
+<nav aria-label="Campus directory"><h2>Visitor Directory</h2></nav>
+</section>
+<footer><span>Illustrated campus inspired by the University of Colorado Boulder</span><a href="The-Night-Lab.html#notes">Field notes · 1991–2000 →</a></footer>
+</main>
+<script>
+window.folioStamp('map')
+const data=[
+['Academic history','#87362a','The-Night-Lab.html',['lab','The Night Lab'],['parkland','Parkland College · 1991–93'],['denver','CU Denver · 1993–97'],['siu','Southern Illinois University · to 2000']],
+['Studios & labs','#135456','The-Night-Lab.html',['typewall','Type Room'],['hopper','Card Reader'],['suite87','Tape Edit Suite'],['darkroom','Darkroom'],['portrait','Portrait Gallery']],
+['Photography','#294c7a','photography.html',['parlor','Denver Photo Gallery'],['hall','Gallery Hall'],['eighties','1980s Gallery'],['nineties','1990s Gallery'],['critique','Critique Room']],
+['Disc archive','#70426a','disc-shelf.html',['','DVD & CD-ROM Menu'],['designDisc','Elements of Design · Thesis'],['vpdisc','Video Professor · Photoshop'],['nreldisc','NREL · Renewable Energy']],['Continuing education','#87362a','boulder.html',['ceps','CU Boulder · CEPS · 2006–11']]]
+const points=[[45,42],[29,38],[36,34],[48,35],[24,51],[35,54],[40,48],[32,45],[28,56],[49,54],[56,51],[61,57],[67,52],[68,62],[64,70],[56,68],[50,65],[45,60],[23.6,28.5]]
+const nav=document.querySelector('nav'),fig=document.querySelector('figure'),label=document.querySelector('output'),view=document.querySelector('#viewport')
+const card=document.getElementById('card'),tap=document.getElementById('tap')
+let armed=false
+function hidePhoto(){armed=false;card.hidden=true;tap.hidden=true}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){hidePhoto();label.hidden=true}})
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.center'))hidePhoto()})
+view.addEventListener('scroll',hidePhoto)
+let n=0
+for(const [heading,color,url,...stops] of data){
+ const h=document.createElement('h3');h.textContent=heading;h.style.setProperty('--c',color);nav.append(h)
+ for(const [id,name] of stops){
+ const [x,y]=points[n++],link=document.createElement('a'),pin=document.createElement('a')
+ link.href=pin.href=url+(id?'#'+id:'')
+ const number=document.createElement('b');number.textContent=pin.textContent=n
+ link.append(number,name);nav.append(link)
+ pin.className='pin';pin.style.left=x+'%';pin.style.top=y+'%';pin.setAttribute('aria-label',n+' '+name);fig.append(pin)
+ if(id==='ceps'){
+ pin.classList.add('center')
+ pin.setAttribute('aria-describedby','card')
+ let touch=false
+ pin.onpointerdown=e=>touch=e.pointerType!=='mouse'
+ pin.onclick=e=>{
+ if(touch&&e.detail&&!armed){e.preventDefault();armed=true;tap.hidden=false;card.hidden=false}
+ touch=false
+ }
+}
+for(const a of [link,pin]){
+ a.style.setProperty('--c',color)
+ function highlight(on){
+ link.classList.toggle('active',on);pin.classList.toggle('active',on)
+ if(id==='ceps'){
+ label.hidden=true
+ if(on){
+ const rect=pin.getBoundingClientRect(),base=view.getBoundingClientRect()
+ card.style.left=(rect.x-base.x>base.width*.64?'2%':'32%')
+ card.hidden=false
+ }else if(!armed)hidePhoto()
+ return
+ }
+ label.hidden=!on;label.textContent=number.textContent+' · '+name
+ }
+ a.onmouseenter=a.onfocus=()=>highlight(true)
+ a.onmouseleave=a.onblur=()=>highlight(false)
+ }
+ }
+}
+let zoom=1
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+ const x=(view.scrollLeft+view.clientWidth/2)/fig.offsetWidth,y=(view.scrollTop+view.clientHeight/2)/fig.offsetHeight
+ zoom=i===2?1:Math.min(3,Math.max(1,zoom+(i?0.5:-0.5)))
+ fig.style.width=zoom*100+'%'
+ view.scrollTo(x*fig.offsetWidth-view.clientWidth/2,y*fig.offsetHeight-view.clientHeight/2)
+})
+</script></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="fieldbook.js"></script><title>The Architecture of Influence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080604;color:#fff3d2;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main{position:relative;width:min(100vw,177.68dvh);aspect-ratio:1672/941;overflow:hidden;container-type:inline-size;user-select:none;isolation:isolate}
+#world,#photo,canvas,#effects,#interlude{position:absolute;inset:0;width:100%;height:100%}
+#world,#photo{transition:filter 1.6s,transform 2s}
+canvas,#effects{pointer-events:none}
+button{position:absolute;border:0;background:none;padding:0;cursor:pointer;color:inherit;touch-action:manipulation}
+button:focus-visible{outline:2px solid #fcdb93;outline-offset:2px}
+.hot{border-radius:45%;transition:box-shadow .5s}
+.hot:is(:hover,:focus-visible){box-shadow:inset 0 0 2cqw #ffdc8a35}
+#ribbon{top:0;left:4%;width:3%;min-width:24px;height:11%;background:linear-gradient(95deg,#360e0c,#a33e24 44%,#64170e 87%,#310906);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);font:1.1cqw Georgia;color:#ffdc96;transform:translateY(-23%);transition:transform .4s;z-index:8}
+#ribbon:hover,#ribbon:focus-visible{transform:none}
+#interlude{display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse,#16120ee8,#080504fa);pointer-events:none;transition:opacity 1s;z-index:6}
+small{font:1.2cqw monospace;letter-spacing:.22em;text-transform:uppercase;color:#e6b774}
+h1{font:italic 6cqw Georgia;margin:1.7cqw 0}
+em{font:italic 1.7cqw Georgia;color:#e6c9a1}
+p{font:2cqw/1.45 Georgia;max-width:62cqw;margin:2cqw auto}
+#note{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);width:78%;text-align:center;pointer-events:none;font:italic 2cqw/1.4 Georgia;text-shadow:0 2px 5px black;opacity:0;transition:opacity .65s;z-index:5}
+#note:before{content:'';position:absolute;inset:-6cqw -14cqw;background:linear-gradient(transparent,#080403dc);z-index:-1}
+#effects>*{position:absolute}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main><div id=world><img id=photo alt=""><div id=effects></div><canvas width=1672 height=941></canvas></div><div id=note role=status></div><div id=interlude></div><button id=ribbon aria-label="Return to the upper library"></button></main>
+<script src=volumes.js></script><script src=reading.js></script></html>

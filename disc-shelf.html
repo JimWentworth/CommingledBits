@@ -1,0 +1,108 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>DVD Menu · The Academic Years</title><script src="fieldbook.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#01030b;color:#f1f9ff;font:16px Arial,sans-serif}
+main{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;width:min(100vw,177.7dvh);aspect-ratio:16/9;background:radial-gradient(ellipse at 81% 41%,#427dc7,transparent 40%),linear-gradient(160deg,#020923,#10367d 49%,#03123b 80%,#020616)}
+main:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0001 2px 3px);z-index:3}
+#trails{position:absolute;width:110%;height:100%;left:-5%;top:0;z-index:-2;animation:drift 11s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,3%) scaleY(1.08)}}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:6%;right:6%;font:bold 1.14cqw Arial;letter-spacing:.2em;text-transform:uppercase}
+header{top:6%;color:#ccedff;border-bottom:1px solid #97e3ff77;padding-bottom:1cqw}
+footer{bottom:5%;border-top:1px solid #97e3ff77;padding-top:1.25cqw;letter-spacing:.09em;color:#adc9f0}
+a,button{color:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit}
+a:hover,button:hover{color:#ffdf57}a:focus-visible,button:focus-visible{outline:.18cqw solid #ffefab;outline-offset:.24cqw}
+h1{font:italic bold 5.5cqw Georgia;margin:0 0 1.8cqw;letter-spacing:-.05em;color:#f4fcff;text-shadow:0 .24cqw #112753,0 0 1.4cqw #92dcff66}
+article{position:absolute;left:7%;width:49%;top:19%}
+nav{display:grid;gap:.45cqw}
+nav button{text-align:left;font:bold 2.18cqw Arial;letter-spacing:-.02em;position:relative;padding:1cqw 0 1cqw 3.4cqw;text-shadow:0 .16cqw .35cqw #001231}
+nav button:before{content:'▶';position:absolute;left:.87cqw;top:1.4cqw;font-size:1.48cqw;visibility:hidden}
+nav button[aria-pressed=true]{color:#ffe65d;background:linear-gradient(90deg,#061639c9,transparent);text-shadow:0 0 1cqw #f6b91970}
+nav button[aria-pressed=true]:before{visibility:visible}
+figure{position:absolute;margin:0;right:7%;width:34%;top:15%;text-align:center;perspective:95cqw}
+#case{display:block;width:100%;border-radius:50%;position:relative;filter:drop-shadow(1.3cqw 2.1cqw 1.8cqw #000a);transform:rotateY(-18deg) rotateZ(6deg);transition:transform .45s}
+#case:hover{transform:rotateY(-7deg) rotateZ(0)}
+img{display:block;width:100%;aspect-ratio:1}
+#case:after{position:absolute;content:'';inset:1.6%;border-radius:50%;background:conic-gradient(transparent 10%,#d7fbff35,transparent 28% 60%,#fff3,transparent 79%);animation:spin 14s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+figcaption{margin-top:1cqw;color:#a5ddff;font:bold 1.1cqw monospace;letter-spacing:.18em;text-transform:uppercase}
+h2{font:italic bold 3.7cqw/1 Georgia;letter-spacing:-.03em;margin:1.3cqw 0}
+small{color:#ffdf57;font:bold 1.15cqw monospace;letter-spacing:.14em;text-transform:uppercase}
+p{font:1.64cqw/1.42 Arial;max-width:42cqw;margin:1.1cqw 0}
+#info button{font-weight:bold;color:#ffdf57;font-size:1.55cqw;padding:1cqw 0;margin-right:2cqw}
+#shape:not([hidden]){display:block;width:fit-content;color:#ffe07e;font:bold max(16px,1.7cqw) sans-serif;padding:.45em 0}#status{color:#bad5ed;font-size:1.2cqw}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-aspect-ratio:4/5){
+ main{width:100vw;aspect-ratio:auto;min-height:max(100dvh,162vw)}
+ header,footer{font-size:2.4cqw;letter-spacing:.05em;padding:3cqw 0}header{top:1%}footer{bottom:2%}
+ figure{top:11%;width:47%;right:26.5%}figcaption,small{font-size:2.7cqw}
+ article{top:46%;width:86%}h1{font-size:10cqw}nav button{font-size:5cqw;padding:3.3cqw 0 3.3cqw 6cqw}nav button:before{font-size:3.5cqw;top:4.2cqw}
+ h2{font-size:7cqw;margin:3cqw 0}p{font-size:3.9cqw;max-width:none;margin:3cqw 0}#status{font-size:3.2cqw}#info button{font-size:4cqw;padding:3cqw 0}
+}
+</style>
+<main>
+<svg id="trails" viewBox="0 0 1000 563" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ray"><stop stop-color="#356bdf"/><stop offset=".64" stop-color="#8af6ff"/><stop offset="1" stop-color="#1e8bff"/></linearGradient></defs><g stroke="url(#ray)" fill="none"></g></svg>
+<header><a href="campus.html">◀ Academic Years</a><span>DVD　 /　 CD-ROM</span></header>
+<article id="menu"><h1>Disc Library</h1><nav aria-label="Select a title"></nav></article>
+<article id="info" hidden><small></small><h2></h2><p id="note"></p><p id="status"></p><a hidden id="shape" target="_blank" rel="noopener" href="https://jimwentworth.github.io/shockwave-recreations/shape-movie/">▶ Play Shape Movie ↗</a><button id="back">◀ Main menu</button><button id="next">Next title ▶</button></article>
+<figure><button id="case"><img alt=""></button><figcaption></figcaption></figure>
+<footer><a href="The-Night-Lab.html#lab">Night Lab</a><span id="hint">▲ ▼ Select　 Enter Open</span><span id="pos"></span></footer>
+</main>
+<script>
+const q=s=>document.querySelector(s)
+const titles=[
+ ['designDisc','Elements of Design','Graduate thesis','Elements of Design','Jim Wentworth’s graduate thesis in interactive media.','Shape Movie was restored from Shape_Movie.dcr. Choose Line in the player for chapter II.'],
+ ['vpdisc','Video Professor','PC CD-ROM','Learn Photoshop','Video Professor’s computer-based training lessons introduced learners to Adobe Photoshop.','Project record · Original disc unavailable'],
+ ['nreldisc','NREL','DVD','Renewable Energy Training','Training DVD for the National Renewable Energy Laboratory. Jim Wentworth served as a Director consultant.','Project record · Original disc unavailable']
+]
+for(let i=0;i<58;i++){
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path')
+ p.setAttribute('d','M-10 '+(482-i*2)+' C 375 '+(255+i*6)+' 530 '+(725-i*9)+' 1100 '+(56+i*3))
+ p.setAttribute('opacity',i%12===0 ? .68 : .17);q('svg g').append(p)
+}
+let index=0
+const keys=titles.map(([id,name],i)=>{
+ const b=document.createElement('button');b.textContent=name
+ b.onfocus=()=>select(i);b.onpointerenter=e=>{if(e.pointerType==='mouse')select(i)}
+ b.onclick=()=>openTitle(i);q('nav').append(b);return b
+})
+function select(i){
+ index=(i+titles.length)%titles.length
+ const [id,name,format,title]=titles[index]
+ keys.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)))
+ q('img').src=id+'.svg';q('#case').setAttribute('aria-label','Open '+title)
+ q('figcaption').textContent=format+' · Archive illustration'
+ q('#pos').textContent='Title 0'+(index+1)+' / 03'
+}
+function openTitle(i){location.hash=titles[i][0]}
+function draw(focus){
+ const i=titles.findIndex(t=>t[0]===location.hash.slice(1))
+ const inside=i!==-1
+ q('#menu').hidden=inside;q('#info').hidden=!inside
+ select(inside?i:index)
+ q('#hint').textContent=inside?'◀ ▶ Titles　 Esc Menu':'▲ ▼ Select　 Enter Open'
+ q('#case').disabled=inside
+ if(inside){
+  const [id,name,format,title,note,status]=titles[i]
+  q('small').textContent='Title 0'+(i+1)+'　/　'+format
+  q('#shape').hidden=id!=='designDisc';q('h2').textContent=title;q('#note').textContent=note;q('#status').textContent=status
+  window.folioStamp(id)
+ }
+ if(focus)(inside?q(i===0?'#shape':'#back'):keys[index]).focus({preventScroll:true})
+}
+q('#back').onclick=()=>location.hash='menu'
+q('#next').onclick=()=>openTitle((index+1)%titles.length)
+q('#case').onclick=()=>openTitle(index)
+onhashchange=()=>draw(true)
+onkeydown=e=>{
+ const inside=q('#menu').hidden
+ if(e.key==='Escape') {if(inside)q('#back').click();else location.href='campus.html'}
+ if(e.key==='Enter'&&!inside&&e.target===document.body)openTitle(index)
+ if(['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].includes(e.key)){
+  e.preventDefault();const j=(index+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1)+titles.length)%titles.length
+  if(inside)openTitle(j);else keys[j].focus()
+ }
+}
+draw(false)
+</script></html>

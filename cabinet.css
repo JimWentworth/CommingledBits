@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+dialog{margin:auto;padding:0;background:#140c07;color:#fce4ad;border:1px solid #9c713f;border-radius:12px;max-height:96dvh;max-width:98vw;width:min(96vw,150vh,1580px);overscroll-behavior:contain;box-shadow:0 25px 80px black;font:18px Georgia,serif}
+dialog::backdrop{background:#080503ed}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+footer,small{font:600 clamp(10px,1.2vw,14px) monospace;text-transform:uppercase;letter-spacing:.12em}
+h2,h3{margin:0;font:italic bold clamp(22px,2.5vw,38px) Georgia}
+button{color:inherit;cursor:pointer;background:transparent;border:0}
+.exit,.back{width:38px;height:38px;border:1px solid #ab8959;border-radius:50%;font-size:26px}
+:focus-visible{outline:3px solid #ffd474;outline-offset:2px}
+.scene{position:relative;aspect-ratio:840/473;container-type:inline-size;background:url(cabinet.webp) center/100% 100%;overflow:hidden}
+.drawer{position:absolute;width:16.19048%;height:18.39323%;background-image:url(cabinet.webp);background-size:617.647% 543.678%;padding:0;transition:transform .32s,box-shadow .32s,filter .32s;border-radius:3%}
+.drawer span{position:absolute;left:51%;top:33%;transform:translate(-50%,-50%);font:italic bold 1.02cqw Georgia;color:#341d0b}
+.drawer.seen:after{content:'✓';position:absolute;right:10%;top:10%;color:#ffeebd;font-weight:bold}
+.drawer:hover,.drawer:focus-visible,.drawer.open{transform:scale(1.06) translateY(4%);z-index:2;filter:brightness(1.26);box-shadow:0 -6px 0 #130801,0 10px 14px #000}
+.drawer.open{transform:scale(1.13) translateY(19%);box-shadow:0 -2cqw #120803,0 16px 24px #000}
+.light,i{pointer-events:none;position:absolute}
+.light{inset:0;background:radial-gradient(circle at 5% 38%,#ffac4366,transparent 29%);animation:lamp 2.8s infinite alternate}
+i{background:#ffda88;width:2px;height:2px;border-radius:100%;box-shadow:0 0 5px gold;animation:dust 14s infinite linear}
+@keyframes lamp{0%,32%,76%{opacity:.35}26%,65%,100%{opacity:.85}}
+@keyframes dust{0%,100%{opacity:0}50%{opacity:.7}100%{transform:translate(3vw,-10vh)}}
+.still :is(i,.light){display:none}
+.card{width:min(440px,90vw);background:linear-gradient(120deg,#fff1ce,#ebcea0);color:#381e12;padding:30px;border:5px double #875522}
+.card::backdrop{background:#100800aa}
+.back{position:absolute;right:10px;top:10px}
+h3{font-size:26px;margin-top:20px}
+p{line-height:1.4}
+a{display:block;text-align:center;background:#472619;color:#fff1c3;text-decoration:none}
+img{width:100%;height:clamp(90px,28vh,210px);object-fit:contain;background:#1f140d;display:block}
+b{display:block;padding:12px}
+@media(max-width:700px){.scene{background-size:143% 143%;aspect-ratio:1.72}.drawer{width:23.15%;height:26.3%;left:calc(var(--x))!important;top:var(--y)!important}.drawer span{font-size:1.65cqw}.drawer.seen:after{font-size:9px}header,footer{padding:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}i{display:none}}
+@media(max-width:700px){.drawer span{background:#edcf95;font-size:clamp(10px,2.6cqw,14px);border:1px solid #81552e;padding:1px 4px;border-radius:2px}}
+/* Separate the two wings along the mounted specimen's body. */
+.specimen{position:absolute;left:89.04762%;top:65.53911%;width:6.66667%;height:8.87949%;padding:0;border-radius:45%}
+.specimen span,.specimen span:after{position:absolute;inset:0;clip-path:var(--edge)}
+.specimen span{background:linear-gradient(90deg,#382319,#1c130e,#39261a)}
+.specimen span:first-child{--edge:polygon(48% 47%,34% 22%,14% 6%,1% 4%,4% 42%,8% 55%,15% 57%,11% 68%,20% 95%,34% 98%,48% 60%)}
+.specimen span:last-child{--edge:polygon(52% 47%,68% 20%,87% 6%,99% 4%,96% 43%,92% 55%,85% 57%,89% 68%,80% 95%,66% 98%,52% 60%)}
+.specimen span:after{content:"";background:url(cabinet.webp) 95.40816% 71.92575% / 1500% 1126.19048%;transform-origin:50% 53%}
+@media(prefers-reduced-motion:no-preference){
+dialog[open]:not(.still) .specimen span:after{animation:flutter 5.4s ease-in-out infinite}
+dialog[open]:not(.still) .specimen:is(:hover,:focus-visible) span:after{animation-duration:1.8s}
+}
+@keyframes flutter{0%,8%,17%,26%,100%{transform:scale(1);filter:none}4%,21%{transform:scale(.78,1.025);filter:brightness(1.32)}12%{transform:scale(.91,1.01);filter:brightness(1.15)}}
+dialog.portal{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;overflow:hidden}
+dialog.portal,dialog.portal::backdrop{background:transparent}
+.portal canvas{display:block;width:100%;height:100%}
+
+.fern{position:absolute;left:58.6%;top:0;width:7.7%;height:11%;z-index:4;padding:0}
+.fern:hover,.fern:focus-visible{background:#ffcb6720;box-shadow:0 0 16px #ffbf5844}
+dialog>.fernPaint{position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none;z-index:90}
+@media(max-width:700px){
+ .fern{background:url(cabinet.webp) 63.5% 0/1300% 910%;box-shadow:0 1px 3px #000;border:1px solid #876031;left:61%;width:10%;height:13%}
+}
+.keyDrawer.seen:has(+ .studyKey:not([hidden])):after{content:none}
+.studyKey:not([hidden]){display:grid;place-items:center;position:absolute;z-index:4;left:calc(var(--left) + 14%);top:calc(var(--top) + 2.55%);transform:translate(-50%,-50%);width:max(26px,2.5cqw);aspect-ratio:1;padding:0;color:#ffeebd}
+.studyKey svg{width:clamp(13px,1.32cqw,22px);height:auto;transform:rotate(-38deg);stroke-width:4;pointer-events:none}
+.studyKey:hover svg,.studyKey:focus-visible svg{filter:drop-shadow(0 0 3px #ffc25d);color:white}
+.shelfScope{position:absolute;z-index:4;left:92.3%;top:4.3%;width:6%;height:15.8%;padding:0;border-radius:30%}
+.shelfScope:hover,.shelfScope:focus-visible{box-shadow:inset 0 0 1.6cqw #ffd18333}
+@media(max-width:700px){
+ .studyKey:not([hidden]){left:calc(var(--x) + 19.9%);top:calc(var(--y) + 4.2%)}
+ .shelfScope{left:87%;top:0;width:10%;height:13%;background:url(cabinet.webp) 100% 2.4% / 1000% 588.235%;border-radius:1px}
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724" viewBox="0 0 2172 724">
+ <defs>
+  <radialGradient id="plasma">
+   <stop stop-color="#fff"/>
+   <stop offset=".14" stop-color="#bbffff" stop-opacity=".97"/>
+   <stop offset=".34" stop-color="#22eaff" stop-opacity=".79"/>
+   <stop offset=".68" stop-color="#148aff" stop-opacity=".28"/>
+   <stop offset="1" stop-color="#355aff" stop-opacity="0"/>
+  </radialGradient>
+  <g id="engine" fill="url(#plasma)">
+   <ellipse rx="95" ry="79"/>
+   <ellipse cx="-111" rx="145" ry="23"/>
+   <ellipse cx="-67" rx="82" ry="7"/>
+   <ellipse rx="24" ry="32"/>
+   <ellipse rx="139" ry="3" opacity=".78"/>
+  </g>
+ </defs>
+ <use href="#engine" transform="translate(989 395) rotate(-6.5) scale(.86)"/>
+ <use href="#engine" transform="translate(1143 454) rotate(-9)"/>
+</svg>

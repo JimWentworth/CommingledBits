@@ -1,0 +1,750 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="fieldbook.js"></script><title>Rack Ball Toss • After Dark</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#110807;color:#ffe3a5;display:grid;place-items:center;height:100dvh;font-family:Georgia,serif}main{width:min(100vw,177.68dvh);aspect-ratio:1672/941;position:relative;overflow:hidden;container-type:inline-size;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;background:#130904}canvas,img{position:absolute;width:100%;height:100%;pointer-events:none}main:focus-visible{outline:2px solid gold;outline-offset:-2px}
+footer{position:absolute;top:68.3%;left:30.8%;width:38.4%;height:3.4%;pointer-events:none;color:#ffdb88;text-shadow:0 2px 2px #210601,0 0 5px #4d0803;font:bold 1.28cqw Georgia;letter-spacing:.1em;display:flex;justify-content:space-around;gap:12%;align-items:center}
+strong{flex:1;text-align:center;background:radial-gradient(ellipse,#670d09bf,transparent 71%)}
+strong:before,strong:after{content:' ✦ ';font-size:.75em}
+#msg{position:absolute;top:100%;left:0;width:100%;text-align:center;color:#ffda95;font:bold .89cqw Georgia;letter-spacing:.07em}
+.prize{position:absolute;display:grid;place-items:center;transform-origin:bottom;animation:rise .64s .34s backwards;background:linear-gradient(130deg,#fceabb,#b88646);border:.26cqw double #5e2c08;box-shadow:0 .2cqw .5cqw #130300;color:#321306;text-decoration:none;cursor:pointer;transition:scale .25s;padding:.18cqw;z-index:1}
+.prize img{position:static;width:100%;height:auto;max-height:3.6cqw;object-fit:contain}
+.prize span{font:bold .64cqw/1.05 Georgia;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.prize:hover,.prize:focus-visible{scale:2.35;z-index:3;outline:1px solid #ffdf8a}
+@keyframes rise{from{transform:perspective(300px) rotateX(-90deg);opacity:0}70%{transform:perspective(300px) rotateX(10deg)}to{transform:none}}
+#bar{position:absolute;left:15%;width:70%;top:75%;height:4%;background:linear-gradient(#110806,#4c1a0b);border:2px solid #ffc777;border-radius:25px;box-shadow:0 3px 10px black;pointer-events:none}#bar > b{position:absolute;top:50%;transform(-50%,-50%) rotate(45deg);width:1.8cqw;aspect-ratio:1;border:2px solid ivory;background:#f85;box-shadow:0 0 12px #ffab2e}
+button{font:bold max(13px,1.25cqw) Georgia;color:#47170d;background:linear-gradient(#ffe9a7,#d69b51);padding:.65em 1.5em;border:3px double #743616;border-radius:6px;cursor:pointer}
+#again{position:absolute;left:48%;top:63%;width:4%;height:8%;padding:0;border:0;background:radial-gradient(#ffe68855,transparent 70%);animation:ring 1s infinite alternate}
+@keyframes ring{to{box-shadow:0 0 1.4cqw #ffcc4e;filter:brightness(1.5)}}
+aside{z-index:5}
+aside{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;background:radial-gradient(ellipse at center,#622318,#170508 64%);cursor:auto;overflow:hidden;text-align:center}
+aside:before,aside:after{content:"";position:absolute;inset:0 75% 0 0;background:repeating-linear-gradient(83deg,#220007,#8e101c 12%,#380207 19%);box-shadow:0 0 55px black;animation:open 1.3s both}
+aside:after{inset:0 0 0 75%;--p:-102%}
+@keyframes open{from{transform:translateX(var(--p,102%))}}
+h1{font:italic bold 7cqw Georgia;margin:1cqw;color:#ffd38d;text-shadow:0 .4cqw #65170c,0 0 35px #f609}p{font:italic 2cqw Georgia;margin:0 0 3cqw}small{letter-spacing:.32em;font:bold 1.2cqw Georgia;letter-spacing:.3em} [hidden]{display:none!important}
+#garden{position:absolute;inset:0;z-index:7;background:center/cover url(midway/flight.webp);animation:arrive 1.5s both;cursor:default}
+#stein{position:absolute;inset:62% 1% 10% 57%;background:transparent;border:none}
+#garden[hidden]{display:none}#garden:not([hidden])~canvas{z-index:8}
+@keyframes arrive{from{filter:brightness(0) blur(10px)}to{filter:none}}
+#bellMap{position:absolute;left:48%;top:65%;width:4%;height:6%;border:none;padding:0;background:transparent;cursor:pointer}
+#again{z-index:4}
+.prize.redeemed{border-color:#79654e;filter:sepia(.65)}
+#atlas{padding:0;border:0;width:min(100vw,177.68dvh);max-width:none;max-height:none;aspect-ratio:1672/941;background:#100804;animation:arrive .6s}
+#atlas::backdrop{background:#100804}
+#atlas img,#shore{position:absolute;inset:0;width:100%;height:100%}
+#fold,#coast,#back{position:absolute;background:transparent;padding:0;border:0}
+#fold{inset:0;width:100%;height:100%}
+#coast{left:74%;top:70%;width:24%;height:28%}
+#coast:hover{background:radial-gradient(#ffdb8140,transparent 70%)}
+#back{inset:0;width:100%;height:100%}
+#shore{background:center/100% 100% url(midway/shore.webp)}.gate,#moon,#ticket{position:absolute;border:none;padding:0;background:none;cursor:pointer}
+.gate{border-radius:38%}
+.gate[data-seen]::after{content:"✓";position:absolute;top:6%;right:8%;display:grid;place-items:center;width:1.48em;height:1.48em;border:3px double #77341d;border-radius:50%;background:radial-gradient(#ffedbe,#d7a456);color:#722418;font:bold clamp(10px,min(1.42vw,2.52vh),30px)/1 Georgia,serif;transform:rotate(-14deg);box-shadow:0 2px 4px #2e110894,inset 0 0 0 1px #fff1bc;pointer-events:none}
+.gate:hover,.gate:focus-visible{background:radial-gradient(ellipse,#fff1a754,transparent 73%)}
+#atlas button:focus-visible{outline:2px dotted #fff3ae;outline-offset:-4px}
+#room,#pub{position:absolute;inset:0;width:100%;height:100%;border:0;background:#100806;animation:arrive .65s}
+#pub{background:center/cover url(midway/flight.webp)}
+#moon{left:53%;top:11%;width:8%;height:14%;touch-action:none}
+#ticket{bottom:4%;left:2%;width:6%;min-width:36px;aspect-ratio:2.1;transform:rotate(-12deg);background:radial-gradient(#f6d68b,#b98039);border:4px double #682412;color:#842c16;font-size:1.5vw;box-shadow:0 4px 9px #160904;opacity:.76}
+#ticket[data-stubs]{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+#ticket[data-stubs][hidden]{display:none}
+#ticket::after{content:attr(data-stubs);font:clamp(5px,.55vw,10px)/1 sans-serif;letter-spacing:.3em;padding-left:.3em}
+#ticket:hover{opacity:1;transform:rotate(-6deg)}
+#atlas:not(.inside):after{content:'';position:absolute;inset:28% 42% 35% 38%;background:repeating-conic-gradient(#fff19a80 0deg,transparent 8deg 30deg);mask:radial-gradient(closest-side,transparent 50%,black 85%,transparent);animation:turn 24s linear infinite;pointer-events:none}
+@keyframes turn{to{transform:rotate(360deg)}}
+#bellMap{left:48%;top:65%}
+#hub{position:absolute;left:81.998%;top:34.113%;width:3.1%;min-width:26px;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:none;cursor:inherit;touch-action:none}
+#hub:focus-visible{outline:1px solid #ffd67a}
+#hub.charging:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(#fffbd8 5%,#ffbf48ab 32%,transparent 70%);box-shadow:inset 0 0 5px #ffce7588;animation:ignite 1.8s ease-in both}
+@keyframes ignite{from{opacity:.15;transform:scale(1.35)}to{opacity:1;transform:scale(.68);box-shadow:0 0 14px #ffb845}}
+#pub{container-type:inline-size}
+.tapstand{position:absolute;left:9%;bottom:13%;width:17%;height:43.2%;aspect-ratio:.70;transform:perspective(80cqw) rotateY(10deg) rotateX(-5deg) rotateZ(-1deg);padding:.62cqw;cursor:zoom-in;border:.17cqw solid #9b5725;border-radius:1.1cqw 1.1cqw .25cqw .25cqw;background:linear-gradient(113deg,#4a1c09,#ffcc75 19%,#703110 36%,#bc7333 71%,#321305);box-shadow:inset 0 0 0 .13cqw #ffc766, .45cqw .25cqw 0 #3e180b,1cqw 1cqw 1cqw #190702af;z-index:2}
+.tapstand:after{content:'';position:absolute;bottom:-5%;height:4.5%;left:-8%;width:118%;border-radius:.3cqw;background:linear-gradient(#ffca7a,#592009 22%,#8a431f 52%,#220c04 90%);box-shadow:.3cqw .34cqw .48cqw #1d0602}
+.tapstand .leaf{display:flex;align-items:center;justify-content:space-around;flex-direction:column;height:100%;background:radial-gradient(#224135,#091e19);border:.17cqw double #ca8f43;color:#ffd48c;font: bold 1.92cqw Georgia;letter-spacing:.07em;text-shadow:0 .13cqw #491900}
+#pub .tapstand .pour{position:static;display:block;width:auto;height:73%;max-width:92%;object-fit:contain;flex:none;border:.12cqw solid #c78d43;background:#091e19;filter:sepia(.15) brightness(.91)}
+.tapstand small{font:bold .69cqw Georgia;letter-spacing:.19em}
+#pub .tapstand:hover .pour{filter:none}
+#tasting{padding:.6vmin;border:2px solid #c18643;background:#301808;box-shadow:0 1vh 7vh black}
+#tasting::backdrop{background:#090403de}
+#tasting button{display:block;cursor:zoom-out;padding:0;border:0;background:none}
+#atlas #tasting img{position:static;display:block;width:auto;height:auto;max-width:85vw;max-height:87dvh}
+.spotlight{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.spotlight i{position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0;mask-image:radial-gradient(ellipse 6% 23% at 50% 46%,black 61%,transparent 100%);animation:guestTurn 360s ease-in-out infinite;animation-delay:var(--arrival)}
+.spotlight i+ i{inset:auto;left:41.0287%;top:21.7853%;width:17.9426%;height:42.508%;mask-image:radial-gradient(ellipse 36% 47% at 50% 51%,black 74%,transparent 100%)}
+@keyframes guestTurn{0%,17.5%,100%{opacity:0}1.666667%,15.833333%{opacity:1}}
+@keyframes guestStill{0%{opacity:1}16.666667%,100%{opacity:0}}
+.tapstand .leaf{position:absolute;inset:.62cqw;width:calc(100% - 1.24cqw);height:calc(100% - 1.24cqw);padding:0;cursor:zoom-in}
+.tapstand .turnPage{position:absolute;top:0;bottom:0;width:17%;padding:0;border:0;background:none;color:#ffd797;font:1.4cqw Georgia;cursor:pointer;text-shadow:0 1px 4px black}
+.tapstand .turnPage{z-index:3}.turnPage:first-child{left:0}.turnPage:last-child{right:0}
+.turnPage:hover{color:white}
+#pub .leaf.flight .pour{width:92%;height:auto;aspect-ratio:2.25;background:100% 88%/226% auto url(midway/flight.webp)}
+#tasting button:has(.flight){position:relative;width:min(84vw,150dvh);aspect-ratio:2.25;overflow:hidden}
+#atlas #tasting img.flight{position:absolute;inset:auto 0 -23% auto;width:226%;height:auto;max-width:none;max-height:none}
+@media(prefers-reduced-motion:reduce){.spotlight i{animation-name:guestStill;animation-timing-function:step-end}}
+#islandFM{position:absolute;left:57.8%;bottom:10%;width:10%;aspect-ratio:480/327;z-index:3;cursor:auto}
+#islandFM button{padding:0;border:0;cursor:pointer;color:#ffdc96;background:transparent;font:inherit}
+#islandFM #powerFM{position:absolute;inset:0;width:100%;height:100%;background:url(midway/island.webp) center/contain no-repeat;filter:brightness(.8) drop-shadow(3px 6px 3px #190900c9);transform:rotate(3deg);transition:filter .3s}
+#islandFM #powerFM:hover,#islandFM #powerFM[aria-pressed=true]{filter:brightness(1.14) drop-shadow(3px 6px 4px #210d00)}
+#powerFM:after{content:'';position:absolute;left:55%;top:47%;width:29%;height:13%;border-radius:50%;background:#ffb22e;box-shadow:0 0 12px 4px #ff9e20;mix-blend-mode:screen;opacity:.25}
+#powerFM[aria-pressed=true]:after{animation:fmLight 2.4s ease-in-out infinite alternate}
+@keyframes fmLight{to{opacity:.83}}
+#tunerFM{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:min(285px,67vw);padding:10px 12px;border:1px solid #d3944b;border-radius:12px;background:#0d2628f5;box-shadow:0 6px 25px #10060388;font:14px system-ui;color:#ffdc96;text-align:center;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+#islandFM:is(:hover,:focus-within,.tuning) #tunerFM{visibility:visible;opacity:1}
+#tunerFM div{display:flex;align-items:center;justify-content:space-between}
+#tunerFM small{letter-spacing:.18em;font:bold 10px system-ui;color:#e5b778}
+#tunerFM input{width:68%;accent-color:#ffa748;cursor:pointer}
+#islandFM #tunerFM button{width:34px;height:34px;font-size:24px}
+#islandFM #tunerFM button:hover{color:white}
+@media(prefers-reduced-motion:reduce){#powerFM[aria-pressed=true]:after{animation:none;opacity:.7}}
+</style>
+<main tabindex=0 aria-label="Rack ball toss. Hold over a row and release to throw. Keyboard up or down to pick a row, hold and release Space to throw."><img alt="Vintage carnival knockdown booth" src="midway/67bb37941cecdb1b.png"><div id=garden hidden><div class="spotlight" aria-hidden="true"><i style="--arrival:60s;background-image:url(midway/guest.webp)"></i><i style="--arrival:120s;background-image:url(midway/dreamer.webp)"></i><i style="--arrival:180s;background-image:url(midway/daisies.webp)"></i><i style="--arrival:240s;background-image:url(midway/bowler.webp)"></i><i style="--arrival:300s;background-image:url(midway/letter.webp)"></i><i style="--arrival:360s;background-image:url(midway/derby.webp)"></i></div><button id=stein aria-label="Return to the prizes"></button></div><canvas width=1672 height=941></canvas>
+<button id=finial aria-label="Enter the Projection Room" style="position:absolute;left:48%;top:1.1%;width:4%;height:7.6%;padding:0;background:none;border:none;box-shadow:none;z-index:5;cursor:pointer"></button><button id=hub aria-label="Hold the wheel hub"></button><div id=bar hidden><b></b></div>
+<footer><strong id=score>0 HITS</strong><strong id=left>6 BALLS</strong><span id=msg role=status>Hold over a row · Release to throw</span></footer>
+<button id=again hidden aria-label="Ring bell for another round"></button>
+<aside hidden><small>★　ADMIT ONE　★</small><h1>The Sideshow</h1><p>Forty years of photographic experiments</p><small>EXHIBITION FORTHCOMING</small><br><button>Back to the midway</button></aside><button hidden id=bellMap aria-label="Unfold carnival map"></button><dialog id=atlas aria-label="Midnight Midway"><img alt="Carnival map" src="midway/5e41c882789991e7.webp"><button id=fold aria-label="Fold map and resume"></button><iframe hidden id=room></iframe><div hidden id=pub><div class="spotlight" aria-hidden="true"><i style="--arrival:60s;background-image:url(midway/guest.webp)"></i><i style="--arrival:120s;background-image:url(midway/dreamer.webp)"></i><i style="--arrival:180s;background-image:url(midway/daisies.webp)"></i><i style="--arrival:240s;background-image:url(midway/bowler.webp)"></i><i style="--arrival:300s;background-image:url(midway/letter.webp)"></i><i style="--arrival:360s;background-image:url(midway/derby.webp)"></i></div><canvas width=1672 height=941></canvas><div class="tapstand"><button class="turnPage" aria-label="Previous tasting">‹</button><button class="leaf" type="button"></button><button class="turnPage" aria-label="Next tasting">›</button></div><dialog id="tasting"><button aria-label="Close photograph"><img alt="Half Acre Deep Imperial IPA beside a glass of amber beer"></button></dialog></div><div id=shore hidden><canvas id=waves width=1672 height=941></canvas><button id=back aria-label="Return to map"></button><div id=islandFM><button id=powerFM aria-pressed=false aria-label="Play Island Radio"></button><div id=tunerFM><small>ISLAND RADIO　·　57 FM</small><div><button id=prevFM aria-label="Previous tune">‹</button><span id=trackFM aria-live=polite></span><button id=nextFM aria-label="Next tune">›</button></div><div><label for=volumeFM>Volume</label><input type=range id=volumeFM min=0 max=1 step=.01 value=.38></div></div></div><button id=moon aria-label="Hold for current work"></button></div><button id=ticket hidden aria-label="Return to carnival map">★</button></dialog></main>
+<script>
+const q=s=>document.querySelector(s),m=q('main'),im=q('img'),c=q('canvas').getContext('2d'),msg=q('#msg'),bar=q('#bar'),again=q('#again'),tent=q('aside'),pi=Math.PI
+const targets=[[592,390,54,327,457],[715,391,54,330,457],[837,386,54,321,457],[962,390,54,329,457],[1086,390,55,326,457],[600,525,61,466,588],[757,525,60,465,588],[920,524,61,465,588],[1068,525,58,470,588]]
+function ball(x,y,r,angle){
+ c.save();c.translate(x,y);c.rotate(angle)
+ let g=c.createRadialGradient(-.4*r,-.48*r,0,0,0,r)
+ g.addColorStop(0,'#fff2cd');g.addColorStop(.55,'#d9ad79');g.addColorStop(.9,'#90582e');g.addColorStop(1,'#4d2816')
+ c.beginPath();c.arc(0,0,r,0,7);c.fillStyle=g;c.fill();c.clip()
+ for(let i=0;i<1500;i++){c.fillStyle=i%2?'#481f0c23':'#fff4cc33';c.fillRect(r*Math.sin(i*2.43),r*Math.cos(i*1.37),1.6,1)}
+ for(let sign of [-1,1])for(let j=-10;j<=10;j++){
+ let y=j*r/10,x=sign*r*(.43+.49*(j/10)**2)
+ c.strokeStyle='#922614';c.lineWidth=r*.047;c.beginPath();c.moveTo(x-r*.09,y-r*.05);c.lineTo(x+r*.09,y+r*.05);c.stroke()
+ }
+ c.restore()
+}
+let mode='idle',row=0,balls=6,hits=0,down=new Map(),start,phase,shot,pointer,audio,now=()=>performance.now()
+function sound(f,d,v=.09,wait=0,type='sine'){
+ if(!audio)return
+ let o=audio.createOscillator(),g=audio.createGain(),s=audio.currentTime+wait;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(audio.destination);o.start(s);o.stop(s+d)
+}
+function glow(x,y,r,p){const c=atlas.open&&current===11?q("#pub canvas").getContext("2d"):gameCanvas;let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,186,60,'+p+')');g.addColorStop(1,'#ffae3000');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+function aim(t){return 836+581*Math.sin(phase+(t-start)*.0042)}
+function begin(id){
+ if(mode!=='idle'||!im.naturalWidth)return
+ try{audio??=new AudioContext();audio.resume()}catch{}
+ pointer=id;mode='aim';start=now();phase=Math.random()*pi*2;bar.hidden=false
+ msg.textContent=(row?'Lower':'Upper')+' rack · Release to throw'
+}
+function cancel(){if(mode==='aim'){mode='idle';bar.hidden=true;msg.textContent='Hold over a row · Release to throw'}}
+function launch(id){
+ if(mode!=='aim'||id!==pointer)return
+ let t=now(),x=aim(t),curve=(Math.random()+Math.random()-1)*45
+ shot={t,x,curve,y:row?529:388}
+ mode='flight';bar.hidden=true;balls--;sound(105,.17,.07);update()
+}
+function update(){q('#left').textContent=balls+' BALL'+(balls===1?'':'S');q('#score').textContent=hits+' HIT'+(hits===1?'':'S')}
+const prizes=[["AI projects and canonical documents", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/ai-projects.html", "midway/2daae707e942478e.jpeg"], ["AI-assisted Canvas development with DesignPLUS", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/canvas-designplus.html", "midway/05eca058326a05fd.jpeg"], ["Asynchronous Training Development \u2014 Case Study", "https://jimwentworth.github.io/AI-Fluency-Toolkit/tasks/asynchronous-training/DEVELOPMENT-CASE-STUDY.html", "midway/c2ad35ab15cf684b.jpeg"], ["Better thinking, better prompting", "https://jimwentworth.github.io/ai-in-practice/posts/problem-solving.html", "midway/9e42fa9882a00436.jpeg"], ["Beyond the basic prompt", "https://jimwentworth.github.io/ai-in-practice/posts/prompt-patterns.html", "midway/1ee4a027c9f2f244.jpeg"], ["Building AI fluency, one concept at a time", "https://jimwentworth.github.io/ai-in-practice/posts/ai-concepts-for-faculty.html", "midway/fea82d1651349f39.jpeg"], ["Connecting AI Tools to Canvas: APIs and MCP", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/canvas-api-mcp.html", "midway/9475c26fddfc4ec1.jpeg"], ["Connecting GitHub and ChatGPT for Iterative Editing", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/chatgpt-github-editing.html", "midway/fcac4d3c81434c39.jpeg"], ["Course Design Sprint \u2014 Interactive Activity", "https://jimwentworth.github.io/AI-Fluency-Toolkit/tasks/faculty-institute/activities/sprint-activity.html", "midway/fd7e37275e111116.jpeg"], ["Creating a Project Dashboard for Tracking and Reporting", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/project-dashboards.html", "midway/73d65902e047248e.jpeg"], ["Creating media resources with NotebookLM", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/notebooklm-media.html", "midway/9ade5e930f3f2c18.jpeg"], ["Creating standalone HTML resources with Claude", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/standalone-html-claude.html", "midway/2829761d9b29c36a.jpeg"], ["Developing New Resources from Existing Project Knowledge", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/project-knowledge-reuse.html", "midway/0a398d6bdfec582a.jpeg"], ["Editing images using a JSON context file", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/editing-images-with-json.html", "midway/215918f5ed5a270a.jpeg"], ["Educational judgment", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/educational-judgment.html", "midway/2f67ff753b4b3940.jpeg"], ["Eight Lenses for AI Integration \u2014 Toolkit Activity", "https://jimwentworth.github.io/AI-Fluency-Toolkit/tasks/faculty-institute/activities/lenses-activity.html", "midway/e673b440fe7de896.jpeg"], ["Faculty Engagement Framework \u2014 AI Fluency Toolkit", "https://jimwentworth.github.io/AI-Fluency-Toolkit/framework/index.html", "midway/c6cb4c1473090af2.jpeg"], ["Generating a Question Bank for Import into the LMS", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/question-bank-lms-import.html", "midway/111eb5e25412fb4a.jpeg"], ["Generating and reviewing alternative text", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/alt-text.html", "midway/27d50082e2d5e147.jpeg"], ["Generating H5P and H5P-Style Interactive Learning Activities", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/generating-h5p-interactions.html", "midway/ae26540b770b1bb7.jpeg"], ["Generating images from visual references", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/image-reference-generation.html", "midway/8611ff6040625235.jpeg"], ["Generating Video Transcripts and Overviews with Gemini Notebook", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/gemini-notebook-video-transcripts.html", "midway/86568a2398c6e882.jpeg"], ["Getting Started with GitHub: Accounts, Repositories and Version History", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/getting-started-github.html", "midway/57e6e3e17992fbc1.jpeg"], ["Giving AI the right knowledge", "https://jimwentworth.github.io/ai-in-practice/posts/giving-ai-knowledge.html", "midway/3e467585af9d0fcc.jpeg"], ["Institutional Context \u2014 AI Fluency Toolkit", "https://jimwentworth.github.io/AI-Fluency-Toolkit/starter-kit/index.html", "midway/ec976829c8d48d71.jpeg"], ["Institutional technology choices", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/institutional-technology-choices.html", "midway/8f87a341dca89baa.jpeg"], ["Instructions context prompts", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/instructions-context-prompts.html", "midway/3c36fe8c8bbccbb9.jpeg"], ["Iterative collaboration with AI", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/iterative-collaboration.html", "midway/1f6a0658a2065ac5.jpeg"], ["Knowledge Library \u2014 AI Fluency Toolkit", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/index.html", "midway/17751c4879e68423.jpeg"], ["Learning and intellectual work", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/learning-and-intellectual-work.html", "midway/062b93f4cc3d730e.jpeg"], ["Making interactive learning accessible", "https://jimwentworth.github.io/ai-in-practice/posts/model-matching.html", "midway/7ac1b9ebfe1f421f.jpeg"], ["Map the connections", "https://jimwentworth.github.io/ai-in-practice/posts/conceptual-atlas.html", "midway/ee81662fb2e749b9.jpeg"], ["Match six AI concepts", "https://jimwentworth.github.io/citl-work-journal/artifacts/interactive/ai-concept-matching.html", "midway/1582204fc172becd.jpeg"], ["Organizing educational development with ChatGPT Projects", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/chatgpt-projects.html", "midway/bea808ae10102171.jpeg"], ["Prompt Library \u2014 AI Fluency Toolkit", "https://jimwentworth.github.io/AI-Fluency-Toolkit/prompt-library/index.html", "midway/941b90abd3702104.jpeg"], ["Retrieval-Augmented Generation (RAG)", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/rag.html", "midway/0bc22479b2608d07.jpeg"], ["Reuse the Toolkit", "https://jimwentworth.github.io/AI-Fluency-Toolkit/resources/reuse.html", "midway/0586677b6c640124.jpeg"], ["Reviewing Canvas course content outside the LMS", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/canvas-content-review.html", "midway/486d881efc55a9b3.jpeg"], ["Scripted video production with HeyGen", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/heygen-video.html", "midway/d45c34f07e25e3b0.jpeg"], ["The Future We Bargain For", "https://jimwentworth.github.io/citl-work-journal/artifacts/interactive/the-future-we-bargain-for.html", "midway/5cb1ea3e17184b72.jpeg"], ["The Reflective Brain: Knowing What You Know", "https://jimwentworth.github.io/ai-in-practice/posts/reflective-brain.html", "midway/5e79e23343ad4b3c.jpeg"], ["Training Development \u2014 AI Fluency Toolkit", "https://jimwentworth.github.io/AI-Fluency-Toolkit/development.html", "midway/bfb27b14aa329df2.jpeg"], ["Using AI as a critical reader", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/critical-reader.html", "midway/5b9856924e0f4c6a.jpeg"], ["Using AI to develop a curriculum map", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/curriculum-mapping.html", "midway/58f9ef7f40e3068b.jpeg"], ["Using Apps and Plugins in Generative AI Tools", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/ai-apps-plugins.html", "midway/6507b6df307d0c1d.jpeg"], ["Using Design Specifications to Guide Gemini Notebook Slide Decks", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/gemini-notebook-slide-design.html", "midway/b10fb86b78b30a05.jpeg"], ["Using GitHub Pages to Publish Educational Resources", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/github-pages.html", "midway/5e2224218966cca7.jpeg"], ["Using Google Workspace Connectors in AI Development", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/google-workspace-connectors.html", "midway/1d978113932da9d1.jpeg"], ["Using JSON to communicate context", "https://jimwentworth.github.io/AI-Fluency-Toolkit/knowledge-library/topics/json-context.html", "midway/cf82ac77d2058230.jpeg"], ["Worked Faculty AI Workshop", "https://jimwentworth.github.io/AI-Fluency-Toolkit/tasks/faculty-workshop/WORKED-WORKSHOP.html", "midway/750bb3b5d5512f81.jpeg"], ["AI in Practice", "https://jimwentworth.github.io/ai-in-practice/index.html", "midway/13356d21180e1530.jpeg"], ["AI Fluency Toolkit \u2014 Institutional Development and Reuse", "https://jimwentworth.github.io/AI-Fluency-Toolkit/", "midway/5984f022bc3abd99.jpeg"], ["AI Fluency Toolkit \u2014 Site Map and Link Audit", "https://jimwentworth.github.io/citl-work-journal/artifacts/ai-fluency-toolkit-sitemap-2026-12-07.html", "midway/17e2edd0ad36a147.jpeg"], ["Generative AI Fluency Certificate Module Cards", "https://jimwentworth.github.io/citl-work-journal/artifacts/ai-fluency-module-cards/", "midway/448b3446bb36d290.jpeg"], ["Assessing Student Learning in the Age of Artificial Intelligence", "https://jimwentworth.github.io/citl-work-journal/artifacts/gemini-notebooks.html#assessing-student-learning-ai", "midway/7ea0d6f41fc8da0d.jpeg"], ["CITL Operations and Workplace Policies Handbook", "https://jimwentworth.github.io/citl-work-journal/artifacts/gemini-notebooks.html#citl-operations-workplace-policies", "midway/f7faea56fbae1a67.jpeg"], ["Enterprise Generative AI Tools and Data Security Guide", "https://jimwentworth.github.io/citl-work-journal/artifacts/gemini-notebooks.html#enterprise-generative-ai-tools", "midway/6ab4fc9988874edc.jpeg"], ["Generative AI Fluency Training Feedback Analysis Report", "https://jimwentworth.github.io/citl-work-journal/artifacts/gemini-notebooks.html#generative-ai-fluency-feedback", "midway/570af7e02ffbd337.jpeg"], ["Spotify Podcasts", "https://jimwentworth.github.io/citl-work-journal/artifacts/spotify.html", "midway/266943d9c3193ac4.jpeg"], ["The Terminal Tide: New Orleans and the Managed Retreat", "https://jimwentworth.github.io/citl-work-journal/artifacts/gemini-notebooks.html#the-terminal-tide", "midway/daf0b88ffee1bd79.jpeg"]]
+let deck=[]
+function reveal(n){
+ if(!deck.length)deck=prizes.slice()
+ const [title,url,photo]=deck.splice(Math.floor(Math.random()*deck.length),1)[0]
+ const [x,y,w,top,base]=targets[n],link=document.createElement('a')
+ link.className='prize';link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title=title
+ link.style.cssText='left:'+(x-w)/16.72+'%;width:'+2*w/16.72+'%;top:'+(top+3)/9.41+'%;height:'+(base-top-10)/9.41+'%'
+ const thumb=document.createElement('img'),caption=document.createElement('span')
+ thumb.src=photo;thumb.alt='';caption.textContent=title
+ link.onclick=()=>{
+ if(link.claimed||hits===9)return
+ link.claimed=true;balls++;update();sound(880,.35)
+ link.classList.add('redeemed')
+ if(mode==='over'){mode='idle';again.hidden=true}
+ msg.textContent='+1 ball · '+title
+ }
+ link.append(thumb,caption);m.insertBefore(link,tent)
+}
+let strike=-5000
+function ringBell(t){
+ strike=t
+ for(const delay of [0,.19])for(const [freq,level] of [[1240,.066],[2497,.022],[3370,.009]])sound(freq,.92,level*(delay?.52:1),delay)
+}
+function bell(t){
+ const d=(t-strike)/1000
+ if(d<0||d>1.5)return
+ c.save()
+ c.fillStyle='#411204';c.beginPath();c.ellipse(836,643,27,27,0,0,7);c.fill()
+ c.translate(836,616);c.rotate(.21*Math.sin(d*23)*Math.exp(-d*3.2))
+ c.beginPath();c.moveTo(-7,0);c.lineTo(-14,6);c.lineTo(-20,29);c.lineTo(-30,37);c.lineTo(-28,44);c.lineTo(-6,45);c.lineTo(-5,53);c.lineTo(5,53);c.lineTo(7,45);c.lineTo(29,44);c.lineTo(30,37);c.lineTo(21,29);c.lineTo(14,6);c.lineTo(7,0);c.clip()
+ c.drawImage(im,805,616,63,54,-31,0,63,54);c.restore()
+}
+const tasting=q('#tasting'),poster=q('.tapstand'),leaf=poster.querySelector('.leaf')
+const pours=[
+ ['HALF ACRE','DEEP · IMPERIAL IPA','midway/deep.webp','Half Acre Deep Imperial IPA beside a glass of amber beer'],
+ ['THE FLIGHT','FOUR · 5 OZ POURS','midway/flight.webp','Four tasting glasses on the beer garden bar']
+]
+let page=0,turning=false
+function printPour(){
+ const [title,label,url,alt]=pours[page],flight=url==='midway/flight.webp'
+ const photo=document.createElement(flight?'span':'img'),caption=document.createElement('small')
+ photo.className='pour'
+ if(!flight){photo.src=url;photo.alt=''}
+ caption.textContent='✦ '+label+' ✦'
+ leaf.classList.toggle('flight',flight)
+ leaf.setAttribute('aria-label','Enlarge '+alt)
+ leaf.replaceChildren(title,photo,caption)
+}
+async function turnPage(dir){
+ if(turning)return
+ turning=true
+ const fx=(a,b)=>leaf.animate([a,b].map(deg=>({transform:'perspective(36cqw) rotateY('+deg+'deg)'})),{duration:185,easing:'ease-in-out'}).finished
+ const motion=leaf.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ try{
+  if(motion)await fx(0,-90*dir)
+  page=(page+dir+pours.length)%pours.length
+  printPour()
+  if(motion)await fx(90*dir,0)
+ }finally{turning=false}
+}
+poster.firstElementChild.onclick=()=>turnPage(-1)
+poster.lastElementChild.onclick=()=>turnPage(1)
+poster.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turnPage(e.key==='ArrowLeft'?-1:1)}}
+printPour()
+leaf.onclick=()=>{
+ if(turning)return
+ const img=tasting.querySelector('img')
+ img.src=pours[page][2];img.alt=pours[page][3]
+ img.classList.toggle('flight',leaf.classList.contains('flight'))
+ tasting.showModal()
+}
+tasting.onclick=()=>tasting.close()
+tasting.oncancel=e=>{e.stopPropagation()}
+let flightStart=0
+const flightArt=['half','empty'].map(name=>{
+ const image=new Image()
+ image.src='midway/'+name+'.webp'
+ return image
+})
+function pourStage(elapsed,glass){
+ const progress=elapsed-60000*(2*glass+1)
+ const ramp=ms=>Math.min(1,Math.max(0,ms/6000))
+ return [ramp(progress),ramp(progress-60000)]
+}
+function gardenFrame(t,c=gameCanvas){
+ const s=t/1000
+ c.clearRect(0,0,1672,941)
+ const points=[[17,104],[212,75],[265,47],[456,170],[525,172],[604,173],[692,167],[784,155],[887,130],[1005,101],[1138,55],[1266,9],[1214,90],[1284,135],[1346,163],[1401,183],[1451,194],[1498,195],[1538,186],[246,446],[417,426],[1284,424],[1527,430]]
+ points.forEach(([x,y],i)=>glow(x,y,62,.15+.56*Math.pow(.5+.5*Math.sin(s*(1.8+i%4)+i*8),3)))
+ for(let i=0;i<48;i++){let u=i*pi/24;glow(1163+88*Math.cos(u),257+101*Math.sin(u),12,.65*Math.max(0,Math.cos(4*u-s*2)))}
+ const elapsed=t-flightStart
+ for(let j=0;j<4;j++){
+  const x0=[161,309,458,608][j],levels=pourStage(elapsed,j)
+  const [half,empty]=levels
+  for(let k=0;k<2;k++){
+   const art=flightArt[k]
+   if(!levels[k]||!art.naturalWidth||(k===0&&empty===1))continue
+   c.save()
+   c.globalAlpha=levels[k]
+   c.drawImage(art,(x0-73)*1.5,45,219,294,912+x0-73,600,146,196)
+   c.restore()
+  }
+  if(empty===1)continue
+  c.save()
+  c.globalAlpha=1-empty
+  const depth=100-55*half
+  for(let i=0;i<12;i++){
+   const x=912+x0+(i*37%75)-37,y=756-(i*71+s*(17+i%9))%depth
+   c.fillStyle=j===3?'#ffedac48':'#ffedac88';c.beginPath();c.arc(x+Math.sin(s+i)*2,y,.6+i%3*.35,0,7);c.fill()
+  }
+  c.restore()
+ }
+}
+const gameCanvas=c;const garden=q('#garden')
+q('#stein').onclick=()=>{garden.hidden=true;mode='over';again.hidden=false;msg.textContent='Ring the bell to play again';again.focus()}
+
+const atlas=q('#atlas'),bellMap=q('#bellMap'),shore=q('#shore')
+function stamp(count){
+ visits=count;bellMap.hidden=!count
+ ticket.textContent='★'
+ ticket.setAttribute('data-stubs','●'.repeat(count)+'○'.repeat(3-count))
+ ticket.ariaLabel=count?'Return to Midway map, '+count+' visits left':'Return to ball toss'
+}
+function showMap(){;window.folioStamp('midway');markPlace(9);if(!visits)stamp(3);atlas.showModal();gates[9].focus()}
+bellMap.onclick=()=>{if(visits&&(mode==='idle'||mode==='over'))showMap()}
+q('#fold').onclick=()=>atlas.close()
+atlas.onclose=()=>{window.folioStamp('rack');shore.hidden=true;stopFire();if(mode==='map')resumeRack();else m.focus()}
+function resumeRack(){bellMap.style.left=balls?'48%':'53%'
+ mode=balls?'idle':'over';again.hidden=!!balls
+ msg.textContent=balls?'Open a print or throw again':'Open an unused print or ring the bell'
+ if(balls)m.focus();else again.focus()
+}
+function land(t){
+ let x=shot.x+shot.curve
+ let n=targets.findIndex(([X,Y,w],i)=>!down.has(i)&&Math.abs(X-x)<w*.77&&Math.abs(Y-shot.y)<89)
+ mode='wait';sound(86,.25,.18,0,'triangle')
+ if(n>=0){down.set(n,t);reveal(n);hits++;ringBell(t);msg.textContent='Open the print for a ball';update()}
+ else msg.textContent='Missed by a whisker'
+ if(hits===targets.length){
+ msg.textContent='All nine down!'
+ setTimeout(()=>{mode='over';again.hidden=false;bellMap.style.left='53%';if(n>=0&&n<5)stamp(3);atlas.showModal();visit(11)},1650);return
+ }
+ if(n>=0&&n<5&&[0,1,2,3,4].every(i=>down.has(i))){
+ msg.textContent='Top rack cleared · Midway map earned'
+ setTimeout(()=>{mode='map';bellMap.hidden=false;showMap()},1300);return
+ }
+ if(n===2&&hits===1){[523,659,784,1047].forEach((f,j)=>sound(f,1,.09,j*.135));msg.textContent='The red clown opens the Sideshow';setTimeout(()=>{mode='map';atlas.showModal();visit(10)},2400);return}
+ setTimeout(resumeRack,750)
+}
+function reset(){stamp(0);bellMap.style.left='48%';bellMap.hidden=true;m.querySelectorAll(".prize").forEach(e=>e.remove());deck=[];mode='idle';down.clear();balls=6;hits=0;again.hidden=tent.hidden=true;update();msg.textContent='Hold over a row · Release to throw';m.focus()}
+again.onclick=reset
+q('aside button').onclick=()=>{
+ tent.hidden=true;mode=balls?'idle':'over';again.hidden=!!balls
+ msg.textContent=balls?'Choose a print or throw again':'Ring the bell to play again';m.focus()
+}
+m.onpointerdown=e=>{if(e.target.closest("a,button,dialog")||e.button||mode!=='idle'||!e.isPrimary)return;e.preventDefault();m.focus();m.setPointerCapture(e.pointerId);let r=m.getBoundingClientRect();row=(e.clientY-r.top)/r.height>.49?1:0;begin(e.pointerId)}
+m.onpointerup=e=>launch(e.pointerId)
+m.onpointercancel=m.onlostpointercapture=e=>{if(pointer===e.pointerId)cancel()}
+m.oncontextmenu=e=>e.preventDefault()
+window.onblur=cancel
+m.onkeydown=e=>{if(e.target!==m)return;if(e.code==='Escape')cancel();if(e.code==='Space'){e.preventDefault();if(!e.repeat)begin('key')}if(mode==='idle'&&['ArrowUp','ArrowDown'].includes(e.code)){row=+(e.code==='ArrowDown');msg.textContent=(row?'Lower':'Upper')+' rack · Hold space to aim'}}
+m.onkeyup=e=>{if(e.target===m&&e.code==='Space')launch('key')}
+function midway(t){
+ c.save()
+ c.globalCompositeOperation='lighter'
+ for(const [x,y,p] of [[530,294,0],[1136,294,3.4]]){
+  const a=.52+.32*Math.sin(t*.0021+p)+.05*Math.cos(t*.009)
+  glow(x,y,68,a);glow(x,y,26,a)
+ }
+ c.restore()
+ c.save()
+ c.beginPath();c.moveTo(1260,196);c.lineTo(1480,196);c.lineTo(1480,378);c.lineTo(1370,404);c.lineTo(1260,414);c.clip()
+ c.translate(1371,321);c.scale(.97,1)
+ const sky=c.createLinearGradient(0,-100,0,90)
+ ;['#394379','#635584','#965f78','#472e44','#1b1019'].forEach((v,i)=>sky.addColorStop(i/4,v))
+ function disc(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ function line(x,y,X,Y,w,color){c.lineWidth=w;c.strokeStyle=color;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
+ disc(0,0,97,sky)
+ for(let i=0;i<16;i++){
+  c.save();c.rotate(t*Math.PI/28000+i*Math.PI/8)
+  line(0,0,0,-96,4,'#4d241a');line(0,0,0,-96,1.7,'#ffb44a')
+  line(0,-96,36.74,-88.7,5,'#7d3015');line(0,-89,34,-82.23,2,'#ce6326')
+  for(let j=1;j<9;j++)disc(0,-j*10,1.3,'#fff2ab')
+  for(let j=0;j<5;j++){const x=j*7.35,y=-96+j*1.46;glow(x,y,9,.7);disc(x,y,2,'#fff6c1')}
+  c.translate(0,-96);c.rotate(-t*Math.PI/28000-i*Math.PI/8+.035*Math.sin(t*.002+i))
+  line(0,0,-5,9,1,'#351321');line(0,0,5,9,1,'#351321')
+  c.fillStyle='#42151b';c.fillRect(-6,8,12,7);c.fillStyle='#e07832';c.fillRect(-6,8,12,2)
+  c.restore()
+ }
+ for(let d of [-1,1]){line(0,0,d*35,97,8,'#381726');line(0,0,d*35,97,2,'#de642a')}
+ disc(0,0,10,'#70240f');glow(0,0,24,.9);disc(0,0,5,'#fff7ba');c.restore()
+}
+function draw(t){
+ requestAnimationFrame(draw);if(m.inert||!im.naturalWidth||mode==='tent')return
+ if(atlas.open){if(current===11)gardenFrame(t,q('#pub canvas').getContext('2d'));return}
+ if(mode==='garden'){gardenFrame(t);return}
+ c.clearRect(0,0,1672,941);midway(t);bell(t)
+ ;[[475,286],[529,295],[600,284],[1065,287],[1136,295],[1197,285]].forEach(([x,y],i)=>glow(x,y,43,.3+.18*Math.sin(t*.006-i)))
+ for(let i=0;i<balls;i++){
+ let x=1080+i*88;c.fillStyle='#19090399';c.beginPath();c.ellipse(x+7,833,46,10,0,0,7);c.fill();ball(x,795,42,i*1.9)
+ }
+ for(let [i,when] of down){
+ let [x,y,w,top,base]=targets[i],p=Math.min(1,(t-when)/370),h=(base-top)*Math.max(.045,Math.cos(p*p*1.57)),W=w+5
+ c.save();c.beginPath();c.roundRect(x-W,top,2*W,base-top,20);c.clip()
+ let g=c.createLinearGradient(0,top,0,base);g.addColorStop(0,'#130906');g.addColorStop(.83,'#301a11');g.addColorStop(1,'#070303');c.fillStyle=g;c.fillRect(x-W,top,2*W,base-top)
+ for(let j=0;j<2*W;j+=4){c.fillStyle='rgba(0,0,0,'+(.14+.13*Math.sin(j*75))+')';c.fillRect(x-W+j,top,3,base-top)}
+ c.drawImage(im,x-W,top,2*W,base-top,x-W,base-h,W*2,h);c.restore()
+ c.drawImage(im,x-29,base-17,58,17,x-29,base-17,58,17)
+ if(i===2&&hits===1)glow(x,base-30,110,.75*p)
+ }
+ if(mode==='aim')bar.querySelector('b').style.left=(aim(t)-251)/11.7+'%'
+ if(mode==='flight'){
+ let u=Math.min(1,(t-shot.t)/810),x=836+(shot.x-836)*u+shot.curve*u*u,y=998+(shot.y-998)*u-744*u*(1-u),r=102-85*u
+ ball(x,y,r,u*9)
+ if(u===1)land(t)
+ }
+}
+requestAnimationFrame(draw)
+// Project a small pendulum swing about the two palm ties. Depth across
+// the sling gives the far rim and the near tassels different travel.
+const calmBeach=matchMedia('(prefers-reduced-motion: reduce)')
+// Local coordinates on the sloping shore. Each column tracks the existing
+// breaker and the high-water line, with a slight delay along the beach.
+let swash
+function beachSwash(){
+ const w=820,h=190,canvas=document.createElement('canvas')
+ canvas.width=w;canvas.height=h
+ const c=canvas.getContext('2d'),photo=new Image(),out=c.createImageData(w,h)
+ let src,last=-1
+ const ramp=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+ const profile=[[0,98,101],[90,97,112],[160,102,128],[250,116,141],[350,123,152],[445,131,165],[550,138,173],[650,144,178],[750,150,182],[819,154,185]]
+ const columns=Array.from({length:w},(_,x)=>{
+  const j=profile.findIndex(p=>p[0]>x)
+  if(j<1)return null
+  const a=profile[j-1],b=profile[j],f=(x-a[0])/(b[0]-a[0])
+  const crest=a[1]+f*(b[1]-a[1])-50,edge=a[2]+f*(b[2]-a[2])-50
+  const gain=ramp((x-115)/100)*ramp((805-x)/82)*Math.max(ramp((285-x)/48),ramp((x-410)/95))
+  return gain?{crest,edge,gain,delay:x/830+.14*Math.sin(x*.025),run:9+1.6*Math.sin(x*.044)+.6*Math.sin(x*.18)}:null
+ })
+ photo.onload=()=>{
+  c.drawImage(photo,460,450,w,h,0,0,w,h)
+  src=c.getImageData(0,0,w,h).data;out.data.set(src)
+ }
+ photo.src='midway/shore.webp'
+ return (ctx,seconds)=>{
+  const t=(seconds+18)%20
+  if(!src||t>10)return
+  if(t-last>=1/30||t<last){
+   last=t
+   for(let x=0;x<w;x++){
+    const col=columns[x];if(!col)continue
+    const {crest,edge,gain,delay,run}=col,u=t-delay
+    const wave=ramp(u/2.6)*(1-ramp((u-2.6)/3.3))
+    const flow=ramp((u-1.15)/2.5)*(1-ramp((u-3.65)/4.6))
+    const wet=ramp((u-3.65)/2)*(1-ramp((u-5.7)/3.2))
+    const reach=run*gain*flow
+    for(let y=Math.floor(crest-39);y<=edge+46;y++){
+     const i=4*(y*w+x),r=ramp((y-crest+17)/24)
+     const shift=(1-r)*gain*wave*5*ramp((y-crest+39)/34)+r*reach*ramp((edge+46-y)/37)
+     const sample=y-shift,k=4*(Math.floor(sample)*w+x),f=sample%1
+     const sheen=gain*wet*ramp((y-edge)/4)*ramp((edge+run-y)/4)
+     const d=y-edge-reach
+     const foam=flow*gain*Math.max(0,1-Math.abs(d)/1.6)*(.46+.3*Math.sin(x*.38+u)+.22*Math.cos(x*1.7-u))
+     for(let ch=0;ch<3;ch++){
+      const moved=src[k+ch]*(1-f)+src[k+w*4+ch]*f
+      const v=moved+(src[i+ch]-moved)*ramp((d-1)/5)
+      out.data[i+ch]=v*(1-.13*sheen)+sheen*ch*3+foam*(32+ch*5)
+     }
+    }
+   }
+   c.putImageData(out,0,0)
+  }
+  ctx.drawImage(canvas,460,450)
+ }
+}
+let sling
+function makeSling(){
+ const w=360,h=240,patch=document.createElement('canvas')
+ patch.width=w;patch.height=h
+ const c=patch.getContext('2d'),photo=new Image()
+ let pixels,last=-100
+ const dx=new Float32Array(w*h),dy=new Float32Array(w*h),out=c.createImageData(w,h)
+ photo.onload=()=>{
+  c.drawImage(photo,70,260,w,h,0,0,w,h)
+  pixels=c.getImageData(0,0,w,h).data
+  out.data.set(pixels)
+  // x, far edge, near edge, fringe tips, measured in the local crop.
+  const shape=[[30,12,12,12],[48,45,48,52],[58,54,112,154],[82,76,116,171],[120,108,114,202],[157,139,143,212],[195,134,162,220],[226,123,171,223],[250,108,168,217],[276,96,156,202],[305,76,122,165],[317,68,70,74],[335,42,42,42]]
+  const ramp=n=>{n=Math.max(0,Math.min(1,n));return n*n*(3-2*n)}
+  for(let x=31;x<335;x++){
+   const j=shape.findIndex(p=>p[0]>=x),a=shape[j-1],b=shape[j],f=(x-a[0])/(b[0]-a[0])
+   const [,top,lip,end]=a.map((n,i)=>n+(b[i]-n)*f)
+   const sag=Math.sin(Math.PI*(x-30)/305)
+   for(let y=1;y<h-1;y++){
+    const i=y*w+x,mask=ramp((y-top+13)/13)*ramp((end+13-y)/13)*ramp((x-31)/29)*ramp((324-x)/23)
+    const depth=ramp((y-top)/Math.max(1,lip-top))
+    dx[i]=mask*sag*(3.4+1.2*depth)
+    dy[i]=mask*sag*(.9+3.6*depth)
+   }
+  }
+ }
+ photo.src='midway/shore.webp'
+ return (ctx,t)=>{
+  if(!pixels||calmBeach.matches)return
+  if(t-last>=1/30){
+   last=t
+   const phase=1.61*t+.11*Math.sin(.48*t)
+   const swing=Math.sin(phase)*(.78+.17*Math.sin(.39*t)+.05*Math.sin(.97*t))
+   const d=out.data
+   for(let i=0;i<dx.length;i++){
+    if(!dx[i])continue
+    const u=-dx[i]*swing,v=-dy[i]*swing+.05*dx[i]*swing*swing
+    const x=Math.floor(u),y=Math.floor(v),fx=u-x,fy=v-y
+    for(let k=0;k<3;k++){
+     const p=4*(i+x+y*w)+k,r=p+w*4
+     d[4*i+k]=(pixels[p]*(1-fx)+pixels[p+4]*fx)*(1-fy)+(pixels[r]*(1-fx)+pixels[r+4]*fx)*fy
+    }
+   }
+   c.putImageData(out,0,0)
+  }
+  ctx.drawImage(patch,70,260)
+ }
+}
+const beachFM=(()=>{
+ const box=q('#islandFM'),power=q('#powerFM'),title=q('#trackFM'),volume=q('#volumeFM')
+ const songs=['Lime on the Rim','Last Ferry Home','Barefoot at Noon']
+ const player=new Audio()
+ player.preload='none';player.volume=Number(volume.value)
+ let track=0,timer,request=0
+ function reveal(){
+  box.classList.add('tuning');clearTimeout(timer)
+  timer=setTimeout(()=>{box.classList.remove('tuning');if(box.contains(document.activeElement)&&!box.matches(':focus-visible, :has(:focus-visible)'))document.activeElement.blur()},4200)
+ }
+ function update(){
+  power.setAttribute('aria-pressed',String(!player.paused))
+  power.setAttribute('aria-label',(player.paused?'Play ':'Pause ')+songs[track]+' on Island Radio')
+  title.textContent=songs[track]
+ }
+ async function play(){
+  const id=++request
+  if(!player.getAttribute('src'))player.src='midway/coast'+track+'.m4a'
+  try{await player.play()}catch(e){if(id===request){update();title.textContent='Tap radio to retry'}}
+ }
+ function tune(step){
+  track=(track+step+songs.length)%songs.length
+  player.src='midway/coast'+track+'.m4a';update();play()
+ }
+ power.onclick=()=>{if(player.paused)play();else{request++;player.pause()}reveal()}
+ q('#prevFM').onclick=()=>{tune(-1);reveal()}
+ q('#nextFM').onclick=()=>{tune(1);reveal()}
+ volume.oninput=()=>{player.volume=Number(volume.value);reveal()}
+ player.onplay=player.onpause=update
+ player.onended=()=>{if(!shore.hidden&&atlas.open)tune(1)}
+ update()
+ return {stop(){request++;player.pause();clearTimeout(timer);box.classList.remove('tuning');update()}}
+})()
+window.addEventListener('pagehide',beachFM.stop)
+// A small heat field over the exposed fuel, in coordinates of the beach plate.
+let hearth
+function makeHearth(){
+ const sheet=document.createElement('canvas'),w=196,h=260
+ sheet.width=w;sheet.height=h
+ const brush=sheet.getContext('2d'),photo=new Image(),pixels=brush.createImageData(w,h),dst=pixels.data
+ const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
+ const field=Float32Array.from({length:65536},()=>Math.random()*2-1)
+ function eddy(x,y){
+  const a=Math.floor(x),b=Math.floor(y),i=(a+b*256)&65535
+  const u=smooth(x-a),v=smooth(y-b)
+  return (field[i]*(1-u)+field[(i+1)&65535]*u)*(1-v)+(field[(i+256)&65535]*(1-u)+field[(i+257)&65535]*u)*v
+ }
+ let last=-1,ready=false,base,light=.6
+ const mask=new Float32Array(w*h),sparks=[]
+ photo.onload=()=>{
+  brush.drawImage(photo,737,400,w,h,0,0,w,h)
+  base=brush.getImageData(0,0,w,h).data
+  // Leave the logs and white-hot base intact. Suppress stationary orange tips
+  // using the surrounding shoreline at the same elevation.
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=y*w+x,k=i*4,r=base[k],g=base[k+1],b=base[k+2]
+   const a=smooth((r-b-14)/42)*smooth((r-g-3)/22)*smooth((219-y)/33)*smooth((91-Math.abs(x-95))/14)
+   const hot=smooth((y-147)/46)*smooth((r-139)/95)*smooth((r-b-42)/64)
+   mask[i]=Math.max(a,hot*smooth((219-y)/32))
+   const mix=smooth((x-35)/116)
+   for(let c=0;c<3;c++){
+    const left=base[(y*w+7+x%9)*4+c],right=base[(y*w+178+x%11)*4+c]
+    base[k+c]=base[k+c]*(1-a)+a*(left*(1-mix)+right*mix)
+   }
+  }
+  ready=true
+ }
+ photo.src='midway/shore.webp'
+ function burn(t){
+  const breath=eddy(t*.84,9),wind=eddy(t*.68,11)
+  let total=0
+  for(let y=0;y<h;y++){
+   const height=234-y,z=height/150,drift=wind*16*z-10*z
+   const curl=eddy(t*1.35,y*.024+t*4.1)*(5+13*z)
+   for(let x=0;x<w;x++){
+    const i=y*w+x,k=i*4
+    const fade=smooth((246-y)/30)*smooth((88-Math.abs(x-95))/20)*smooth((y-33)/42)
+    if(!fade){dst[k+3]=0;continue}
+    const u=x-96-drift-curl
+    const swirl=eddy(u*.043,y*.019+t*4.5)
+    const v=u+swirl*17
+    const ripple=eddy(v*.11,y*.038+t*8.8)
+    const shape=Math.max(1-Math.abs(v-6)/55, .77-Math.abs(v+39)/34,.73-Math.abs(v-39)/27)
+    const heat=shape-z*1.04+.17*breath+.33*swirl+.26*ripple+.12*eddy((v+4*ripple)*.29,y*.092+t*15)+.07*eddy(v*.48,y*.16+t*27)
+    const f=clamp(heat+.16),alpha=smooth((heat+.09)*4)*(.48+.36*smooth((y-110)/110))
+    total+=alpha
+    const coverage=Math.max(mask[i],alpha)
+    dst[k+3]=255*coverage*fade
+    if(!coverage)continue
+    const m=alpha/coverage
+    dst[k]=base[k]*(1-m)+255*m
+    dst[k+1]=base[k+1]*(1-m)+m*(83+172*smooth(f*1.38))
+    dst[k+2]=base[k+2]*(1-m)+m*(8+218*smooth((f-.38)*1.57))
+   }
+  }
+  light=.75*light+.25*clamp(total/11000)
+  brush.putImageData(pixels,0,0)
+ }
+ function glow(ctx,x,y,rx,ry,a){
+  ctx.save();ctx.translate(x,y);ctx.scale(rx,ry)
+  const g=ctx.createRadialGradient(0,0,0,0,0,1)
+  g.addColorStop(0,'rgba(255,113,26,'+a+')');g.addColorStop(1,'rgba(255,82,0,0)')
+  ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()
+ }
+ return (ctx,t)=>{
+  if(!ready)return
+  if(t-last>=1/30){
+   if(t-last>1)sparks.length=0
+   burn(t);last=t
+   if(Math.random()<.21){
+    const count=Math.random()<.13?5:1
+    for(let i=0;i<count;i++)sparks.push({born:t,x:835+Math.random()*90-45,speed:90+Math.random()*120,life:.42+Math.random()*1.47,seed:Math.random()*60,size:.45+Math.random()*1.3})
+   }
+  }
+  ctx.save();ctx.globalCompositeOperation='source-over';ctx.drawImage(sheet,737,400)
+  ctx.globalCompositeOperation='lighter'
+  glow(ctx,835,612,156,192,.09+.18*light)
+  glow(ctx,835,744,375,102,.015+.095*light)
+  glow(ctx,842,696,81,32,.09+.08*eddy(t*2,2))
+  for(let i=sparks.length-1;i>=0;i--){
+   const p=sparks[i],age=t-p.born,u=age/p.life
+   if(u>=1){sparks.splice(i,1);continue}
+   const x=p.x-18*age+12*eddy(p.seed,age*2),y=660-p.speed*age*(1-.23*u)
+   ctx.globalAlpha=(1-u)**.7*(.78+.22*Math.sin(p.seed+age*23))
+   ctx.lineCap='round';ctx.strokeStyle='#ffad47';ctx.lineWidth=p.size
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+.45,y+p.speed*.014);ctx.stroke()
+  }
+  ctx.restore()
+ }
+}
+let frame,noise
+function stopFire(){beachFM.stop();cancelAnimationFrame(frame);if(noise){noise.stop();noise=null}}
+function startFire(silent=false){
+ stopFire()
+ try{
+ if(silent)throw 0;audio??=new AudioContext();audio.resume()
+ const rate=audio.sampleRate,b=audio.createBuffer(1,rate*12,rate),a=b.getChannelData(0)
+ let v=0,p=0
+ const decay=Math.exp(-315/rate)
+ for(let i=0;i<a.length;i++){
+ if(Math.random()<10/rate)p=Math.random()**3*.105
+ const n=Math.random()*2-1;v=.94*v+.06*n;a[i]=v*.15+n*p;p*=decay
+ }
+ noise=audio.createBufferSource();noise.buffer=b;noise.loop=true;const warmth=audio.createBiquadFilter()
+ warmth.type='lowpass';warmth.frequency.value=4200;warmth.Q.value=-3
+ noise.connect(warmth).connect(audio.destination);noise.start()
+ }catch{}
+ const ctx=q('#waves').getContext('2d'),arrival=performance.now()
+ function paint(ms){
+ const t=ms/1000
+ ctx.clearRect(0,0,1672,941);ctx.globalCompositeOperation='source-over'
+ if(!calmBeach.matches){sling??=makeSling();sling(ctx,t);swash??=beachSwash();swash(ctx,(ms-arrival)/1000)}
+ ctx.globalCompositeOperation='lighter'
+ for(let i=0;i<125;i++){
+ const x=805+i*347%853,y=i*113%251
+ ctx.fillStyle='rgba(195,226,255,'+(.5+.47*Math.sin(t*(1+i%4*.4)+i))+')'
+ ctx.fillRect(x,y,1+i%3,1+i%3)
+ }
+ for(let i=0;i<85;i++){
+ ctx.fillStyle='rgba(147,210,255,'+(.09+.09*Math.sin(i+t*3))+')'
+ ctx.fillRect(948+Math.sin(i*7)*62+Math.cos(t+i)*10,385+i*41%142,3+i%19,1.7)
+ }
+ if(!calmBeach.matches){
+  hearth??=makeHearth()
+  hearth(ctx,t)
+ }
+ frame=requestAnimationFrame(paint)
+ }
+ frame=requestAnimationFrame(paint)
+}
+const screen=q('#room'),ticket=q('#ticket'),moon=q('#moon'),places=[
+['Paris Café',4,13,22,27],['Jazz Club',27,15,18,24],['Canopy Penthouse',52,15,23,25],['Billiards',76,14,21,26],
+,,,,,
+['Rack Ball Toss',3,69,18,26],['Sideshow',22,69,24,26],['Beer Garden',47,69,25,26],['Moonlight Beach',73,69,25,26]]
+let current=-1,hold,visits=0
+const gates=places.map(([label,x,y,w,h],i)=>{
+ let a=document.createElement('button');a.className='gate';a.ariaLabel=label
+ a.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%'
+ a.onclick=()=>visit(i,true);atlas.insertBefore(a,screen);return a
+})
+const previewWheel=location.hash==='#wheel-preview'
+const seenKey='jetson.midway.visited.v1'
+const seenPlaces=new Set()
+function markPlace(i){
+ const label=places[i][0]
+ if(seenPlaces.has(label))return
+ seenPlaces.add(label)
+ gates[i].setAttribute('data-seen','')
+ gates[i].ariaLabel=label+', visited'
+}
+try{
+ const previous=JSON.parse(localStorage.getItem(seenKey))
+ if(Array.isArray(previous))places.forEach(([label],i)=>{if(previous.includes(label))markPlace(i)})
+}catch{}
+let lastStop=false
+function cafeScene(){
+ const source=rooms[0].replaceAll('location.origin','window.origin')
+ if(!lastStop)return source.replace('<button id=handle','<button hidden disabled id=handle')
+ return source.replace('Return to the carnival map','Return to Corsa 27')
+ .replace('<button id=notes','<button id=portrait aria-label="Visit the Painter’s Studio" style="right:0;top:4%;width:6%;height:23%"></button><button id=notes')
+ .replace("document.querySelector('#handle').onclick=leave",`
+ const route=destination=>parent.postMessage(destination,window.origin)
+ document.querySelector('#handle').onclick=()=>route('raceExit')
+ document.querySelector('#portrait').onclick=()=>route('studioExit')
+ const mirror=document.querySelector('#glass')
+ mirror.ariaLabel='Return to ball toss'
+ mirror.onclick=leave`)
+}
+function visit(i,fromMap=false,returning=false){
+ if(!Object.hasOwn(places,i)||current>=0||!atlas.open||(fromMap&&!visits))return
+ if(i===9){atlas.close();return}
+ if(i===11&&!previewWheel)try{
+  const key='jetson.midway.wheel.v1'
+  if(localStorage.getItem(key)!=='seen')localStorage.setItem(key,'new')
+ }catch{}
+ markPlace(i)
+ if(!previewWheel)try{localStorage.setItem(seenKey,JSON.stringify([...seenPlaces]))}catch{}
+ stamp(visits-(fromMap?1:0))
+ lastStop=(returning||fromMap)&&visits===0
+ current=i;atlas.classList.add('inside');window.folioStamp(({0:'mcafe',1:'jazz',2:'canopy',3:'billiards',10:'sideshow',11:'beer',12:'beach'})[i]);
+ gates.forEach(a=>a.hidden=true);q('#fold').hidden=true
+ if(i===12){shore.hidden=false;startFire()}
+ else if(i===11){flightStart=performance.now();q('#pub').hidden=false}
+ else{screen.title=places[i][0];screen.srcdoc=i===0?cafeScene():rooms[i];screen.hidden=false}
+ if(lastStop&&i===0){ticket.hidden=true;screen.focus();return}
+ if(lastStop)ticket.ariaLabel='Return to Paris Café'
+ ticket.hidden=false;ticket.focus({preventScroll:true})
+}
+function foldRoom(){
+ if(current<0)return
+ const toCafe=lastStop&&current!==0
+ lastStop=false
+ const direct=!visits
+ clearTimeout(hold);stopFire();screen.hidden=shore.hidden=ticket.hidden=q('#pub').hidden=true
+ screen.removeAttribute('srcdoc');atlas.classList.remove('inside')
+ gates.forEach(a=>a.hidden=false);q('#fold').hidden=false
+ gates[current]?.focus({preventScroll:true});current=-1
+ if(toCafe){
+  visit(0,false,true)
+ }else if(direct)atlas.close()
+}
+ticket.onclick=foldRoom
+atlas.oncancel=e=>{e.preventDefault();if(current>=0)foldRoom();else atlas.close()}
+window.addEventListener('message',e=>{if(e.source!==screen.contentWindow||e.origin!==location.origin)return
+ if(current===0&&lastStop&&!visits&&(e.data==='raceExit'||e.data==='studioExit')){
+  location.replace('index.html'+(e.data==='raceExit'?'#paris-race':'#paris-studio'));return
+ }
+ if(e.data==='cafeReturn'&&current===0)foldRoom()
+ else if(e.data==='midway')foldRoom()})
+function passage(){clearTimeout(hold);hold=setTimeout(()=>{if(current===12)location.replace('index.html')},2500)}
+moon.onpointerdown=passage;moon.onkeydown=e=>{if(!e.repeat&&['Enter',' '].includes(e.key))passage()}
+moon.onkeyup=moon.onpointerup=moon.onpointercancel=moon.onpointerleave=moon.onblur=()=>clearTimeout(hold)
+q('#back').onclick=foldRoom
+const rooms={"0": "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Café des Poètes<\/title>\n<style>\nbody{margin:0;background:#090503;display:grid;place-items:center;height:100dvh}\nsection{position:relative;width:min(100vw,177.68dvh);aspect-ratio:1672/941;overflow:hidden;container-type:inline-size;background:url(cafe.png) center/cover}\ncanvas,.room{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.room{transition:filter 1.4s;background:inherit}\n.awake .room{filter:brightness(.39)}\ni{position:absolute;translate:-50% -50%;width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffefa3a6,#ff802b50 21%,transparent 68%);mix-blend-mode:screen;animation:gas 3.11s infinite alternate}\n@keyframes gas{0%,36%,62%,87%{opacity:.67}22%,40%,59%,90%{opacity:.95}38%,58%,89%{opacity:.31}100%{opacity:.81}}\nbutton{position:absolute;background:none;border:0;cursor:pointer;padding:0}\nbutton:focus-visible{outline:2px solid #ffd790;outline-offset:-3px}\n#handle{inset:34% 92% 46% 3%}\n#notes{inset:84% 57% 0 10%;border-radius:50%}\n#notes:hover,#handle:hover{background:radial-gradient(#ffd48821,transparent 72%)}\n#glass{inset:6.8% 14.1% 70.2% 57.3%;clip-path:polygon(0 12%,100% 0,100% 96%,0 100%);color:#ffe7ac;opacity:0;transition:opacity 1.2s;overflow:hidden;background:radial-gradient(ellipse,#493320af,#090807ea);font:italic 1.45cqw Georgia;text-shadow:0 0 10px #ffb973}\n.awake #glass{opacity:1}\n.awake #glass:after{content:\"\";position:absolute;inset:-50%;background:repeating-radial-gradient(ellipse,transparent 0 6%,#ffe6ae44 7%,transparent 9%);animation:ring 1.65s ease-out both}\n@keyframes ring{from{transform:scale(.1)}to{transform:scale(1.6);opacity:0}}\n#glass small{display:block;font: .65cqw Georgia;letter-spacing:.16em;margin-top:1.2em}\n.quiet *{animation:none!important;transition:none}\n.quiet #glass:after{display:none}\n<\/style>\n<section><div class=room><i style=\"left:53.5%;top:15.4%\"><\/i><i style=\"left:91%;top:13.6%;animation-duration:2.57s\"><\/i><i style=\"left:53.85%;top:41%;width:10%;animation-delay:-1s\"><\/i><i style=\"left:99%;top:42%;animation-duration:4.2s\"><\/i><i style=\"left:15%;top:21%;width:9%;animation-delay:-2s\"><\/i><canvas width=1672 height=941><\/canvas><\/div>\n<button id=handle aria-label=\"Return to the carnival map\"><\/button><button id=notes aria-label=\"Reveal the poem in the mirror\"><\/button>\n<button id=glass lang=fr aria-label=\"Toggle the mirror\">« Là, tout n’est qu’ordre et beauté,<br>Luxe, calme et volupté. »<small>BAUDELAIRE · L’INVITATION AU VOYAGE<\/small><\/button><\/section>\n<script>\nconst scene=document.querySelector('section'),ctx=document.querySelector('canvas').getContext('2d'),quiet=location.hash==='#quiet'||matchMedia('(prefers-reduced-motion: reduce)').matches\nscene.classList.toggle('quiet',quiet)\nconst toggle=()=>scene.classList.toggle('awake')\ndocument.querySelector('#notes').onclick=document.querySelector('#glass').onclick=toggle\nfunction leave(){if(parent!==window)parent.postMessage('cafeReturn',location.origin);else scene.classList.remove('awake')}\ndocument.querySelector('#handle').onclick=leave\nonkeydown=e=>{if(e.key==='Escape'){if(scene.classList.contains('awake'))toggle();else leave()}}\nfunction cigarette(x,y,size,angle,t){\n ctx.save();ctx.translate(x,y);ctx.scale(size,size)\n ctx.save();ctx.rotate(angle)\n ctx.shadowColor='#160902';ctx.shadowBlur=4;ctx.shadowOffsetY=3\n const paper=ctx.createLinearGradient(0,-4,0,4)\n for(const [p,c] of [[0,'#ae8764'],[.28,'#fff0cb'],[1,'#78604a']])paper.addColorStop(p,c)\n ctx.fillStyle=paper;ctx.fillRect(0,-4,85,8);ctx.shadowOffsetY=0\n ctx.fillStyle='#554c44';ctx.fillRect(-6,-4,8,8)\n ctx.shadowBlur=8+4*Math.sin(t*2);ctx.shadowColor='#ff4500';ctx.fillStyle='#ff7731';ctx.fillRect(1,-3,2,6);ctx.restore()\n ctx.globalCompositeOperation='screen'\n for(let j=0;j<22;j++){\n ctx.beginPath();ctx.moveTo(0,0)\n for(let n=1;n<=86;n++){\n const u=n/86,a=t-u*5+j*.029\n ctx.lineTo(u*(26*Math.sin(a*1.7)+17*Math.cos(a*3+u*4)+j-16),-u*220)\n }\n const g=ctx.createLinearGradient(0,0,0,-220);g.addColorStop(0,'#dfedff05');g.addColorStop(.26,'#d8e3f609');g.addColorStop(1,'#cceeff00')\n ctx.strokeStyle=g;ctx.lineWidth=1+j%4;ctx.stroke()\n }\n ctx.restore()\n}\nlet last=-100\nfunction paint(ms){\n if(ms-last>36){last=ms;ctx.clearRect(0,0,1672,941);cigarette(1578,736,1,-.04,ms/1700);cigarette(1486,490,.65,.35,ms/1900+3)}\n if(!quiet)requestAnimationFrame(paint)\n}\npaint(0)\n<\/script><\/html>\n<script>addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('midway','*')})<\/script>", "1": "<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Village After Hours<\/title>\n<style>body{margin:0;background:#060403;display:grid;place-items:center;height:100dvh}main{width:min(100vw,177.68dvh);aspect-ratio:1672/941;position:relative;overflow:hidden}img,canvas{position:absolute;width:100%;height:100%}button{position:absolute;background:none;border:0;cursor:pointer;border-radius:50%}button:hover{background:radial-gradient(#ffe79819,transparent 70%)}button:focus-visible{outline:2px solid ivory}<\/style>\n<main><img src=\"midway/dbe56a0965181f57.png\" alt=\"Village After Hours\"><canvas width=1672 height=941><\/canvas><\/main>\n<script>\nconst k=0,m=document.querySelector('main'),c=m.children[1].getContext('2d'),{sin,cos,PI,random}=Math\nlet t=0,last=0,a=false,b=false,ac,start=-20,idx=0,zoom=0,px=1140,py=320\nfunction hot(x,y,w,h,name,f){let el=document.createElement('button');el.setAttribute('aria-label',name);el.style.cssText='left:'+x/16.72+'%;top:'+y/9.41+'%;width:'+w/16.72+'%;height:'+h/9.41+'%';el.onclick=f;m.append(el)}\nfunction dot(x,y,r,col,h=r){c.beginPath();c.ellipse(x,y,r,h,0,0,7);c.fillStyle=col;c.fill()}\nfunction glow(x,y,r,col,p=.4,h=r){c.save();c.translate(x,y);c.scale(1,h/r);c.globalAlpha=Math.max(0,Math.min(1,p));c.globalCompositeOperation='lighter';let g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');dot(0,0,r,g);c.restore()}\nfunction line(x,y,X,Y,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=col;c.lineWidth=w;c.stroke()}\nfunction tone(n,d,v=.04,delay=0,type='sine'){if(!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+delay;o.type=type;o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.009);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}\nconst lamps=[[[152,868,160],[371,488,74],[771,536,88],[1263,694,125],[676,464,54],[925,460,55],[775,171,105],[45,257,210]],[[312,50,230],[435,105,147],[801,67,135],[172,306,99],[713,353,88],[902,560,184],[1422,620,128]],[[676,228,170],[829,259,120],[936,284,110],[192,287,150],[1650,493,90]],[[242,90,261],[1440,387,113]]][k]\nfunction beams(xs,y,Y){for(let [i,x] of xs.entries()){let X=x+sin(t*.66+i)*95,w=75,g=c.createLinearGradient(x,y,X,Y);g.addColorStop(0,k===0?'#ffab4a50':i%2?'#cc66ff55':'#ff864454');g.addColorStop(1,'#ffffff00');c.save();c.filter='blur(13px)';c.beginPath();c.moveTo(x-9,y);c.lineTo(x+9,y);c.lineTo(X+w,Y);c.lineTo(X-w,Y);c.fillStyle=g;c.fill();c.restore();glow(X,Y,100,k?'#e659ff':'#ffb75b',.23,15)}}\nlet beat=0,loop\nfunction jazz(){if(!a)return;let n=beat++%16,ch=[[38,53,57,60,64],[43,53,59,62,69],[36,52,55,59,62],[33,49,55,60,64]][n>>2];tone(ch[0]+[0,7,12,7][n%4],.63,.102);if(n%2===0)ch.slice(1).forEach((v,i)=>tone(v,1.35,.028,i*.014,'triangle'));let lead=[69,72,76,74,71,69,67,62,64,67,71,74,72,69,64,61];tone(lead[n],.6,.048,n%2?.16:0);if(n%3===0)tone(lead[(n+1)%16],.22,.025,.43);loop=setTimeout(jazz,660)}\nif(!k){hot(0,590,485,210,'Play or stop the record',()=>{a=!a;clearTimeout(loop);jazz()});hot(1020,210,590,296,'Stage lighting',()=>b=!b)}\nfunction club(){\n for(let i=0;i<154;i++){let x=281+i*37%359,y=(i*73+t*(23+i%46))%428;if(y>390&&x>540||[325,428,512,583].some(v=>Math.abs(x-v)<8))continue;line(x,y,x-1,y+4+i%14,'#b4deff49',1.3)}\n glow(552,257,97,'#ff164c',sin(2*t)**30>.84?.03:.38)\n if(!b)beams([1184,1326,1504],92,506);else glow(1318,290,330,'#7040ff',.25)\n if(a){c.save();c.translate(175,692);c.transform(1,-.046,0,.193,0,0);c.rotate(t*3.49);dot(0,0,81,'#842e1b');for(let j=0;j<9;j++)line(-34,j*5+12,34,j*5+12,'#edb573',2);dot(0,0,7,'#fcd298');c.restore();glow(1115,380,119,'#ffd87b',.3+.18*sin(t*9.52),20)}\n}\nif(k===1){m.addEventListener('click',e=>{if(a){a=false;e.stopImmediatePropagation()}},true);hot(1350,201,309,156,'Look through telescope or return',()=>a=!a);hot(814,483,154,151,'Dim the lanterns',()=>b=!b);m.onpointermove=e=>{if(!a)return;let r=m.getBoundingClientRect();px=1120+360*(e.clientX-r.left)/r.width-180;py=240+160*(e.clientY-r.top)/r.height}}\nfunction tree(){\n if(b){c.fillStyle='#060e2766';c.fillRect(0,0,1672,941)}\n for(let [x,y,h] of [[1246,332,32],[1336,414,28],[1209,331,16]])for(let i=0;i<h;i++){let f=(t*1.1+i*.31)%1;line(x+i*.78-8*f,y+f*h,x+i*.78-8*f-1,y+f*h+4,'#d9efff62',1.4)}\n for(let i=0;i<13;i++)glow(907+i*31+sin(t*.16+i)*48,340+sin(i*3.4)*36,104,'#bfd9ec',.11,18)\n for(let i=0;i<7;i++){let x=840+((t*38+i*37)%525),y=213+sin(i*7)*27+9*cos(t+i),h=sin(t*7+i)*5;for(let d of [-1,1])line(x,y,x+d*6,y+h,'#24201c',1.6)}\n for(let i=0;i<60;i++){let x=95+i*47%1460+32*cos(t*.47+i),y=285+i*179%455+40*sin(t*.4+i*7),p=Math.max(0,sin(t*1.9+i*13))**6;glow(x,y,13,'#dcff51',p*.6);dot(x,y,1.7,'rgba(247,255,158,'+p+')')}\n zoom+=((a?1:0)-zoom)*.09\n if(zoom>.01){c.save();c.globalAlpha=zoom;c.fillStyle='#030606ec';c.fillRect(0,0,1672,941);c.beginPath();c.arc(836,470,395*zoom,0,7);c.clip();c.drawImage(m.firstChild,px-133,py-133,266,266,441,75,790,790);for(let d of [-1,1]){line(836+20*d,470,836+380*d,470,'#14170e99');line(836,470+d*20,836,470+d*380,'#14170e99')}c.restore()}\n}\nlet balls=[]\nfunction rack(){balls=[[.49,.8,0,0]];for(let n=0;n<5;n++)for(let j=0;j<=n;j++)balls.push([.5+(j-n/2)*.061,.42-n*.054,0,0])}\nrack()\nif(k===2){hot(130,460,1080,220,'Break or reset the rack',()=>{if(a)rack();else{balls[0][3]=-2.3;tone(60,.16,.15)}a=!a});hot(1020,140,425,300,'Change the stage lighting',()=>b=!b)}\nfunction pool(dt){\n if(!b)beams([1102,1164,1296,1366],174,421);else glow(1221,316,230,'#137aff',.47)\n for(let step=0;step<6;step++)for(let [i,u] of balls.entries()){\n for(let d=0;d<2;d++){u[d]+=u[d+2]*dt/6;u[d+2]*=Math.exp(-dt*.24);if(u[d]<.03||u[d]>.97){u[d]=Math.max(.03,Math.min(.97,u[d]));u[d+2]*=-.87}}\n for(let v of balls.slice(i+1)){let x=u[0]-v[0],y=u[1]-v[1],l=Math.hypot(x,y);if(l>=.06||!l)continue;x/=l;y/=l;let h=(u[2]-v[2])*x+(u[3]-v[3])*y;if(h>=0)continue;if(h<-.26)tone(74+i%4,.068,.032);u[2]-=h*x;u[3]-=h*y;v[2]+=h*x;v[3]+=h*y}\n }\n balls.map(([x,y],i)=>({x:784-680*y+x*(455+411*y),y:477+135*y+x*(9+85*y),r:13+12*y,i})).sort((u,v)=>u.y-v.y).forEach(({x,y,r,i})=>{\n dot(x+4,y,r*1.17,'#00140799',r*.29);y-=r*.88\n let g=c.createRadialGradient(x-r*.33,y-r*.52,0,x,y,r)\n g.addColorStop(0,'#ffffef');g.addColorStop(.21,['#fff8e1','#ffc002','#244ac9','#c7251a','#180d25','#e35c12','#096343','#792038'][i%8]);g.addColorStop(1,'#09080a');dot(x,y,r,g)\n if(i){dot(x,y+2,r*.4,'#ffefd6');c.fillStyle='#201409';c.textAlign='center';c.font='bold '+r*.58+'px serif';c.fillText([0,1,9,2,10,8,3,4,12,6,11,15,7,13,5,14][i],x,y+2+r*.2)}\n glow(x-r*.3,y-r*.52,r*.22,'#fff',.9)})\n}\nif(k===3){for(let [i,x] of [481,666,841,1048,1258].entries())hot(x-78,55,156,210,'Develop print '+(i+1),()=>develop(i));hot(1220,42,412,548,'Expose next negative',()=>develop((idx+1)%5));hot(560,580,436,182,'Develop another print',()=>develop((idx+1)%5));hot(145,30,188,132,'Toggle safelight',()=>b=!b)}\nfunction develop(i){idx=i;start=t;tone(49,.18);tone(65,.09,.04,.24)}\nfunction dark(){\n let d=t-start\n if(b){c.fillStyle='#02051488';c.fillRect(0,0,1672,941)}\n if(d<1.6)glow(1430,553,262,'#fff3be',.87,85)\n let [x,y,w,h]=[[422,77,125,143],[616,104,95,91],[772,109,134,173],[963,93,151,126],[1196,69,120,142]][idx]\n if(start>=0){c.save();c.globalAlpha=Math.min(.94,Math.max(0,(d-1.4)/5));c.transform(1,-.042,.33,1,623,644);c.drawImage(m.firstChild,x,y,w,h,0,0,197,105);c.restore()}\n for(let i=0;i<3;i++)for(let j=0;j<18;j++){let x=278+403*i+75*sin(j*8.3+t*.43),y=625+(j*34%102)+4*sin(t*2+j);line(x,y,x+14+8*cos(t+j),y-1,'#ffba7d44',1.6)}\n let f=(t*.65)%1;dot(427,363+139*f*f,2,'#ffa58a',5);c.strokeStyle='#ff764450';c.beginPath();c.ellipse(427,508,40*f,7*f,0,0,7);c.stroke()\n line(1034,438,1034+42*sin(t*.105),438-42*cos(t*.105),'#e6c19c',2)\n}\nfunction frame(ms){\n let dt=Math.min(.045,(ms-last)/1000);last=ms;t+=dt;c.clearRect(0,0,1672,941)\n if(!b||k===0||k===2)lamps.forEach(([x,y,r],i)=>glow(x,y,r,k===3&&!i?'#ff0a01':'#ff942d',.28+.07*sin(t*5+i)+.03*sin(t*17+i*6)))\n if(k!==3)for(let i=0;i<72;i++)dot((i*113+14*sin(i+t*.6)+1672)%1672,((i*77-t*8)%941+941)%941,1,'#ffe7b350')\n ;[club,tree,pool,dark][k](dt)\n requestAnimationFrame(frame)\n}\nrequestAnimationFrame(frame)\nonkeydown=e=>{if(e.key==='Escape'&&k===1)a=false}\ndocument.onvisibilitychange=()=>{if(document.hidden&&!k){a=false;clearTimeout(loop)}}\n<\/script>\n<script>addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('midway','*')})<\/script>", "2": "<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Canopy Penthouse<\/title>\n<style>body{margin:0;background:#060403;display:grid;place-items:center;height:100dvh}main{width:min(100vw,177.68dvh);aspect-ratio:1672/941;position:relative;overflow:hidden}img,canvas{position:absolute;width:100%;height:100%}button{position:absolute;background:none;border:0;cursor:pointer;border-radius:50%}button:hover{background:radial-gradient(#ffe79819,transparent 70%)}button:focus-visible{outline:2px solid ivory}<\/style>\n<main><img src=\"midway/48cf6cadb9a3e971.png\" alt=\"Canopy Penthouse\"><canvas width=1672 height=941><\/canvas><\/main>\n<script>\nconst k=1,m=document.querySelector('main'),c=m.children[1].getContext('2d'),{sin,cos,PI,random}=Math\nlet t=0,last=0,a=false,b=false,ac,start=-20,idx=0,zoom=0,px=1140,py=320\nfunction hot(x,y,w,h,name,f){let el=document.createElement('button');el.setAttribute('aria-label',name);el.style.cssText='left:'+x/16.72+'%;top:'+y/9.41+'%;width:'+w/16.72+'%;height:'+h/9.41+'%';el.onclick=f;m.append(el)}\nfunction dot(x,y,r,col,h=r){c.beginPath();c.ellipse(x,y,r,h,0,0,7);c.fillStyle=col;c.fill()}\nfunction glow(x,y,r,col,p=.4,h=r){c.save();c.translate(x,y);c.scale(1,h/r);c.globalAlpha=Math.max(0,Math.min(1,p));c.globalCompositeOperation='lighter';let g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');dot(0,0,r,g);c.restore()}\nfunction line(x,y,X,Y,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=col;c.lineWidth=w;c.stroke()}\nfunction tone(n,d,v=.04,delay=0,type='sine'){if(!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+delay;o.type=type;o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.009);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}\nconst lamps=[[[152,868,160],[371,488,74],[771,536,88],[1263,694,125],[676,464,54],[925,460,55],[775,171,105],[45,257,210]],[[312,50,230],[435,105,147],[801,67,135],[172,306,99],[713,353,88],[902,560,184],[1422,620,128]],[[676,228,170],[829,259,120],[936,284,110],[192,287,150],[1650,493,90]],[[242,90,261],[1440,387,113]]][k]\nfunction beams(xs,y,Y){for(let [i,x] of xs.entries()){let X=x+sin(t*.66+i)*95,w=75,g=c.createLinearGradient(x,y,X,Y);g.addColorStop(0,k===0?'#ffab4a50':i%2?'#cc66ff55':'#ff864454');g.addColorStop(1,'#ffffff00');c.save();c.filter='blur(13px)';c.beginPath();c.moveTo(x-9,y);c.lineTo(x+9,y);c.lineTo(X+w,Y);c.lineTo(X-w,Y);c.fillStyle=g;c.fill();c.restore();glow(X,Y,100,k?'#e659ff':'#ffb75b',.23,15)}}\nlet beat=0,loop\nfunction jazz(){if(!a)return;let n=beat++%16,ch=[[38,53,57,60,64],[43,53,59,62,69],[36,52,55,59,62],[33,49,55,60,64]][n>>2];tone(ch[0]+[0,7,12,7][n%4],.63,.102);if(n%2===0)ch.slice(1).forEach((v,i)=>tone(v,1.35,.028,i*.014,'triangle'));let lead=[69,72,76,74,71,69,67,62,64,67,71,74,72,69,64,61];tone(lead[n],.6,.048,n%2?.16:0);if(n%3===0)tone(lead[(n+1)%16],.22,.025,.43);loop=setTimeout(jazz,660)}\nif(!k){hot(0,590,485,210,'Play or stop the record',()=>{a=!a;clearTimeout(loop);jazz()});hot(1020,210,590,296,'Stage lighting',()=>b=!b)}\nfunction club(){\n for(let i=0;i<154;i++){let x=281+i*37%359,y=(i*73+t*(23+i%46))%428;if(y>390&&x>540||[325,428,512,583].some(v=>Math.abs(x-v)<8))continue;line(x,y,x-1,y+4+i%14,'#b4deff49',1.3)}\n glow(552,257,97,'#ff164c',sin(2*t)**30>.84?.03:.38)\n if(!b)beams([1184,1326,1504],92,506);else glow(1318,290,330,'#7040ff',.25)\n if(a){c.save();c.translate(175,692);c.transform(1,-.046,0,.193,0,0);c.rotate(t*3.49);dot(0,0,81,'#842e1b');for(let j=0;j<9;j++)line(-34,j*5+12,34,j*5+12,'#edb573',2);dot(0,0,7,'#fcd298');c.restore();glow(1115,380,119,'#ffd87b',.3+.18*sin(t*9.52),20)}\n}\nif(k===1){m.addEventListener('click',e=>{if(a){a=false;e.stopImmediatePropagation()}},true);hot(1350,201,309,156,'Look through telescope or return',()=>a=!a);hot(814,483,154,151,'Dim the lanterns',()=>b=!b);m.onpointermove=e=>{if(!a)return;let r=m.getBoundingClientRect();px=1120+360*(e.clientX-r.left)/r.width-180;py=240+160*(e.clientY-r.top)/r.height}}\nfunction tree(){\n if(b){c.fillStyle='#060e2766';c.fillRect(0,0,1672,941)}\n for(let [x,y,h] of [[1246,332,32],[1336,414,28],[1209,331,16]])for(let i=0;i<h;i++){let f=(t*1.1+i*.31)%1;line(x+i*.78-8*f,y+f*h,x+i*.78-8*f-1,y+f*h+4,'#d9efff62',1.4)}\n for(let i=0;i<13;i++)glow(907+i*31+sin(t*.16+i)*48,340+sin(i*3.4)*36,104,'#bfd9ec',.11,18)\n for(let i=0;i<7;i++){let x=840+((t*38+i*37)%525),y=213+sin(i*7)*27+9*cos(t+i),h=sin(t*7+i)*5;for(let d of [-1,1])line(x,y,x+d*6,y+h,'#24201c',1.6)}\n for(let i=0;i<60;i++){let x=95+i*47%1460+32*cos(t*.47+i),y=285+i*179%455+40*sin(t*.4+i*7),p=Math.max(0,sin(t*1.9+i*13))**6;glow(x,y,13,'#dcff51',p*.6);dot(x,y,1.7,'rgba(247,255,158,'+p+')')}\n zoom+=((a?1:0)-zoom)*.09\n if(zoom>.01){c.save();c.globalAlpha=zoom;c.fillStyle='#030606ec';c.fillRect(0,0,1672,941);c.beginPath();c.arc(836,470,395*zoom,0,7);c.clip();c.drawImage(m.firstChild,px-133,py-133,266,266,441,75,790,790);for(let d of [-1,1]){line(836+20*d,470,836+380*d,470,'#14170e99');line(836,470+d*20,836,470+d*380,'#14170e99')}c.restore()}\n}\nlet balls=[]\nfunction rack(){balls=[[.49,.8,0,0]];for(let n=0;n<5;n++)for(let j=0;j<=n;j++)balls.push([.5+(j-n/2)*.061,.42-n*.054,0,0])}\nrack()\nif(k===2){hot(130,460,1080,220,'Break or reset the rack',()=>{if(a)rack();else{balls[0][3]=-2.3;tone(60,.16,.15)}a=!a});hot(1020,140,425,300,'Change the stage lighting',()=>b=!b)}\nfunction pool(dt){\n if(!b)beams([1102,1164,1296,1366],174,421);else glow(1221,316,230,'#137aff',.47)\n for(let step=0;step<6;step++)for(let [i,u] of balls.entries()){\n for(let d=0;d<2;d++){u[d]+=u[d+2]*dt/6;u[d+2]*=Math.exp(-dt*.24);if(u[d]<.03||u[d]>.97){u[d]=Math.max(.03,Math.min(.97,u[d]));u[d+2]*=-.87}}\n for(let v of balls.slice(i+1)){let x=u[0]-v[0],y=u[1]-v[1],l=Math.hypot(x,y);if(l>=.06||!l)continue;x/=l;y/=l;let h=(u[2]-v[2])*x+(u[3]-v[3])*y;if(h>=0)continue;if(h<-.26)tone(74+i%4,.068,.032);u[2]-=h*x;u[3]-=h*y;v[2]+=h*x;v[3]+=h*y}\n }\n balls.map(([x,y],i)=>({x:784-680*y+x*(455+411*y),y:477+135*y+x*(9+85*y),r:13+12*y,i})).sort((u,v)=>u.y-v.y).forEach(({x,y,r,i})=>{\n dot(x+4,y,r*1.17,'#00140799',r*.29);y-=r*.88\n let g=c.createRadialGradient(x-r*.33,y-r*.52,0,x,y,r)\n g.addColorStop(0,'#ffffef');g.addColorStop(.21,['#fff8e1','#ffc002','#244ac9','#c7251a','#180d25','#e35c12','#096343','#792038'][i%8]);g.addColorStop(1,'#09080a');dot(x,y,r,g)\n if(i){dot(x,y+2,r*.4,'#ffefd6');c.fillStyle='#201409';c.textAlign='center';c.font='bold '+r*.58+'px serif';c.fillText([0,1,9,2,10,8,3,4,12,6,11,15,7,13,5,14][i],x,y+2+r*.2)}\n glow(x-r*.3,y-r*.52,r*.22,'#fff',.9)})\n}\nif(k===3){for(let [i,x] of [481,666,841,1048,1258].entries())hot(x-78,55,156,210,'Develop print '+(i+1),()=>develop(i));hot(1220,42,412,548,'Expose next negative',()=>develop((idx+1)%5));hot(560,580,436,182,'Develop another print',()=>develop((idx+1)%5));hot(145,30,188,132,'Toggle safelight',()=>b=!b)}\nfunction develop(i){idx=i;start=t;tone(49,.18);tone(65,.09,.04,.24)}\nfunction dark(){\n let d=t-start\n if(b){c.fillStyle='#02051488';c.fillRect(0,0,1672,941)}\n if(d<1.6)glow(1430,553,262,'#fff3be',.87,85)\n let [x,y,w,h]=[[422,77,125,143],[616,104,95,91],[772,109,134,173],[963,93,151,126],[1196,69,120,142]][idx]\n if(start>=0){c.save();c.globalAlpha=Math.min(.94,Math.max(0,(d-1.4)/5));c.transform(1,-.042,.33,1,623,644);c.drawImage(m.firstChild,x,y,w,h,0,0,197,105);c.restore()}\n for(let i=0;i<3;i++)for(let j=0;j<18;j++){let x=278+403*i+75*sin(j*8.3+t*.43),y=625+(j*34%102)+4*sin(t*2+j);line(x,y,x+14+8*cos(t+j),y-1,'#ffba7d44',1.6)}\n let f=(t*.65)%1;dot(427,363+139*f*f,2,'#ffa58a',5);c.strokeStyle='#ff764450';c.beginPath();c.ellipse(427,508,40*f,7*f,0,0,7);c.stroke()\n line(1034,438,1034+42*sin(t*.105),438-42*cos(t*.105),'#e6c19c',2)\n}\nfunction frame(ms){\n let dt=Math.min(.045,(ms-last)/1000);last=ms;t+=dt;c.clearRect(0,0,1672,941)\n if(!b||k===0||k===2)lamps.forEach(([x,y,r],i)=>glow(x,y,r,k===3&&!i?'#ff0a01':'#ff942d',.28+.07*sin(t*5+i)+.03*sin(t*17+i*6)))\n if(k!==3)for(let i=0;i<72;i++)dot((i*113+14*sin(i+t*.6)+1672)%1672,((i*77-t*8)%941+941)%941,1,'#ffe7b350')\n ;[club,tree,pool,dark][k](dt)\n requestAnimationFrame(frame)\n}\nrequestAnimationFrame(frame)\nonkeydown=e=>{if(e.key==='Escape'&&k===1)a=false}\ndocument.onvisibilitychange=()=>{if(document.hidden&&!k){a=false;clearTimeout(loop)}}\n<\/script>\n<script>addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('midway','*')})<\/script>", "3": "<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Blue Velvet Billiards<\/title>\n<style>body{margin:0;background:#060403;display:grid;place-items:center;height:100dvh}main{width:min(100vw,177.68dvh);aspect-ratio:1672/941;position:relative;overflow:hidden}img,canvas{position:absolute;width:100%;height:100%}button{position:absolute;background:none;border:0;cursor:pointer;border-radius:50%}button:hover{background:radial-gradient(#ffe79819,transparent 70%)}button:focus-visible{outline:2px solid ivory}<\/style>\n<main><img src=\"midway/9ce9bf9aa11258ca.png\" alt=\"Blue Velvet Billiards\"><canvas width=1672 height=941><\/canvas><\/main>\n<script>\nconst k=2,m=document.querySelector('main'),c=m.children[1].getContext('2d'),{sin,cos,PI,random}=Math\nlet t=0,last=0,a=false,b=false,ac,start=-20,idx=0,zoom=0,px=1140,py=320\nfunction hot(x,y,w,h,name,f){let el=document.createElement('button');el.setAttribute('aria-label',name);el.style.cssText='left:'+x/16.72+'%;top:'+y/9.41+'%;width:'+w/16.72+'%;height:'+h/9.41+'%';el.onclick=f;m.append(el)}\nfunction dot(x,y,r,col,h=r){c.beginPath();c.ellipse(x,y,r,h,0,0,7);c.fillStyle=col;c.fill()}\nfunction glow(x,y,r,col,p=.4,h=r){c.save();c.translate(x,y);c.scale(1,h/r);c.globalAlpha=Math.max(0,Math.min(1,p));c.globalCompositeOperation='lighter';let g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');dot(0,0,r,g);c.restore()}\nfunction line(x,y,X,Y,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=col;c.lineWidth=w;c.stroke()}\nfunction tone(n,d,v=.04,delay=0,type='sine'){if(!window.AudioContext)return;ac??=new AudioContext();let o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+delay;o.type=type;o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.009);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}\nconst lamps=[[[152,868,160],[371,488,74],[771,536,88],[1263,694,125],[676,464,54],[925,460,55],[775,171,105],[45,257,210]],[[312,50,230],[435,105,147],[801,67,135],[172,306,99],[713,353,88],[902,560,184],[1422,620,128]],[[676,228,170],[829,259,120],[936,284,110],[192,287,150],[1650,493,90]],[[242,90,261],[1440,387,113]]][k]\nfunction beams(xs,y,Y){for(let [i,x] of xs.entries()){let X=x+sin(t*.66+i)*95,w=75,g=c.createLinearGradient(x,y,X,Y);g.addColorStop(0,k===0?'#ffab4a50':i%2?'#cc66ff55':'#ff864454');g.addColorStop(1,'#ffffff00');c.save();c.filter='blur(13px)';c.beginPath();c.moveTo(x-9,y);c.lineTo(x+9,y);c.lineTo(X+w,Y);c.lineTo(X-w,Y);c.fillStyle=g;c.fill();c.restore();glow(X,Y,100,k?'#e659ff':'#ffb75b',.23,15)}}\nlet beat=0,loop\nfunction jazz(){if(!a)return;let n=beat++%16,ch=[[38,53,57,60,64],[43,53,59,62,69],[36,52,55,59,62],[33,49,55,60,64]][n>>2];tone(ch[0]+[0,7,12,7][n%4],.63,.102);if(n%2===0)ch.slice(1).forEach((v,i)=>tone(v,1.35,.028,i*.014,'triangle'));let lead=[69,72,76,74,71,69,67,62,64,67,71,74,72,69,64,61];tone(lead[n],.6,.048,n%2?.16:0);if(n%3===0)tone(lead[(n+1)%16],.22,.025,.43);loop=setTimeout(jazz,660)}\nif(!k){hot(0,590,485,210,'Play or stop the record',()=>{a=!a;clearTimeout(loop);jazz()});hot(1020,210,590,296,'Stage lighting',()=>b=!b)}\nfunction club(){\n for(let i=0;i<154;i++){let x=281+i*37%359,y=(i*73+t*(23+i%46))%428;if(y>390&&x>540||[325,428,512,583].some(v=>Math.abs(x-v)<8))continue;line(x,y,x-1,y+4+i%14,'#b4deff49',1.3)}\n glow(552,257,97,'#ff164c',sin(2*t)**30>.84?.03:.38)\n if(!b)beams([1184,1326,1504],92,506);else glow(1318,290,330,'#7040ff',.25)\n if(a){c.save();c.translate(175,692);c.transform(1,-.046,0,.193,0,0);c.rotate(t*3.49);dot(0,0,81,'#842e1b');for(let j=0;j<9;j++)line(-34,j*5+12,34,j*5+12,'#edb573',2);dot(0,0,7,'#fcd298');c.restore();glow(1115,380,119,'#ffd87b',.3+.18*sin(t*9.52),20)}\n}\nif(k===1){m.addEventListener('click',e=>{if(a){a=false;e.stopImmediatePropagation()}},true);hot(1350,201,309,156,'Look through telescope or return',()=>a=!a);hot(814,483,154,151,'Dim the lanterns',()=>b=!b);m.onpointermove=e=>{if(!a)return;let r=m.getBoundingClientRect();px=1120+360*(e.clientX-r.left)/r.width-180;py=240+160*(e.clientY-r.top)/r.height}}\nfunction tree(){\n if(b){c.fillStyle='#060e2766';c.fillRect(0,0,1672,941)}\n for(let [x,y,h] of [[1246,332,32],[1336,414,28],[1209,331,16]])for(let i=0;i<h;i++){let f=(t*1.1+i*.31)%1;line(x+i*.78-8*f,y+f*h,x+i*.78-8*f-1,y+f*h+4,'#d9efff62',1.4)}\n for(let i=0;i<13;i++)glow(907+i*31+sin(t*.16+i)*48,340+sin(i*3.4)*36,104,'#bfd9ec',.11,18)\n for(let i=0;i<7;i++){let x=840+((t*38+i*37)%525),y=213+sin(i*7)*27+9*cos(t+i),h=sin(t*7+i)*5;for(let d of [-1,1])line(x,y,x+d*6,y+h,'#24201c',1.6)}\n for(let i=0;i<60;i++){let x=95+i*47%1460+32*cos(t*.47+i),y=285+i*179%455+40*sin(t*.4+i*7),p=Math.max(0,sin(t*1.9+i*13))**6;glow(x,y,13,'#dcff51',p*.6);dot(x,y,1.7,'rgba(247,255,158,'+p+')')}\n zoom+=((a?1:0)-zoom)*.09\n if(zoom>.01){c.save();c.globalAlpha=zoom;c.fillStyle='#030606ec';c.fillRect(0,0,1672,941);c.beginPath();c.arc(836,470,395*zoom,0,7);c.clip();c.drawImage(m.firstChild,px-133,py-133,266,266,441,75,790,790);for(let d of [-1,1]){line(836+20*d,470,836+380*d,470,'#14170e99');line(836,470+d*20,836,470+d*380,'#14170e99')}c.restore()}\n}\nlet balls=[]\nfunction rack(){balls=[[.49,.8,0,0]];for(let n=0;n<5;n++)for(let j=0;j<=n;j++)balls.push([.5+(j-n/2)*.061,.42-n*.054,0,0])}\nrack()\nif(k===2){hot(130,460,1080,220,'Break or reset the rack',()=>{if(a)rack();else{balls[0][3]=-2.3;tone(60,.16,.15)}a=!a});hot(1020,140,425,300,'Change the stage lighting',()=>b=!b)}\nfunction pool(dt){\n if(!b)beams([1102,1164,1296,1366],174,421);else glow(1221,316,230,'#137aff',.47)\n for(let step=0;step<6;step++)for(let [i,u] of balls.entries()){\n for(let d=0;d<2;d++){u[d]+=u[d+2]*dt/6;u[d+2]*=Math.exp(-dt*.24);if(u[d]<.03||u[d]>.97){u[d]=Math.max(.03,Math.min(.97,u[d]));u[d+2]*=-.87}}\n for(let v of balls.slice(i+1)){let x=u[0]-v[0],y=u[1]-v[1],l=Math.hypot(x,y);if(l>=.06||!l)continue;x/=l;y/=l;let h=(u[2]-v[2])*x+(u[3]-v[3])*y;if(h>=0)continue;if(h<-.26)tone(74+i%4,.068,.032);u[2]-=h*x;u[3]-=h*y;v[2]+=h*x;v[3]+=h*y}\n }\n balls.map(([x,y],i)=>({x:784-680*y+x*(455+411*y),y:477+135*y+x*(9+85*y),r:13+12*y,i})).sort((u,v)=>u.y-v.y).forEach(({x,y,r,i})=>{\n dot(x+4,y,r*1.17,'#00140799',r*.29);y-=r*.88\n let g=c.createRadialGradient(x-r*.33,y-r*.52,0,x,y,r)\n g.addColorStop(0,'#ffffef');g.addColorStop(.21,['#fff8e1','#ffc002','#244ac9','#c7251a','#180d25','#e35c12','#096343','#792038'][i%8]);g.addColorStop(1,'#09080a');dot(x,y,r,g)\n if(i){dot(x,y+2,r*.4,'#ffefd6');c.fillStyle='#201409';c.textAlign='center';c.font='bold '+r*.58+'px serif';c.fillText([0,1,9,2,10,8,3,4,12,6,11,15,7,13,5,14][i],x,y+2+r*.2)}\n glow(x-r*.3,y-r*.52,r*.22,'#fff',.9)})\n}\nif(k===3){for(let [i,x] of [481,666,841,1048,1258].entries())hot(x-78,55,156,210,'Develop print '+(i+1),()=>develop(i));hot(1220,42,412,548,'Expose next negative',()=>develop((idx+1)%5));hot(560,580,436,182,'Develop another print',()=>develop((idx+1)%5));hot(145,30,188,132,'Toggle safelight',()=>b=!b)}\nfunction develop(i){idx=i;start=t;tone(49,.18);tone(65,.09,.04,.24)}\nfunction dark(){\n let d=t-start\n if(b){c.fillStyle='#02051488';c.fillRect(0,0,1672,941)}\n if(d<1.6)glow(1430,553,262,'#fff3be',.87,85)\n let [x,y,w,h]=[[422,77,125,143],[616,104,95,91],[772,109,134,173],[963,93,151,126],[1196,69,120,142]][idx]\n if(start>=0){c.save();c.globalAlpha=Math.min(.94,Math.max(0,(d-1.4)/5));c.transform(1,-.042,.33,1,623,644);c.drawImage(m.firstChild,x,y,w,h,0,0,197,105);c.restore()}\n for(let i=0;i<3;i++)for(let j=0;j<18;j++){let x=278+403*i+75*sin(j*8.3+t*.43),y=625+(j*34%102)+4*sin(t*2+j);line(x,y,x+14+8*cos(t+j),y-1,'#ffba7d44',1.6)}\n let f=(t*.65)%1;dot(427,363+139*f*f,2,'#ffa58a',5);c.strokeStyle='#ff764450';c.beginPath();c.ellipse(427,508,40*f,7*f,0,0,7);c.stroke()\n line(1034,438,1034+42*sin(t*.105),438-42*cos(t*.105),'#e6c19c',2)\n}\nfunction frame(ms){\n let dt=Math.min(.045,(ms-last)/1000);last=ms;t+=dt;c.clearRect(0,0,1672,941)\n if(!b||k===0||k===2)lamps.forEach(([x,y,r],i)=>glow(x,y,r,k===3&&!i?'#ff0a01':'#ff942d',.28+.07*sin(t*5+i)+.03*sin(t*17+i*6)))\n if(k!==3)for(let i=0;i<72;i++)dot((i*113+14*sin(i+t*.6)+1672)%1672,((i*77-t*8)%941+941)%941,1,'#ffe7b350')\n ;[club,tree,pool,dark][k](dt)\n requestAnimationFrame(frame)\n}\nrequestAnimationFrame(frame)\nonkeydown=e=>{if(e.key==='Escape'&&k===1)a=false}\ndocument.onvisibilitychange=()=>{if(document.hidden&&!k){a=false;clearTimeout(loop)}}\n<\/script>\n<script>addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('midway','*')})<\/script>", "10": "<!doctype html><style>body{margin:0;overflow:hidden;background:#100908}img,canvas{position:absolute;width:100%;height:100%}img{animation:breathe 19s alternate infinite ease-in-out}canvas{mix-blend-mode:screen;pointer-events:none}@keyframes breathe{to{scale:1.035}}@media(prefers-reduced-motion:reduce){img{animation:none}}<\/style><img src=\"midway/823fdbcf2e79a905.png\"><canvas width=1000 height=563><\/canvas><script>\n const c=document.querySelector('canvas').getContext('2d'),x=510,y=270.24\n function frame(t){\n t*=.001;c.clearRect(0,0,1000,563)\n let g=c.createRadialGradient(x,y,0,x,y,260)\n g.addColorStop(0,'rgba(255,199,110,'+(.085+.05*Math.sin(t*1.7)+.015*Math.cos(t*6))+')');g.addColorStop(1,'#ffbf5c00')\n c.fillStyle=g;c.fillRect(0,0,1000,563)\n for(let j=0;j<66;j++){\n let u=(j*71+565-t*6%565)%565,v=j*127%1000+8*Math.sin(j+t*.45)\n c.fillStyle='rgba(255,235,185,'+(.18+.16*Math.sin(j+t))+')'\n if(false&&u>361)c.fillRect(v,u,9+7*Math.cos(j+t*2),1)\n else c.fillRect(v,u,1.5,1.5)\n }\n requestAnimationFrame(frame)}\n if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(frame)\n <\/script><script>addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('midway','*')})<\/script>"}
+const hub=q('#hub')
+let hubTimer
+function releaseHub(){
+ clearTimeout(hubTimer);hubTimer=null;hub.classList.remove('charging')
+}
+function chargeHub(){
+ if(hubTimer||atlas.open||!['idle','over'].includes(mode))return
+ hub.classList.add('charging')
+ hubTimer=setTimeout(()=>{
+  releaseHub()
+  if(atlas.open||!['idle','over'].includes(mode))return
+  mode='map';showMap();visit(10)
+ },1800)
+}
+hub.onpointerdown=e=>{if(e.isPrimary&&e.button===0){e.preventDefault();chargeHub()}}
+hub.onpointermove=e=>{
+ const r=hub.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)releaseHub()
+}
+hub.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)chargeHub()}}
+hub.onkeyup=hub.onpointerup=hub.onpointerleave=hub.onpointercancel=hub.onlostpointercapture=hub.onblur=releaseHub
+window.addEventListener('blur',releaseHub)
+if(!previewWheel&&location.hash!=='#wheel')window.folioStamp('rack');
+if(location.hash==='#wheel'||previewWheel){
+ history.replaceState(null,'',location.pathname+location.search)
+ mode='map'
+ stamp(3)
+ showMap()
+}
+
+const destination=new URLSearchParams(location.search).get('room')
+if(destination!==null && destination!=='9'){mode='map';showMap();if(destination!=='map')visit(Number(destination))}
+</script>
+<script src="cuts/projector.js"></script></html>

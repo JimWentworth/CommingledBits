@@ -1,0 +1,102 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><script src="fieldbook.js"></script><title>Time Machine · 3030</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;color:#e5fff9;background:radial-gradient(ellipse at 50% 0,#13404e80,#020815cc 80%),url(nebula.webp) center/cover fixed;font:14px system-ui;padding:3vw}
+main{width:min(1190px,100%);min-width:0;border:1px solid #61929c;border-radius:32px;background:linear-gradient(145deg,#17354aee,#071525f7 45%,#142c39fa);box-shadow:inset 0 2px #b2e5e855,0 14px 0 #020811,0 15px 0 #577782,0 28px 60px black;padding:clamp(14px,2.6vw,36px)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:0 6px 22px}small,footer,.tag,button,a,.row{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#94d9de}
+h1{font:italic 900 clamp(26px,4vw,52px)/1 Arial,sans-serif;letter-spacing:-.055em;margin:6px 0 0;color:#fff1cc}h1 i{color:#66ffec}a,button{cursor:pointer;text-decoration:none}header a{border:1px solid #52828c;border-radius:22px;padding:9px 14px;color:white}
+.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr) 117px;align-items:stretch;gap:12px}
+.screen,.track{border:1px solid #456978;border-top:4px solid #020916;border-radius:20px;box-shadow:0 2px #b3fbff38,inset 0 0 24px #0008;background:#04111e;overflow:hidden;position:relative}
+.dial{display:grid;place-items:center;background:radial-gradient(circle,#062e3d,#061223 67%);min-height:446px}
+canvas{width:100%;height:100%;position:absolute;inset:0}
+.face{position:relative;text-align:center;pointer-events:none}.face b{display:block;font:700 clamp(38px,5.2vw,69px)/1.1 monospace;letter-spacing:-.07em;color:#79ffec;text-shadow:0 0 20px #1bffe882}
+.face span{display:block;color:#ffbe73;font:700 clamp(19px,2.4vw,31px) monospace;letter-spacing:.28em;text-indent:.28em;margin:6px 0}
+.dial .tag{position:absolute;bottom:12px;font-size:10px}.screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#79e8fb06 3px 4px);pointer-events:none}
+.read{display:flex;flex-direction:column;padding:clamp(16px,2vw,28px);background:linear-gradient(155deg,#0b2636,#03101e)}
+.row{color:#72ffe6}.row:after,footer:before{content:'';height:7px;flex:1;background:repeating-linear-gradient(105deg,#417d89 0 3px,transparent 3px 7px)}
+h2{color:#ffcf89;font:700 clamp(21px,2.25vw,32px) monospace;letter-spacing:-.045em;margin:9px 0 14px}
+article{border-top:1px solid #376271;padding:13px 0 13px 34px;position:relative}article small{position:absolute;left:0;color:#59e9dd;top:16px}h3{margin:0;font-size:17px}p{margin:4px 0 0;color:#bed4df;font-size:15px;line-height:1.43}
+#issue{margin-top:auto;text-align:center;color:#051525;background:linear-gradient(#aaffed,#55e4d3);padding:13px;border-radius:10px;box-shadow:0 4px #0e747c}
+.track{text-align:center;padding:22px 0;display:flex;flex-direction:column;align-items:center;gap:16px;background:linear-gradient(90deg,#142738,#29465b,#132538)}
+.rail{position:relative;flex:1;width:74px;background:repeating-linear-gradient(#90b4c9 0 1px,transparent 1px 13px) center/100% 100%;margin:25px 0}
+.rail:before{content:'';position:absolute;inset:-26px 21px;background:#01050b;border-radius:25px;border:4px solid #41576b;box-shadow:0 1px 1px #b9f9ff,inset 0 0 10px black}
+.rail:after{content:'⌄\A⌄\A⌄';white-space:pre;position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);color:#ffae57;font:bold 22px/.85 monospace;pointer-events:none}
+button{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:90px;height:56px;border:2px solid #ffc270;border-radius:13px;z-index:1;background:linear-gradient(#fff4bb,#ffae51 17%,#ec551a 55%,#932314 86%,#ff9a45);box-shadow:0 5px 0 #451a13,0 12px 14px #000b,0 0 20px #ff6a2277;touch-action:none;cursor:grab;transition:top .32s}
+button:before{content:'';display:block;width:62%;height:17px;margin:auto;background:repeating-linear-gradient(90deg,#7a2808 0 2px,#ffad60 2px 4px);border-radius:4px}
+button:active{cursor:grabbing}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}
+.track small{color:#ffd595}.track b{font: bold 11px monospace;color:white}
+footer{margin:22px 6px 0;font-size:11px}footer:before{order:1}footer span:last-child{order:2;color:#ffcb87}
+.busy #stories,.busy #issue{opacity:.18;pointer-events:none}.busy .face b{color:#ffcb86}
+@media(max-width:850px){.machine{grid-template-columns:1fr 106px}.read{grid-column:1/-1;grid-row:2}.dial{min-height:clamp(255px,55vw,360px)}.track{gap:6px;padding:12px 0}.face b{font-size:clamp(28px,7vw,48px)}.face small,.dial .tag{font-size:9px}footer,small,header a{font-size:10px}body{padding:12px 8px 30px}.machine{gap:7px}header a{padding:7px}header{padding:4px 0 14px}.face span{font-size:16px}}
+</style>
+<main><header><div><small>✦　3030　/　Weekly archive</small><h1>Time <i>Machine</i></h1></div><a href="./">Exit ↗</a></header>
+<div class=machine>
+<section class="screen dial"><canvas aria-hidden=true></canvas><div class=face><small>WEEK ENDING</small><b id=day></b><span id=year></span></div><div class=tag id=statusText>●　LOCKED</div></section>
+<section class="screen read"><div class=row>Journal highlights</div><h2 aria-live=polite></h2><div id=stories></div><a id=issue target=_blank rel=noopener>Open weekly journal ↗</a></section>
+<div class=track><small>Pull ↓</small><div class=rail><button aria-label="Pull for another random week" title="Pull or click for another week"></button></div><b>RE-SPIN</b></div></div>
+<footer><span>Random access</span><span id=counter></span></footer></main>
+<script>
+const weeks=[
+['2026-11-06','Oct 30 – Nov 6',['Assessment in the age of AI','The November 9 workshop took shape through Canvas readings, activities and presentation materials.'],['CITL AI Weekly','A prototype newsletter brought AI Fluency resources and Summer AI Studio updates together.'],['Choosing an AI tool','A comparison graphic separated model specifications from the features of the apps people use.']],
+['2026-11-13','Nov 6 – Nov 13',['What do students know?','The November 9 assessment workshop brought faculty together with the Office of the Provost.'],['AI fluency frameworks','The certificate was compared with AI literacy frameworks from Anthropic and UNESCO.'],['Neuroplasticity on screen','Short video experiments explored how to explain the brain’s capacity for change.']],
+['2026-11-20','Nov 13 – Nov 20',['The Learning Brain','Development of a learning science website took shape on GitHub with help from Claude.'],['A visual identity for AI fluency','A coordinated set of module covers explored responsible AI use and student concerns.'],['A discipline-specific workshop','A 19-slide workshop brought AI questions to the Ethnic and Gender Studies cluster.']],
+['2026-12-04','Nov 27 – Dec 4',['The Learning Brain','A presentation series connected memory formation, task switching and consolidation.'],['Uni High AI Day','A planning committee began shaping a day of AI exploration for the school.'],['Speech and Hearing Science','A departmental presentation adapted AI resources for a December 4 discussion.']],
+['2026-12-11','Dec 4 – Dec 11',['AI Fluency Toolkit','A web toolkit took shape for institutions adapting the program. A site audit covered 138 HTML pages.'],['Summer AI Studio','Reorganized Canvas resources connected the summer projects with faculty workshops.'],['AI in Practice','A field guide entry refined the explanation of how retrieval gives AI access to relevant sources.']]
+]
+const $=s=>document.querySelector(s),lever=$('button'),rail=$('.rail'),canvas=$('canvas'),ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let bag=[],current,busy=false,drag=null,phase=0
+function face(date){$('#day').textContent=date.toLocaleDateString('en-US',{month:'short',day:'2-digit'}).toUpperCase();$('#year').textContent=date.getFullYear()}
+function land(){
+ if(!bag.length)bag=weeks.slice()
+ let choices=bag.filter(w=>w!==current)
+ current=choices[Math.floor(Math.random()*choices.length)]
+ bag.splice(bag.indexOf(current),1)
+ const [date,range,...items]=current
+ face(new Date(date+'T12:00:00'));$('h2').textContent=range+', '+date.slice(0,4)
+ $('#stories').replaceChildren(...items.map(([title,text],i)=>{const a=document.createElement('article');a.innerHTML='<small>0'+(i+1)+'</small><h3></h3><p></p>';a.children[1].textContent=title;a.lastChild.textContent=text;return a}))
+ $('#issue').href='https://jimwentworth.github.io/citl-work-journal/journal/'+date+'.html'
+ $('#counter').textContent=(weeks.length-bag.length)+' / '+weeks.length+' weeks explored'
+ $('#statusText').textContent='●　DATE LOCKED';document.body.classList.remove('busy');$('#issue').inert=false;busy=false
+}
+function spin(){
+ if(busy)return
+ busy=true;document.body.classList.add('busy');$('#issue').inert=true;$('#statusText').textContent='◌　SEARCHING'
+ lever.style.top='100%';setTimeout(()=>lever.style.top='0%',340)
+ let ticks=0
+ const timer=setInterval(()=>{if(++ticks>=15||reduce.matches){clearInterval(timer);land()}else face(new Date(weeks[Math.floor(Math.random()*weeks.length)][0]+'T12:00:00'))},80)
+}
+lever.onpointerdown=e=>{if(busy||e.button!==0)return;lever.setPointerCapture(e.pointerId);drag=e.clientY;lever.style.transition='none'}
+lever.onpointermove=e=>{if(drag!==null)lever.style.top=Math.max(0,Math.min(100,100*(e.clientY-drag)/rail.clientHeight))+'%'}
+lever.onpointerup=e=>{if(drag===null)return;const d=e.clientY-drag;drag=null;lever.style.transition='';if(d>rail.clientHeight*.42||Math.abs(d)<7)spin();else lever.style.top='0%'}
+lever.onpointercancel=()=>{drag=null;lever.style.transition='';lever.style.top='0%'}
+lever.onclick=e=>{if(!e.detail)spin()}
+land()
+const tau=Math.PI*2
+let last=0
+function render(t){
+ requestAnimationFrame(render)
+ if(t-last<(reduce.matches?400:busy?16:34))return
+ phase+=reduce.matches?0:Math.min(60,t-last)*(busy?.002:.00009);last=t
+ const w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(w*.48,h*.44),g=ctx
+ if(canvas.width!==w*2||canvas.height!==h*2){canvas.width=w*2;canvas.height=h*2}
+ g.setTransform(2,0,0,2,w,h);g.clearRect(-w/2,-h/2,w,h)
+ for(let i=0;i<270;i++){
+ const a=i*2.399,p=(i*.781+phase*.5)%1,d=r*(.46+1.3*p*p)
+ g.fillStyle='rgba(119,245,255,'+(.1+.65*p)+')';g.fillRect(Math.sin(a)*d,Math.cos(a)*d,1+p,1+p)
+ }
+ for(let j=0;j<6;j++){
+ g.save();g.rotate((j%2?1:-1)*phase*(j+1)*.45)
+ const rad=r*[.55,.6,.72,.78,.89,.98][j],n=[60,12,100,6,120,36][j]
+ g.strokeStyle=['#3096a7','#6bffeb','#4796ab','#ffae56','#68ffe8','#397086'][j]
+ g.lineWidth=j===1||j===3?r*.022:1.3
+ g.shadowBlur=j%2?9:2;g.shadowColor=g.strokeStyle
+ for(let k=0;k<n;k++){
+ g.rotate(tau/n);g.beginPath()
+ if(j===2||j===4){g.moveTo(rad,0);g.lineTo(rad-r*(k%5?.028:.075),0)}
+ else g.arc(0,0,rad,0,tau/n*(j===3?.35:.87))
+ g.stroke()
+ }
+ g.restore()
+ }
+}
+requestAnimationFrame(render)
+</script></html>

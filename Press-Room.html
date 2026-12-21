@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><script src="fieldbook.js"></script><title>Coast Guard 7th · Press Room</title><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0;overflow:hidden;background:#100908}img,canvas{position:absolute;width:100%;height:100%}img{animation:breathe 19s alternate infinite ease-in-out}canvas{mix-blend-mode:screen;pointer-events:none}@keyframes breathe{to{scale:1.035}}@media(prefers-reduced-motion:reduce){img{animation:none}}</style><img src="midway/6559c595a6ebcce7.webp"><canvas width=1000 height=563></canvas><script>
+ const c=document.querySelector('canvas').getContext('2d'),x=410,y=50.67
+ function frame(t){
+ t*=.001;c.clearRect(0,0,1000,563)
+ let g=c.createRadialGradient(x,y,0,x,y,260)
+ g.addColorStop(0,'rgba(255,199,110,'+(.085+.05*Math.sin(t*1.7)+.015*Math.cos(t*6))+')');g.addColorStop(1,'#ffbf5c00')
+ c.fillStyle=g;c.fillRect(0,0,1000,563)
+ for(let j=0;j<66;j++){
+ let u=(j*71+565-t*6%565)%565,v=j*127%1000+8*Math.sin(j+t*.45)
+ c.fillStyle='rgba(255,235,185,'+(.18+.16*Math.sin(j+t))+')'
+ if(false&&u>361)c.fillRect(v,u,9+7*Math.cos(j+t*2),1)
+ else c.fillRect(v,u,1.5,1.5)
+ }
+ requestAnimationFrame(frame)}
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(frame)
+ </script><script></script>

@@ -1,0 +1,69 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="fieldbook.js"></script><title>Café des Poètes</title>
+<style>
+body{margin:0;background:#090503;display:grid;place-items:center;height:100dvh}
+section{position:relative;width:min(100vw,177.68dvh);aspect-ratio:1672/941;overflow:hidden;container-type:inline-size;background:url(cafe.png) center/cover}
+canvas,.room{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.room{transition:filter 1.4s;background:inherit}
+.awake .room{filter:brightness(.39)}
+i{position:absolute;translate:-50% -50%;width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffefa3a6,#ff802b50 21%,transparent 68%);mix-blend-mode:screen;animation:gas 3.11s infinite alternate}
+@keyframes gas{0%,36%,62%,87%{opacity:.67}22%,40%,59%,90%{opacity:.95}38%,58%,89%{opacity:.31}100%{opacity:.81}}
+button{position:absolute;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid #ffd790;outline-offset:-3px}
+#handle{inset:34% 92% 46% 3%}
+#notes{inset:84% 57% 0 10%;border-radius:50%}
+#notes:hover,#handle:hover{background:radial-gradient(#ffd48821,transparent 72%)}
+#glass{inset:6.8% 14.1% 70.2% 57.3%;clip-path:polygon(0 12%,100% 0,100% 96%,0 100%);color:#ffe7ac;opacity:0;transition:opacity 1.2s;overflow:hidden;background:radial-gradient(ellipse,#493320af,#090807ea);font:italic 1.45cqw Georgia;text-shadow:0 0 10px #ffb973}
+.awake #glass{opacity:1}
+.awake #glass:after{content:"";position:absolute;inset:-50%;background:repeating-radial-gradient(ellipse,transparent 0 6%,#ffe6ae44 7%,transparent 9%);animation:ring 1.65s ease-out both}
+@keyframes ring{from{transform:scale(.1)}to{transform:scale(1.6);opacity:0}}
+#glass small{display:block;font: .65cqw Georgia;letter-spacing:.16em;margin-top:1.2em}
+.quiet *{animation:none!important;transition:none}
+.quiet #glass:after{display:none}
+</style>
+<section><div class=room><i style="left:53.5%;top:15.4%"></i><i style="left:91%;top:13.6%;animation-duration:2.57s"></i><i style="left:53.85%;top:41%;width:10%;animation-delay:-1s"></i><i style="left:99%;top:42%;animation-duration:4.2s"></i><i style="left:15%;top:21%;width:9%;animation-delay:-2s"></i><canvas width=1672 height=941></canvas></div>
+<button id=handle aria-label="Return to the race"></button><button id=notes aria-label="Reveal the poem in the mirror"></button>
+<button id=glass lang=fr aria-label="Explore the mirror">« Là, tout n’est qu’ordre et beauté,<br>Luxe, calme et volupté. »<small>BAUDELAIRE · L’INVITATION AU VOYAGE</small></button></section>
+<script>
+const scene=document.querySelector('section'),ctx=document.querySelector('canvas').getContext('2d'),quiet=location.hash==='#quiet'||matchMedia('(prefers-reduced-motion: reduce)').matches
+scene.classList.toggle('quiet',quiet)
+scene.style.transformOrigin='71% 18%'
+const toggle=()=>scene.classList.toggle('awake')
+document.querySelector('#notes').onclick=toggle
+document.querySelector('#glass').onclick=async()=>{
+ if(!scene.classList.contains('awake'))return toggle()
+ if(!quiet&&!matchMedia('(prefers-reduced-motion:reduce)').matches)await scene.animate([{transform:'scale(1)'},{transform:'scale(4)',filter:'brightness(1.9) blur(3px)'},{transform:'scale(6)',filter:'brightness(0)'}],{duration:950,fill:'forwards'}).finished
+ if(parent===window)location.replace('midway.html')
+ else parent.postMessage('midwayGate',location.origin)
+}
+function leave(){if(parent!==window)parent.postMessage('cafeReturn',location.origin);else scene.classList.remove('awake')}
+if(location.search==='?from=salon')document.querySelector('#handle').setAttribute('aria-label','Return to Salon 29')
+document.querySelector('#handle').onclick=leave
+onkeydown=e=>{if(e.key==='Escape'){if(scene.classList.contains('awake'))toggle();else leave()}}
+function cigarette(x,y,size,angle,t){
+ ctx.save();ctx.translate(x,y);ctx.scale(size,size)
+ ctx.save();ctx.rotate(angle)
+ ctx.shadowColor='#160902';ctx.shadowBlur=4;ctx.shadowOffsetY=3
+ const paper=ctx.createLinearGradient(0,-4,0,4)
+ for(const [p,c] of [[0,'#ae8764'],[.28,'#fff0cb'],[1,'#78604a']])paper.addColorStop(p,c)
+ ctx.fillStyle=paper;ctx.fillRect(0,-4,85,8);ctx.shadowOffsetY=0
+ ctx.fillStyle='#554c44';ctx.fillRect(-6,-4,8,8)
+ ctx.shadowBlur=8+4*Math.sin(t*2);ctx.shadowColor='#ff4500';ctx.fillStyle='#ff7731';ctx.fillRect(1,-3,2,6);ctx.restore()
+ ctx.globalCompositeOperation='screen'
+ for(let j=0;j<22;j++){
+ ctx.beginPath();ctx.moveTo(0,0)
+ for(let n=1;n<=86;n++){
+ const u=n/86,a=t-u*5+j*.029
+ ctx.lineTo(u*(26*Math.sin(a*1.7)+17*Math.cos(a*3+u*4)+j-16),-u*220)
+ }
+ const g=ctx.createLinearGradient(0,0,0,-220);g.addColorStop(0,'#dfedff05');g.addColorStop(.26,'#d8e3f609');g.addColorStop(1,'#cceeff00')
+ ctx.strokeStyle=g;ctx.lineWidth=1+j%4;ctx.stroke()
+ }
+ ctx.restore()
+}
+let last=-100
+function paint(ms){
+ if(ms-last>36){last=ms;ctx.clearRect(0,0,1672,941);cigarette(1578,736,1,-.04,ms/1700);cigarette(1486,490,.65,.35,ms/1900+3)}
+ if(!quiet)requestAnimationFrame(paint)
+}
+paint(0)
+</script></html>
