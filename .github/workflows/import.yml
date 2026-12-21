@@ -1,0 +1,32 @@
+name: Reassemble original Jetson media
+on:
+  push:
+    branches: [main]
+    paths: ['import/*.part00']
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reassemble five original MP4s and verify their Git object IDs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd import
+          for part in *.part00; do
+            file=${part%.part00}
+            cat "$file".part?? > "$file"
+          done
+          sha256sum -c SHA256SUMS
+          for file in *.mp4; do
+            actual=$(base64 -w0 "$file" | jq -Rs '{encoding:"base64",content:.}' | gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input - --jq .sha)
+            test "$actual" = "$(git hash-object "$file")"
+            echo "$file $actual"
+          done
