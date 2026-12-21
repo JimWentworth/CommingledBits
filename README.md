@@ -2,6 +2,12 @@
 
 Jim Wentworth’s interactive archive of creative work, teaching, and personal history.
 
+[Open Jetson 3030](https://jimwentworth.github.io/CommingledBits/) · [Publishing guide](AGENTS.md) · [2026 checkpoint](https://github.com/JimWentworth/CommingledBits/tree/archive/2026)
+
+## Publishing
+
+As of December 21, 2026, `main` in this repository is the working copy. GitHub Pages publishes from its root. All new work goes here, including dashboard refreshes. The [original site](https://jetson-3030-jw26.jimwentworth.chatgpt.site/) remains at version 396 as a historical reference. Its external links may change over time.
+
 The static site starts at [index.html](index.html). No build step is required. For local playback, run `python3 -m http.server 8000` at the repository root and open http://localhost:8000/. Use an HTTP server so the browser can load scripts, frames, and media with their usual origin rules.
 
 ## Migration baseline
@@ -21,4 +27,4 @@ For GitHub Pages, the publishing source is main at the repository root. Preserve
 
 Five large films are stored as lossless byte segments in import/. The static site joins them in the browser when selected. Playback waits for the full download of each selected film (14–22 MB). No transcoding or external video host is involved.
 
-To reproduce the original site in a fresh directory, run `python3 restore.py ../jetson-original`. This restores all five MP4s, the original three playback-related files and the five campus illustrations. The script verifies every restored file against the original SHA-256 manifest.
+To reproduce the original site, first check out the [import commit](https://github.com/JimWentworth/CommingledBits/commit/8cca9e984e02ddb89edc403e82cc4a934ab27c75) in a separate worktree. Then in a fresh directory, run `python3 restore.py ../jetson-original`. This restores all five MP4s, the original three playback-related files and the five campus illustrations. The script verifies every restored file against the original SHA-256 manifest.
