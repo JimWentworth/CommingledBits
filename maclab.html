@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>North Classroom · CU Denver</title>
 <link rel="stylesheet" href="rooms.css">
 <style>
-#station{position:absolute;left:38%;top:45%;width:25%;height:40%;background:transparent;border:0}
+#station{position:absolute;left:42%;top:41.5%;width:15%;height:24%;background:transparent;border:0}
 #station:is(:hover,:focus-visible){box-shadow:0 0 22px #ffde92;outline:2px solid #ffe2ad}
 dialog{background:#ccc;color:#161616;font:15px Arial;width:min(94vw,760px);padding:6px;border:3px ridge #eee;box-shadow:6px 8px 25px #0009}
 dialog::backdrop{background:#080d19be}
@@ -15,8 +15,8 @@ p{margin:9px;line-height:1.35}
 #hint{color:#233e63;font-weight:bold}
 </style>
 <header><a href="campus.html">← Academic Years</a><div><small>25　 CU Denver / Multimedia · 2000</small><h1>North Classroom</h1></div><a href="campuses.html#denver">Auraria →</a></header>
-<main><img src="campus-art/maclab.webp" alt="From the central teaching Mac, the instructor can see student screens all along the three walls."><button id="station" aria-label="Open Photoshop exercise at the teaching Mac"></button></main>
-<footer><small>MUME 3400　 Digital Image Manipulation</small><button id="openLab">Open teaching Mac　↗</button><details><summary>About the lab</summary><p>Students sat facing the walls at about twenty Macs. From the middle of the room Jim could see each screen, spot where someone got stuck and walk over to help.</p><p>This reconstruction pairs the lab as Jim remembers it in 2000 with a selection tutorial preserved in a 2004 PDF.</p></details></footer>
+<main><img src="campus-art/maclab.webp?rev=tower" alt="A central teaching lectern surrounded by separate CRT monitors and Mac towers, with workstations on both sides of the door."><button id="station" aria-label="Open Photoshop exercise at the teaching Mac"></button></main>
+<footer><small>MUME 3400　 Digital Image Manipulation</small><button id="openLab">Open teaching Mac　↗</button><details><summary>About the lab</summary><p>Jim remembers a square room with about six Macs along each full wall and a pair on each side of the door behind the lectern. Students faced the walls, with separate CRT monitors on the counters and towers underneath. From the middle of the room Jim could see each screen, spot where someone got stuck and walk over to help.</p><p>This reconstruction pairs the lab as Jim remembers it in 2000 with a selection tutorial preserved in a 2004 PDF.</p></details></footer>
 <dialog aria-labelledby="title"><form method="dialog"><b id="title">Bridge.psd　 /　 Magic Wand</b><button>Close</button></form>
 <section><label>Tolerance <select id="tol"><option>32</option><option>46</option><option>72</option></select></label><label><input id="adj" type="checkbox" checked> Contiguous</label><button id="sample">Select upper left</button><button id="clear">Reset</button></section>
 <canvas width="720" height="360" aria-label="Illustrated suspension bridge and bus at sunset. Use Select upper left to sample the orange sky."></canvas>
