@@ -45,6 +45,7 @@ nav [aria-pressed=true]{background:#efb961;color:#172831}
 <div class="key"><span><i style="background:#f07649"></i>Duty station</span><span><i style="background:#46bbb2"></i>Training</span><span><i style="background:#eabd5d"></i>Assignment</span><span>Natural Earth · Not for navigation</span></div></section>
 <script>
 const q=s=>document.querySelector(s)
+const charts={1:'ilwaco.html',5:'northport.html'}
 const stops=[
 ['Cape May',801,416,'Recruit training · New Jersey','Boot camp brought Jim to the southern tip of New Jersey. It was the start of six years in the Coast Guard.'],
 ['Ilwaco',310,315,'Duty station · Washington','At the mouth of the Columbia River, Jim rode the 44-foot motor lifeboat as a crewmember. The view through the windshield imagines a crossing of the bar.'],
@@ -81,7 +82,7 @@ const markers=stops.map(([name,x,y,kind],i)=>{
  const entry=document.createElement('button')
  entry.style.setProperty('--ink',color)
  entry.innerHTML=badge+name+'<span>'+state+'</span>'
- entry.onclick=b.onclick=()=>{select(i);if(i===1)location.href="ilwaco.html"}
+ entry.onclick=b.onclick=()=>{select(i);if(charts[i])location.href=charts[i]}
  q('#directory').append(entry);rows.push(entry);map.append(b)
  return b
 })
@@ -98,9 +99,9 @@ function select(i){
  q('#storyArt').classList.toggle('crest',current>=8)
  q('#storyArt').style.setProperty('--pos',tile(current))
  const page=details[current][4],link=q('#moreInfo')
- link.hidden=!page&&current!==1
- link.textContent=current===1?"NOAA chart ↗":"Campus ↗"
- if(current===1)link.href="ilwaco.html"
+ link.hidden=!page&&!charts[current]
+ link.textContent=charts[current]?"NOAA chart ↗":"Campus ↗"
+ if(charts[current])link.href=charts[current]
  if(page)link.href='campuses.html#'+page
  markers.forEach((b,j)=>{for(const el of [b,rows[j]])el.setAttribute('aria-pressed',j===current)})
  center()
@@ -128,7 +129,7 @@ chart.onkeydown=e=>{
 q('#wheel').onclick=q('#chartBtn').onclick=q('figure [data-open=chart]').onclick=openChart
 q('#next').onclick=()=>select(current+1)
 q('#prev').onclick=()=>select(current-1)
-select(1)
+select(new URLSearchParams(location.search).get('station')==='northport'?5:1)
 if(location.hash==='#chart')showPage()
 window.addEventListener('hashchange',showPage)
 </script><script src="crossing.js?v=helm4"></script></html>
