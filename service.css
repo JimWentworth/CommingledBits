@@ -37,3 +37,13 @@
 @media(max-width:900px){
  #chart .sheet{display:block}#chart aside{border:0;padding:14px}#chart article{order:-1;min-height:0;border-top:0;border-bottom:2px solid #1a4b51;padding:0 0 12px}#chart .port strong{font-size:2.22cqw}#chart .port .badge{width:4.4cqw;height:4.4cqw;font-size:2.7cqw}#chart .port{width:12cqw}#chart .key{gap:7px;font-size:10px}#chart .key span:last-child{margin:0}#chart header{flex-wrap:wrap;padding:9px;background:#10354a}#chart header img{margin:0}#chart header small{letter-spacing:.05em}#chart header div{margin:0}#chart header button{padding:7px}#chart header .tools{margin-left:auto}#chart .tools button{width:30px}#chart #storyArt{max-width:90px}#paper{max-height:52svh}
 }
+#chart .port.training{width:8.4cqw}
+#chart .port.assignment{width:4.9cqw}
+#chart .assignment i,#chart #storyArt.crest{background:url(campus-art/uscg.webp) center/cover}
+#chart .assignment strong{font-size:1.5cqw;bottom:-2.2cqw}
+#chart .assignment .badge{width:2.65cqw;height:2.65cqw;left:-31%;top:-22%;font-size:1.48cqw}
+#chart .training .badge{width:3.2cqw;height:3.2cqw;font-size:1.65cqw}
+#chart .key span:first-child i{width:15px;height:15px}
+#chart .key span:nth-child(2) i{width:12px;height:12px}
+#chart .key i{vertical-align:middle}
+@media(max-width:900px){#chart .assignment strong{font-size:1.95cqw;bottom:-2.7cqw}#chart .assignment .badge{width:3.5cqw;height:3.5cqw;font-size:2cqw}}

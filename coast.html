@@ -17,7 +17,7 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 @media(max-height:600px) and (orientation:landscape){
  main{width:min(100%,177svh);position:relative}main>header{display:none}footer{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#091015dd);padding:5px}#place{display:none}footer nav{width:100%;justify-content:center}footer button{font-size:10px;padding:7px 5px;flex:0 1 auto}}
 @media(min-height:601px){footer{position:sticky;bottom:0;background:#0d171a}}
-</style><link rel="stylesheet" href="service.css">
+</style><link rel="stylesheet" href="service.css?v=3">
 <main><header><div><small>1985 – 1991　 /　 The Coast Guard Years</small><h1>Columbia River Bar · Ilwaco, Washington</h1></div><button data-open="about">44′ MLB　 /　 Notes</button></header>
 <figure><img src="coast-helm.webp" alt="View from behind the wheel of a 44-foot motor lifeboat. Breakers roll past a wooded headland beyond the windshield.">
 <canvas id="glass" width="1680" height="420" aria-hidden="true"></canvas><div id="wash"></div><button class="hot" data-open="chart" style="left:1%;bottom:0;width:28%;height:18%"><span>Open chart</span></button>
@@ -34,7 +34,7 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 <div id="paper"><div class="map" role="group" aria-label="Chart of service locations"><svg class="overlay" viewBox="0 0 950 650" aria-hidden="true"></svg></div></div>
 <aside><div><h3>Service directory</h3><div id="directory"></div></div>
 <article aria-live="polite"><div id="storyArt"></div><small id="kind"></small><h2 id="name"></h2><p id="story"></p><div class="row"><button id="prev" aria-label="Previous stop">‹ Prev</button><a id="moreInfo" hidden>Campus ↗</a><button id="next">Next ›</button></div></article></aside></div>
-<div class="key"><span><i style="background:#f07649"></i>Duty station</span><span><i style="background:#46bbb2"></i>Training</span><span><i style="background:#eabd5d"></i>Field assignment</span><span><i style="background:#b9b2ef"></i>Teaching</span><span>Natural Earth · Not for navigation</span></div></dialog>
+<div class="key"><span><i style="background:#f07649"></i>Duty station</span><span><i style="background:#46bbb2"></i>Training</span><span><i style="background:#eabd5d"></i>Assignment</span><span>Natural Earth · Not for navigation</span></div></dialog>
 
 <dialog class="panel" id="radio"><header><h2>VHF　 /　 Station log</h2><button data-close>Helm ×</button></header><article id="log"><small>Duty stations · Select a location</small></article></dialog>
 <dialog class="panel" id="motors"><header><h2>Twin diesels</h2><button data-close>Helm ×</button></header><article><small>Crossing the bar　 /　 Engine load</small>
@@ -55,16 +55,20 @@ const stops=[
 ['Valdez',87,61,'Field assignment · Alaska','Shortly after photojournalism school, Jim traveled to Valdez to document the Exxon Valdez oil spill.'],
 ['Northport',817,390,'Duty station · Long Island','Jim was stationed in Northport, New York. He also worked at a local one-hour photo lab.'],
 ['Miami',748,572,'Duty station · Seventh District','Miami was home to the Seventh District. Jim’s public affairs work included photography, newspaper copy and publications.'],
-['Homestead AFB',745,579,'Teaching · Florida','At Homestead Air Force Base in South Florida, Jim took on a teaching role during his Coast Guard years. That experience preceded his later teaching in Colorado.']]
+['Homestead AFB',745,579,'Teaching · Florida','At Homestead Air Force Base in South Florida, Jim took on a teaching role during his Coast Guard years. That experience preceded his later teaching in Colorado.'],
+['Charleston',751,486,'Assignment · South Carolina','Jim remembers a possible hurricane assignment here. Hurricane Hugo struck just north of Charleston in September 1989. The connection to this trip is still unconfirmed.'],
+['Key Largo',743,580,'Assignment · Florida Keys','This assignment took Jim south of Miami to Key Largo in the upper Florida Keys.']]
 const details=[
- [883,423,'NJ','#08726e','capemay'],
+ [881,404,'NJ','#08726e','capemay'],
  [207,263,'WA','#c13f1c'],
  [606,310,'IN','#08726e','harrison'],
  [426,330,'CO','#08726e','lowry'],
  [162,124,'AK','#94620f'],
  [849,265,'NY','#c13f1c'],
- [844,567,'FL','#c13f1c'],
- [639,532,'FL','#65568b']]
+ [859,558,'FL','#c13f1c'],
+ [577,508,'FL','#94620f'],
+ [601,420,'SC','#94620f'],
+ [647,589,'FL','#94620f']]
 let current=1,zoom=1
 const paper=q('#paper'),map=q('#chart .map')
 const tile=i=>((i%3)*50)+'% '+(Math.floor(i/3)*50)+'%'
@@ -73,7 +77,7 @@ const markers=stops.map(([name,x,y,kind],i)=>{
  const [cx,cy,state,color]=details[i]
  q('.overlay').insertAdjacentHTML('beforeend','<path d="M'+cx+' '+cy+'L'+x+' '+y+'" stroke="#fffae4" stroke-width="4"/><path d="M'+cx+' '+cy+'L'+x+' '+y+'" stroke="'+color+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="5.3" stroke="#fffbe1" stroke-width="2" fill="'+color+'"/>')
  const badge='<b class="badge">'+(i+1)+'</b>'
- const b=document.createElement('button');b.className='port';b.style.left=cx/9.5+'%';b.style.top=cy/6.5+'%'
+ const b=document.createElement('button');b.className='port '+(details[i][4]?'training':kind.startsWith('Duty')?'duty':'assignment');b.style.left=cx/9.5+'%';b.style.top=cy/6.5+'%'
  b.style.setProperty('--pos',tile(i));b.style.setProperty('--ink',color)
  b.innerHTML='<i></i>'+badge+'<strong>'+name+'</strong>'
  const entry=document.createElement('button')
@@ -94,6 +98,7 @@ function select(i){
  const [name,x,y,kind,story]=stops[current]
  q('#place').innerHTML='<small>Archive contact　0'+(current+1)+' / 08</small>'+name+' · '+kind.split(' · ').pop()
  q('#name').textContent=name;q('#kind').textContent=kind;q('#story').textContent=story
+ q('#storyArt').classList.toggle('crest',current>=8)
  q('#storyArt').style.setProperty('--pos',tile(current))
  const page=details[current][4],link=q('#moreInfo')
  link.hidden=!page
