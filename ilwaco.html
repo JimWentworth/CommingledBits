@@ -29,7 +29,6 @@ footer{color:#e2e8df;font-weight:400}footer a{padding:5px;color:#f8d595;border:n
 #archive h2{margin:6px 0;font-size:clamp(20px,2vw,31px)}
 #archive p{font-size:16px;line-height:1.42;margin:9px 0}
 #photo{padding:0;position:relative;width:100%;aspect-ratio:3/2;display:block;overflow:hidden;cursor:zoom-in;border:0;box-shadow:0 2px 7px #03182344}
-#photo img{position:absolute;left:50.85%;top:46%;width:91.43%;height:182.86%;transform:translate(-50%,-50%) rotate(89.45deg);filter:url(#tone)}
 #photo:focus-visible{outline:3px solid #cb4b2d}
 #archive.large{position:fixed;inset:0;z-index:10;width:100%;background:#061822;padding:0}
 #archive.large>:not(button){display:none}
@@ -49,12 +48,7 @@ footer{color:#e2e8df;font-weight:400}footer a{padding:5px;color:#f8d595;border:n
 <div id="memory" hidden aria-live="polite"></div>
 <div id="spread"><main tabindex="0" aria-label="Chart. Drag or scroll to pan when enlarged."><div id="sheet"><div id="plate"><img draggable="false" src="ilwaco/overview.png" alt="NOAA chart of the Columbia River entrance, Ilwaco Harbor and Astoria"><div hidden id="mark"></div></div></div></main>
 <aside hidden id="archive">
-<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="tone" color-interpolation-filters="sRGB"><feComponentTransfer>
-<feFuncR type="gamma" amplitude=".99" exponent=".93" offset=".005"/>
-<feFuncG type="gamma" amplitude="1.09" exponent=".91" offset=".01"/>
-<feFuncB type="gamma" amplitude="1.09" exponent=".92" offset=".008"/>
-</feComponentTransfer></filter></svg>
-<button id="photo" aria-expanded="false" aria-label="Enlarge photograph"><img src="ilwaco/cape-disappointment-radio-watch.webp" alt="Jim Wentworth in profile beside mounted observation equipment, looking out the lighthouse windows."></button>
+<button id="photo" aria-expanded="false" aria-label="Enlarge photograph"><img src="ilwaco/vintage-profile.png" alt="Jim Wentworth in profile beside mounted observation equipment, looking out the lighthouse windows."></button>
 <p><small>Ilwaco, Washington · Undated</small></p>
 <h2>Cape Disappointment Lighthouse</h2>
 <p>I stood radio duty here, overlooking the mouth of the Columbia River.</p>
