@@ -33,6 +33,7 @@ nav a.active{background:#e7d5a8}
 #label{position:fixed;width:min(265px,54vw,49vh);padding:5px;background:#fff9e9;color:#242520;box-shadow:0 5px 22px #15100ec2;border:1px solid #b09259;pointer-events:none;z-index:8;font:bold clamp(13px,1.1vw,16px)/1.25 Georgia}
 #label:before{content:'';display:block;aspect-ratio:16/9;background:url(campus-previews.webp) var(--pos)/400% 500% no-repeat;margin-bottom:6px}
 #label{border-bottom:4px solid var(--ink)}
+#label.parkland:before{background:#252621 url(park-thumbs/parkland.webp) center/cover no-repeat}
 #label.touch:after{content:'Tap again to enter';display:block;font:12px Arial;margin-top:4px;color:#665539}
 @media(prefers-reduced-motion:no-preference){#label:not([hidden]){animation:appear .13s ease-out}@keyframes appear{from{opacity:0;transform:translateY(4px)}}}
 footer{justify-content:space-between;height:2.8cqw;font-size:1cqw;color:#ebdeb9}
@@ -52,12 +53,13 @@ main{width:100%}header{height:auto;padding:14px 3vw}h1{font-size:5vw}header span
 <script>
 window.folioStamp('map')
 const data=[
-['Academic history','#87362a','The-Night-Lab.html',['lab','The Night Lab'],['parkland','Parkland College · 1991–93'],['denver','CU Denver · 1993–97'],['siu','Southern Illinois University · to 2000']],
-['Studios & labs','#135456','The-Night-Lab.html',['typewall','Type Room'],['hopper','Card Reader'],['suite87','Tape Edit Suite'],['darkroom','Darkroom'],['portrait','Portrait Gallery']],
-['Photography','#294c7a','photography.html',['parlor','Denver Photo Gallery'],['hall','Gallery Hall'],['eighties','1980s Gallery'],['nineties','1990s Gallery'],['critique','Critique Room']],
+['Academic history','#87362a','The-Night-Lab.html',['parkland','Parkland College · 1991–93'],['denver','CU Denver · 1993–97'],['siu','Southern Illinois University · to 2000']],
+['Studios & labs','#135456','The-Night-Lab.html',['lab','The Night Lab'],['typewall','Type Room'],['hopper','Card Reader'],['suite87','Tape Edit Suite'],['darkroom','Darkroom'],['portrait','Portrait Gallery'],['critique','Critique Room','photography.html']],
+['Photography','#294c7a','photography.html',['parlor','Denver Photo Gallery'],['hall','Gallery Hall'],['eighties','1980s Gallery'],['nineties','1990s Gallery']],
 ['Disc archive','#70426a','disc-shelf.html',['','DVD & CD-ROM Menu'],['designDisc','Elements of Design · Thesis'],['vpdisc','Video Professor · Photoshop'],['nreldisc','NREL · Renewable Energy']],['Continuing education','#87362a','boulder.html',['ceps','CU Boulder · CEPS · 2006–11']]]
-const points=[[48,25],[14,29],[29,28],[70,22],[25,46],[80,39],[90,46],[34,34],[5,33],[12,61],[18,69],[5,70],[35,74],[51,70],[88,66],[70,47],[78,58],[96,70],[65,73]]
+const points=[[14,29],[29,28],[70,22],[48,25],[25,46],[80,39],[90,46],[34,34],[5,33],[51,70],[12,61],[18,69],[5,70],[35,74],[88,66],[70,47],[78,58],[96,70],[65,73]]
 const nav=document.querySelector('nav'),fig=document.querySelector('figure'),label=document.querySelector('output'),view=document.querySelector('#viewport')
+const previewOrder=[1,2,3,0,4,5,6,7,8,13,9,10,11,12,14,15,16,17,18]
 let n=0,current,armed
 function closePreview(){
  if(current)current.items.forEach(el=>el.classList.remove('active'))
@@ -73,19 +75,20 @@ const preload=new Image()
 preload.src='campus-previews.webp'
 for(const [heading,color,url,...stops] of data){
  const h=document.createElement('h3');h.textContent=heading;h.style.setProperty('--c',color);nav.append(h)
- for(const [id,name] of stops){
+ for(const [id,name,target=url] of stops){
  const [x,y]=points[n++],link=document.createElement('a'),pin=document.createElement('a')
- link.href=pin.href=url+(id?'#'+id:'')
+ link.href=pin.href=target+(id?'#'+id:'')
  const number=document.createElement('b');number.textContent=pin.textContent=n
  link.append(number,name);nav.append(link)
  pin.className='pin';pin.style.left=x+'%';pin.style.top=y+'%';pin.setAttribute('aria-label',n+' '+name);fig.append(pin)
- const items=[link,pin],index=n-1
+ const items=[link,pin],index=previewOrder[n-1]
  for(const a of items){
   a.style.setProperty('--c',color)
   function show(touch=false){
    closePreview()
    current={anchor:a,items}
    items.forEach(el=>el.classList.add('active'))
+   label.classList.toggle('parkland',id==='parkland')
    label.style.setProperty('--pos',(index%4*100/3)+'% '+(Math.floor(index/4)*25)+'%')
    label.style.setProperty('--ink',color)
    label.textContent=number.textContent+' · '+name

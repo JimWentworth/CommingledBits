@@ -58,11 +58,11 @@ main{width:100%}header{height:auto;padding:14px 3vw}h1{font-size:5vw}header span
 <script>
 window.folioStamp('map')
 const data=[
-['Academic history','#87362a','The-Night-Lab.html',['lab','The Night Lab'],['parkland','Parkland College · 1991–93'],['denver','CU Denver · 1993–97'],['siu','Southern Illinois University · to 2000']],
-['Studios & labs','#135456','The-Night-Lab.html',['typewall','Type Room'],['hopper','Card Reader'],['suite87','Tape Edit Suite'],['darkroom','Darkroom'],['portrait','Portrait Gallery']],
-['Photography','#294c7a','photography.html',['parlor','Denver Photo Gallery'],['hall','Gallery Hall'],['eighties','1980s Gallery'],['nineties','1990s Gallery'],['critique','Critique Room']],
+['Academic history','#87362a','The-Night-Lab.html',['parkland','Parkland College · 1991–93'],['denver','CU Denver · 1993–97'],['siu','Southern Illinois University · to 2000']],
+['Studios & labs','#135456','The-Night-Lab.html',['lab','The Night Lab'],['typewall','Type Room'],['hopper','Card Reader'],['suite87','Tape Edit Suite'],['darkroom','Darkroom'],['portrait','Portrait Gallery'],['critique','Critique Room','photography.html']],
+['Photography','#294c7a','photography.html',['parlor','Denver Photo Gallery'],['hall','Gallery Hall'],['eighties','1980s Gallery'],['nineties','1990s Gallery']],
 ['Disc archive','#70426a','disc-shelf.html',['','DVD & CD-ROM Menu'],['designDisc','Elements of Design · Thesis'],['vpdisc','Video Professor · Photoshop'],['nreldisc','NREL · Renewable Energy']],['Continuing education','#87362a','boulder.html',['ceps','CU Boulder · CEPS · 2006–11']]]
-const points=[[45,42],[29,38],[36,34],[48,35],[24,51],[35,54],[40,48],[32,45],[28,56],[49,54],[56,51],[61,57],[67,52],[68,62],[64,70],[56,68],[50,65],[45,60],[23.6,28.5]]
+const points=[[29,38],[36,34],[48,35],[45,42],[24,51],[35,54],[40,48],[32,45],[28,56],[68,62],[49,54],[56,51],[61,57],[67,52],[64,70],[56,68],[50,65],[45,60],[23.6,28.5]]
 const nav=document.querySelector('nav'),fig=document.querySelector('figure'),label=document.querySelector('output'),view=document.querySelector('#viewport')
 const card=document.getElementById('card'),tap=document.getElementById('tap')
 let armed=false
@@ -73,9 +73,9 @@ view.addEventListener('scroll',hidePhoto)
 let n=0
 for(const [heading,color,url,...stops] of data){
  const h=document.createElement('h3');h.textContent=heading;h.style.setProperty('--c',color);nav.append(h)
- for(const [id,name] of stops){
+ for(const [id,name,target=url] of stops){
  const [x,y]=points[n++],link=document.createElement('a'),pin=document.createElement('a')
- link.href=pin.href=url+(id?'#'+id:'')
+ link.href=pin.href=target+(id?'#'+id:'')
  const number=document.createElement('b');number.textContent=pin.textContent=n
  link.append(number,name);nav.append(link)
  pin.className='pin';pin.style.left=x+'%';pin.style.top=y+'%';pin.setAttribute('aria-label',n+' '+name);fig.append(pin)
