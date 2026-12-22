@@ -22,6 +22,24 @@ footer{color:#e2e8df;font-weight:400}footer a{padding:5px;color:#f8d595;border:n
 #mark:before{content:attr(data-label);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#9f3016;color:white;padding:6px 9px;font:bold 13px monospace;border-radius:3px}
 #memory{background:#fff2cf;color:#10354a;padding:9px 2%;font-size:16px;text-align:center}
 [data-view=lighthouse],[data-view=station]{border-color:#f2ab69}
+#spread{display:flex;flex:1;min-height:0;overflow:hidden}
+#spread main{min-width:0}
+#archive{background:#f9efd2;color:#133949;width:min(37vw,58vh);padding:clamp(10px,1.5vw,24px);overflow:auto;align-content:center}
+#archive small{color:#994128}
+#archive h2{margin:6px 0;font-size:clamp(20px,2vw,31px)}
+#archive p{font-size:16px;line-height:1.42;margin:9px 0}
+#photo{padding:0;position:relative;width:100%;aspect-ratio:3/2;display:block;overflow:hidden;cursor:zoom-in;border:0;box-shadow:0 2px 7px #03182344}
+#photo img{position:absolute;left:50.85%;top:46%;width:91.43%;height:182.86%;transform:translate(-50%,-50%) rotate(89.45deg);filter:url(#tone)}
+#photo:focus-visible{outline:3px solid #cb4b2d}
+#archive.large{position:fixed;inset:0;z-index:10;width:100%;background:#061822;padding:0}
+#archive.large>:not(button){display:none}
+#archive.large button{width:min(100vw,150dvh);margin:auto;cursor:zoom-out}
+@media(max-width:730px) and (orientation:portrait){
+ #spread{flex-direction:column-reverse}
+ #archive:not(.large){width:100%;padding:10px;max-height:33dvh}
+ #archive:not(.large) button{float:left;width:43%;margin:0 12px 6px 0}
+ #archive p{font-size:14px;margin:5px 0}#archive h2{font-size:18px;margin:3px 0}
+}
 </style>
 <header><div><small>Coast Guard Years　 /　 02 · Ilwaco</small><h1>Columbia River Entrance to Astoria</h1></div><a href="coast.html#chart">← Service chart</a></header>
 <nav aria-label="Chart views">
@@ -29,7 +47,18 @@ footer{color:#e2e8df;font-weight:400}footer a{padding:5px;color:#f8d595;border:n
 <button data-view="lighthouse">Cape Disappointment Lighthouse</button><button data-view="station">CG Small Boat Station</button><div class="zoom"><button aria-label="Zoom out" id="out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div>
 </nav>
 <div id="memory" hidden aria-live="polite"></div>
-<main tabindex="0" aria-label="Chart. Drag or scroll to pan when enlarged."><div id="sheet"><div id="plate"><img draggable="false" src="ilwaco/overview.png" alt="NOAA chart of the Columbia River entrance, Ilwaco Harbor and Astoria"><div hidden id="mark"></div></div></div></main>
+<div id="spread"><main tabindex="0" aria-label="Chart. Drag or scroll to pan when enlarged."><div id="sheet"><div id="plate"><img draggable="false" src="ilwaco/overview.png" alt="NOAA chart of the Columbia River entrance, Ilwaco Harbor and Astoria"><div hidden id="mark"></div></div></div></main>
+<aside hidden id="archive">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="tone" color-interpolation-filters="sRGB"><feComponentTransfer>
+<feFuncR type="gamma" amplitude=".99" exponent=".93" offset=".005"/>
+<feFuncG type="gamma" amplitude="1.09" exponent=".91" offset=".01"/>
+<feFuncB type="gamma" amplitude="1.09" exponent=".92" offset=".008"/>
+</feComponentTransfer></filter></svg>
+<button id="photo" aria-expanded="false" aria-label="Enlarge photograph"><img src="ilwaco/cape-disappointment-radio-watch.webp" alt="Jim Wentworth in profile beside mounted observation equipment, looking out the lighthouse windows."></button>
+<p><small>Ilwaco, Washington · Undated</small></p>
+<h2>Cape Disappointment Lighthouse</h2>
+<p>I stood radio duty here, overlooking the mouth of the Columbia River.</p>
+</aside></div>
 <footer><span>NOAA Office of Coast Survey · ENC Online · Archived Dec 22, 2026 · Not for navigation</span><a id="source" target="_blank" rel="noopener">View on NOAA ↗</a></footer>
 <script>
 const urls={"overview": "https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/ENCOnline/MapServer/exts/MaritimeChartService/MapServer/export?bbox=-124.135,46.144,-123.765,46.355&bboxSR=4326&imageSR=3857&size=1800,1150&format=png32&transparent=false&f=image", "harbor": "https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/ENCOnline/MapServer/exts/MaritimeChartService/MapServer/export?bbox=-124.067,46.289,-124.014,46.319&bboxSR=4326&imageSR=3857&size=1800,1150&format=png32&transparent=false&f=image", "astoria": "https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/ENCOnline/MapServer/exts/MaritimeChartService/MapServer/export?bbox=-123.91,46.169,-123.757,46.23&bboxSR=4326&imageSR=3857&size=1800,1150&format=png32&transparent=false&f=image", "bar": "https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/ENCOnline/MapServer/exts/MaritimeChartService/MapServer/export?bbox=-124.155,46.203,-124.003,46.289&bboxSR=4326&imageSR=3857&size=1800,1150&format=png32&transparent=false&f=image"}
@@ -58,13 +87,25 @@ function zoom(n){
  sheet.style.width=sheet.style.height=next*100+'%'
  layout();viewport.scrollTo(x,y);scale=next
 }
+const archive=el('#archive'),photo=el('#photo')
+function enlarge(on){
+ archive.classList.toggle('large',on)
+ photo.setAttribute('aria-expanded',on)
+ photo.setAttribute('aria-label',on?'Return to chart':'Enlarge photograph')
+ for(const node of document.querySelectorAll('main,nav,header,footer'))node.inert=on
+}
+photo.onclick=()=>enlarge(!archive.classList.contains('large'))
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&archive.classList.contains('large'))enlarge(false)})
 function show(){
  const buttons=[...document.querySelectorAll('[data-view]')]
  const active=buttons.find(b=>b.dataset.view===location.hash.slice(1))||buttons[0]
  const view=active.dataset.view
  buttons.forEach(b=>b.setAttribute('aria-pressed',b===active))
  site=sites[view]
- mark.hidden=memory.hidden=!site
+ enlarge(false)
+ archive.hidden=view!=='lighthouse'
+ mark.hidden=!site
+ memory.hidden=!site||view==='lighthouse'
  if(site){
   mark.style.left=site[0]/18+'%';mark.style.top=site[1]/11.5+'%'
   mark.dataset.label=site[2];memory.textContent=site[3]
