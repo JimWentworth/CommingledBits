@@ -48,7 +48,7 @@ main{width:100%}header{height:auto;padding:14px 3vw}h1{font-size:5vw}header span
 #label.extra:before{background:var(--art) center/cover no-repeat}
 nav h2{display:flex;align-items:center;justify-content:space-between}
 nav h2 a{font:600 max(11px,1cqw) Arial;color:#76412c;text-decoration:underline;text-underline-offset:3px}
-@media(min-width:851px){nav{padding-block:.6cqw}h3{padding-top:.22cqw}}
+@media(min-width:851px){nav{padding-block:.45cqw}nav a{font-size:1.07cqw}nav b{width:1.46cqw}h3{padding-top:.22cqw}}
 </style>
 <main>
 <header><svg viewBox="0 0 96 56" fill="currentColor" aria-hidden="true"><path d="M0 48L28 15 34 23 53 1 71 27 77 19 96 48H89L76 29 69 38 52 11 24 48H16L30 29 28 25 8 48ZM34 48L52 21 57 31 49 29 45 40 61 35 68 48ZM0 52H96V55H0Z"/></svg><h1>The Academic Years</h1><span>Campus Guide</span><a href="index.html">← Jetson 3030</a></header>
@@ -62,12 +62,12 @@ nav h2 a{font:600 max(11px,1cqw) Arial;color:#76412c;text-decoration:underline;t
 <script>
 window.folioStamp('map')
 const data=[
-['Campuses','#87362a','campuses.html',['parkland','Parkland College'],['denver','CU Denver · Auraria Campus'],['siu','Southern Illinois · Carbondale'],['redrocks','Red Rocks Community College'],['ceps','CU Boulder · CEPS','boulder.html'],['illinois','Illinois Urbana-Champaign · CITL']],
-['Studios & labs','#135456','The-Night-Lab.html',['lab','The Night Lab'],['typewall','Type Room'],['hopper','Card Reader'],['suite87','Tape Edit Suite'],['darkroom','Darkroom'],['portrait','Portrait Gallery'],['critique','Critique Room','photography.html']],
+['Academic history','#87362a','campuses.html',['ceps','CU Boulder · 2006–2011'],['lowry','Lowry AFB · c. 1989'],['parkland','Parkland College · 1991–93'],['denver','CU Denver · 1993–97 & 2000–06'],['siu','SIU Carbondale · 1997–2000'],['redrocks','Red Rocks · 2000–03'],['illinois','University of Illinois · 2011–present']],
+['Studios & labs','#135456','The-Night-Lab.html',['lab','The Night Lab'],['typewall','Type Room'],['hopper','Card Reader'],['suite87','Tape Edit Suite'],['darkroom','Darkroom'],['portrait','Portrait Gallery'],['critique','Critique Room','photography.html'],['student','Student Gallery · BFA','student.html'],['church','Boulder · Church installation','church.html']],
 ['Photography','#294c7a','photography.html',['parlor','Denver Photo Gallery'],['hall','Gallery Hall'],['eighties','1980s Gallery'],['nineties','1990s Gallery']],
 ['Disc archive','#70426a','disc-shelf.html',['','DVD & CD-ROM Menu'],['designDisc','Elements of Design · Thesis'],['vpdisc','Video Professor · Photoshop'],['nreldisc','NREL · Renewable Energy']]]
-const points=[[29,38],[36,34],[48,35],[45,42],[24,51],[35,54],[40,48],[32,45],[28,56],[68,62],[49,54],[56,51],[61,57],[67,52],[64,70],[56,68],[50,65],[45,60],[23.6,28.5],[41,22],[79,81]]
-const stopNumbers=[1,2,3,20,19,21,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+const points=[[29,38],[36,34],[48,35],[45,42],[24,51],[35,54],[40,48],[32,45],[28,56],[68,62],[49,54],[56,51],[61,57],[67,52],[64,70],[56,68],[50,65],[45,60],[23.6,28.5],[41,22],[79,81],[57,22],[38,64],[15,37]]
+const stopNumbers=[19,22,1,2,3,20,21,4,5,6,7,8,9,10,23,24,11,12,13,14,15,16,17,18]
 const nav=document.querySelector('nav'),fig=document.querySelector('figure'),label=document.querySelector('output'),view=document.querySelector('#viewport')
 const card=document.getElementById('card'),tap=document.getElementById('tap')
 let armed=false

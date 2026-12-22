@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Gallery · BFA thesis show</title>
+<link rel="stylesheet" href="rooms.css">
+<style>
+#wall{position:absolute;left:30.5%;top:30%;width:38.5%;height:35.6%;display:grid;place-content:center;color:#463725;text-align:center;font:clamp(12px,2.4vw,44px) Georgia}
+#wall span{font:clamp(8px,1vw,18px) monospace;letter-spacing:.15em;margin-top:6%}
+video{position:absolute;width:100%;height:100%;background:black}
+</style>
+<header><a href="campus.html">← Academic Years</a><div><small>23　 CU Denver / BFA thesis show</small><h1>Student Gallery</h1></div><a href="campuses.html#denver">Auraria →</a></header>
+<main><img src="campus-art/student.webp" alt="Imagined student gallery with photographs, a projection wall and a CRT monitor">
+<div id="wall">The thesis show<span>CU DENVER　/　BFA</span><video hidden controls playsinline></video></div></main>
+<footer><label>Preview a local video　<input type="file" accept="video/*"></label><small role="status">Stays on this device</small>
+<details><summary>Walter Benjamin &amp; the gallery</summary><p>What survives when an exhibition becomes a videotape? The camera preserves one visitor’s path through the room. It also decides where everyone who watches later will stand.</p><p>Walter Benjamin’s idea of aura gives us a question for rebuilding Jim’s BFA thesis show. When you can choose where to look again, how much of the original encounter returns?</p><p>This gallery is an imagined setting pending the original footage.</p></details></footer>
+<script src="fieldbook.js"></script><script>
+window.folioStamp('student')
+const screenVideo=document.querySelector('video'),msg=document.querySelector('[role=status]')
+document.querySelector('input').onchange=e=>{
+ const file=e.target.files[0];if(!file)return
+ if(screenVideo.src)URL.revokeObjectURL(screenVideo.src)
+ screenVideo.hidden=false;screenVideo.src=URL.createObjectURL(file);msg.textContent='Local preview only'
+ screenVideo.play().catch(()=>{})
+}
+screenVideo.onerror=()=>{screenVideo.hidden=true;msg.textContent='Cannot play this format. Try an MP4.'}
+</script></html>

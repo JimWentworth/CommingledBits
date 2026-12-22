@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Church installation · CU Boulder</title>
+<link rel="stylesheet" href="rooms.css"><header><a href="campus.html">← Academic Years</a><div><small>24　 CU Boulder / Teaching years</small><h1>Inside the old church</h1></div><a href="boulder.html">CU Boulder →</a></header>
+<main><img src="campus-art/church.webp" alt="An imagined stage with three projection screens beneath timber arches">
+<button aria-label="Left screen, low note" class="pad" style="left:36.5%;--tone:#00bbff"></button>
+<button aria-label="Middle screen, middle note" class="pad" style="left:47%;--tone:#ff9528"></button>
+<button aria-label="Right screen, high note" class="pad" style="left:57.7%;--tone:#d596ff"></button></main>
+<footer><small>Max/MSP · Interaction study</small><span>Play the screens with a tap or keys 1, 2, 3.</span><details><summary>Installation notes</summary><p>In his final semester on campus at CU Boulder, Jim and his collaborators ran a major project inside an old church. The venue made the room itself part of the experience.</p><p>This imagined space explores one Max/MSP idea in the browser. A single input triggers both a note and a wash of light. The original patch, cues and room layout are still to be documented.</p></details></footer>
+<script src="fieldbook.js"></script><script>
+window.folioStamp('church')
+let audio
+const pads=[...document.querySelectorAll('.pad')]
+pads.forEach((pad,i)=>pad.onclick=()=>{
+ pad.classList.add('lit');clearTimeout(pad.timer);pad.timer=setTimeout(()=>pad.classList.remove('lit'),850)
+ audio??=new AudioContext();audio.resume()
+ const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain()
+ o.frequency.value=[146.83,220,329.63][i]
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+2)
+ o.connect(g).connect(audio.destination);o.start();o.stop(t+2)
+})
+addEventListener('keydown',e=>{if(!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[123]$/.test(e.key))pads[e.key-1].click()})
+</script></html>
