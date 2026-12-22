@@ -27,7 +27,7 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 nav [aria-pressed=true]{background:#efb961;color:#172831}
 #chart{margin:auto;overflow:auto}
 [hidden]{display:none!important}
-</style><link rel="stylesheet" href="service.css?v=3">
+#chart header h2{color:#fff3cd}</style><link rel="stylesheet" href="service.css?v=3">
 <main><header><div><small>1985 – 1991　 /　 The Coast Guard Years</small><h1>Columbia River Bar · Ilwaco, Washington</h1></div></header>
 <figure><img src="coast-helm.webp" alt="View from behind the wheel of a 44-foot motor lifeboat. Breakers roll past a wooded headland beyond the windshield.">
 <canvas id="glass" width="1680" height="420" aria-hidden="true"></canvas><div id="wash"></div><button class="hot" data-open="chart" style="left:1%;bottom:0;width:28%;height:18%"><span>Open chart</span></button>
@@ -81,7 +81,7 @@ const markers=stops.map(([name,x,y,kind],i)=>{
  const entry=document.createElement('button')
  entry.style.setProperty('--ink',color)
  entry.innerHTML=badge+name+'<span>'+state+'</span>'
- entry.onclick=b.onclick=()=>select(i)
+ entry.onclick=b.onclick=()=>{select(i);if(i===1)location.href="ilwaco.html"}
  q('#directory').append(entry);rows.push(entry);map.append(b)
  return b
 })
@@ -98,7 +98,9 @@ function select(i){
  q('#storyArt').classList.toggle('crest',current>=8)
  q('#storyArt').style.setProperty('--pos',tile(current))
  const page=details[current][4],link=q('#moreInfo')
- link.hidden=!page
+ link.hidden=!page&&current!==1
+ link.textContent=current===1?"NOAA chart ↗":"Campus ↗"
+ if(current===1)link.href="ilwaco.html"
  if(page)link.href='campuses.html#'+page
  markers.forEach((b,j)=>{for(const el of [b,rows[j]])el.setAttribute('aria-pressed',j===current)})
  center()

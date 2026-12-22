@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ilwaco Harbor &amp; Astoria · Columbia River charts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b2331;color:#fff1cf;display:flex;flex-direction:column;height:100vh;height:100dvh;font:14px Georgia,serif}
+header,nav,footer,.zoom{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,nav,footer{padding:10px 2%;justify-content:space-between}
+header{border-top:5px solid #d95330}h1{font-size:clamp(19px,2.2vw,34px);margin:3px 0}
+small,footer,button,a{font:600 12px monospace;letter-spacing:.04em}small{color:#f3bd79;text-transform:uppercase}
+a,button{cursor:pointer;background:#12394a;border:1px solid #94acb0;border-radius:3px;color:inherit;padding:9px 12px;text-decoration:none}
+nav{justify-content:flex-start;background:#143a4c}
+button:hover,a:hover,button[aria-pressed=true]{background:#f9dfab;color:#102f3d}
+.zoom{margin-left:auto}.zoom button{min-width:39px;font-size:16px;padding:6px}
+main{overflow:auto;flex:1;min-height:0;background:#061822;cursor:grab;overscroll-behavior:contain}
+main:active{cursor:grabbing}#sheet{display:grid;place-items:center;width:100%;height:100%}img{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;user-select:none}
+footer{color:#e2e8df;font-weight:400}footer a{padding:5px;color:#f8d595;border:none}
+@media(max-width:720px){nav,header,footer{padding:6px;gap:4px}button,a{padding:8px 6px;font-size:11px}small,footer{font-size:10px}.zoom{gap:4px}header h1{font-size:18px}}
+</style>
+<header><div><small>Coast Guard Years　 /　 02 · Ilwaco</small><h1>Columbia River Entrance to Astoria</h1></div><a href="coast.html#chart">← Service chart</a></header>
+<nav aria-label="Chart views">
+<button data-view="overview">Overview</button><button data-view="harbor">Ilwaco Harbor</button><button data-view="bar">Columbia Bar</button><button data-view="astoria">Astoria</button>
+<div class="zoom"><button aria-label="Zoom out" id="out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div>
+</nav>
+<main tabindex="0" aria-label="Chart. Drag or scroll to pan when enlarged."><div id="sheet"><img draggable="false" src="ilwaco/overview.png" alt="NOAA chart of the Columbia River entrance, Ilwaco Harbor and Astoria"></div></main>
+<footer><span>NOAA Office of Coast Survey · ENC Online · Archived Dec 22, 2026 · Not for navigation</span><a id="source" target="_blank" rel="noopener">View on NOAA ↗</a></footer>
+<script>
+const urls={"overview": "https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/ENCOnline/MapServer/exts/MaritimeChartService/MapServer/export?bbox=-124.135,46.144,-123.765,46.355&bboxSR=4326&imageSR=3857&size=1800,1150&format=png32&transparent=false&f=image", "harbor": "https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/ENCOnline/MapServer/exts/MaritimeChartService/MapServer/export?bbox=-124.067,46.289,-124.014,46.319&bboxSR=4326&imageSR=3857&size=1800,1150&format=png32&transparent=false&f=image", "astoria": "https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/ENCOnline/MapServer/exts/MaritimeChartService/MapServer/export?bbox=-123.91,46.169,-123.757,46.23&bboxSR=4326&imageSR=3857&size=1800,1150&format=png32&transparent=false&f=image", "bar": "https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/ENCOnline/MapServer/exts/MaritimeChartService/MapServer/export?bbox=-124.155,46.203,-124.003,46.289&bboxSR=4326&imageSR=3857&size=1800,1150&format=png32&transparent=false&f=image"}
+const el=s=>document.querySelector(s),viewport=el('main'),sheet=el('#sheet'),chart=el('img')
+let scale=1,drag
+function zoom(n){
+ const next=Math.max(1,Math.min(n,10)),ratio=next/scale
+ const x=(viewport.scrollLeft+viewport.clientWidth/2)*ratio-viewport.clientWidth/2
+ const y=(viewport.scrollTop+viewport.clientHeight/2)*ratio-viewport.clientHeight/2
+ sheet.style.width=sheet.style.height=next*100+'%'
+ viewport.scrollTo(x,y);scale=next
+}
+function show(){
+ const buttons=[...document.querySelectorAll('[data-view]')]
+ const active=buttons.find(b=>b.dataset.view===location.hash.slice(1))||buttons[0]
+ const view=active.dataset.view
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===active))
+ chart.src='ilwaco/'+view+'.png'
+ chart.alt='NOAA electronic chart · '+(view==='overview'?'Ilwaco Harbor to Astoria':active.textContent)
+ el('#source').href=urls[view]
+ zoom(1)
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.view);show()})
+show();window.onhashchange=show
+el('#in').onclick=()=>zoom(scale*1.55)
+el('#out').onclick=()=>zoom(scale/1.55)
+el('#fit').onclick=()=>zoom(1)
+viewport.ondblclick=()=>zoom(scale>1?1:2.5)
+viewport.onpointerdown=e=>{
+ if(e.pointerType!=='mouse'||e.button!==0)return
+ viewport.setPointerCapture(e.pointerId)
+ drag=[e.clientX+viewport.scrollLeft,e.clientY+viewport.scrollTop]
+}
+viewport.onpointermove=e=>{if(drag)viewport.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY)}
+viewport.onlostpointercapture=()=>drag=null
+</script></html>
