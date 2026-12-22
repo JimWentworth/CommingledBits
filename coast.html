@@ -17,7 +17,7 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 @media(max-height:600px) and (orientation:landscape){
  main{width:min(100%,177svh);position:relative}main>header{display:none}footer{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#091015dd);padding:5px}#place{display:none}footer nav{width:100%;justify-content:center}footer button{font-size:10px;padding:7px 5px;flex:0 1 auto}}
 @media(min-height:601px){footer{position:sticky;bottom:0;background:#0d171a}}
-</style>
+</style><link rel="stylesheet" href="service.css">
 <main><header><div><small>1985 – 1991　 /　 The Coast Guard Years</small><h1>Columbia River Bar · Ilwaco, Washington</h1></div><button data-open="about">44′ MLB　 /　 Notes</button></header>
 <figure><img src="coast-helm.webp" alt="View from behind the wheel of a 44-foot motor lifeboat. Breakers roll past a wooded headland beyond the windshield.">
 <canvas id="glass" width="1680" height="420" aria-hidden="true"></canvas><div id="wash"></div><button class="hot" data-open="chart" style="left:1%;bottom:0;width:28%;height:18%"><span>Open chart</span></button>
@@ -28,7 +28,14 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 <button class="hot" id="wheel" style="left:40%;top:62%;width:21%;height:37%;border-radius:50%"><span>Open selected stop</span></button>
 </figure>
 <footer><div id="place" aria-live="polite"></div><nav><button id="ride">Start engines</button><button id="chartBtn" data-open="chart">Open chart</button><button id="scan">Radar ›</button><button data-open="radio">Radio log</button><button id="diesel" data-open="motors">Engines</button></nav></footer></main>
-<dialog id="chart"><header><h2>Coast Guard Years　 /　 Chart 01</h2><button data-close>Helm ×</button></header><div class="sheet"><div class="map" aria-label="Archive chart"></div><article><small id="kind"></small><h2 id="name"></h2><p id="story"></p><div class="row"><button id="prev" aria-label="Previous stop">‹</button><button id="next">Next stop ›</button></div><div class="meta">Archive locations only<br>Not for navigation · Natural Earth</div></article></div></dialog>
+<dialog id="chart" aria-label="Coast Guard service chart">
+<header><img alt="" src="campus-art/uscg.webp"><div><small>Personal archive　 /　 CG–01</small><h2>The Coast Guard Years</h2></div><div class="tools"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="fit" aria-label="Fit chart">⤢</button></div><button data-close>Helm ×</button></header>
+<div class="sheet">
+<div id="paper"><div class="map" role="group" aria-label="Chart of service locations"><svg class="overlay" viewBox="0 0 950 650" aria-hidden="true"></svg></div></div>
+<aside><div><h3>Service directory</h3><div id="directory"></div></div>
+<article aria-live="polite"><div id="storyArt"></div><small id="kind"></small><h2 id="name"></h2><p id="story"></p><div class="row"><button id="prev" aria-label="Previous stop">‹ Prev</button><a id="moreInfo" hidden>Campus ↗</a><button id="next">Next ›</button></div></article></aside></div>
+<div class="key"><span><i style="background:#f07649"></i>Duty station</span><span><i style="background:#46bbb2"></i>Training</span><span><i style="background:#eabd5d"></i>Field assignment</span><span><i style="background:#b9b2ef"></i>Teaching</span><span>Natural Earth · Not for navigation</span></div></dialog>
+
 <dialog class="panel" id="radio"><header><h2>VHF　 /　 Station log</h2><button data-close>Helm ×</button></header><article id="log"><small>Duty stations · Select a location</small></article></dialog>
 <dialog class="panel" id="motors"><header><h2>Twin diesels</h2><button data-close>Helm ×</button></header><article><small>Crossing the bar　 /　 Engine load</small>
 <label>Port <output>45%</output><input type="range" value="45"></label><label>Starboard <output>45%</output><input type="range" value="45"></label>
@@ -41,30 +48,76 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 <script>
 const q=s=>document.querySelector(s)
 const stops=[
-['Cape May',801,416,'Recruit training','Boot camp brought Jim to the southern tip of New Jersey. It was the start of six years in the Coast Guard.'],
+['Cape May',801,416,'Recruit training · New Jersey','Boot camp brought Jim to the southern tip of New Jersey. It was the start of six years in the Coast Guard.'],
 ['Ilwaco',310,315,'Duty station · Washington','At the mouth of the Columbia River, Jim rode the 44-foot motor lifeboat as a crewmember. The view through the windshield imagines a crossing of the bar.'],
-['Fort Harrison',690,404,'Public affairs · 1988','At Fort Benjamin Harrison in Indiana, Jim trained as a Public Affairs Specialist at the Defense Information School. Newspaper copy became part of the work.'],
+['Fort Benjamin Harrison',690,404,'Public affairs · 1988','At Fort Benjamin Harrison in Indiana, Jim trained as a Public Affairs Specialist at the Defense Information School. Newspaper copy became part of the work.'],
 ['Lowry AFB',501,406,'Photojournalism · Circa 1989','Jim went to Lowry Air Force Base in Denver for photojournalism school. He traveled to Alaska soon afterward.'],
 ['Valdez',87,61,'Field assignment · Alaska','Shortly after photojournalism school, Jim traveled to Valdez to document the Exxon Valdez oil spill.'],
 ['Northport',817,390,'Duty station · Long Island','Jim was stationed in Northport, New York. He also worked at a local one-hour photo lab.'],
-['Miami',748,572,'Duty station · Seventh District','Miami was home to the Seventh District. Jim’s public affairs work included photography, newspaper copy and publications.']]
-let current=1
+['Miami',748,572,'Duty station · Seventh District','Miami was home to the Seventh District. Jim’s public affairs work included photography, newspaper copy and publications.'],
+['Homestead AFB',745,579,'Teaching · Florida','At Homestead Air Force Base in South Florida, Jim took on a teaching role during his Coast Guard years. That experience preceded his later teaching in Colorado.']]
+const details=[
+ [883,423,'NJ','#08726e','capemay'],
+ [207,263,'WA','#c13f1c'],
+ [606,310,'IN','#08726e','harrison'],
+ [426,330,'CO','#08726e','lowry'],
+ [162,124,'AK','#94620f'],
+ [849,265,'NY','#c13f1c'],
+ [844,567,'FL','#c13f1c'],
+ [639,532,'FL','#65568b']]
+let current=1,zoom=1
+const paper=q('#paper'),map=q('#chart .map')
+const tile=i=>((i%3)*50)+'% '+(Math.floor(i/3)*50)+'%'
+const rows=[]
 const markers=stops.map(([name,x,y,kind],i)=>{
- const b=document.createElement('button');b.className='mark'+([0,2,6].includes(i)?' w':'');b.style.left=x/9.5+'%';b.style.top=y/6.5+'%';b.innerHTML='<strong>'+name+'</strong>';b.onclick=()=>select(i);q('.map').append(b)
- if(kind.startsWith('Duty')){const a=document.createElement('button');a.className='station';a.innerHTML='<b>'+name+'</b>　'+kind.split(' · ')[1];a.onclick=()=>{select(i);q('#radio').close();q('#chart').showModal()};q('#log').append(a)}
+ const [cx,cy,state,color]=details[i]
+ q('.overlay').insertAdjacentHTML('beforeend','<path d="M'+cx+' '+cy+'L'+x+' '+y+'" stroke="#fffae4" stroke-width="4"/><path d="M'+cx+' '+cy+'L'+x+' '+y+'" stroke="'+color+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="5.3" stroke="#fffbe1" stroke-width="2" fill="'+color+'"/>')
+ const badge='<b class="badge">'+(i+1)+'</b>'
+ const b=document.createElement('button');b.className='port';b.style.left=cx/9.5+'%';b.style.top=cy/6.5+'%'
+ b.style.setProperty('--pos',tile(i));b.style.setProperty('--ink',color)
+ b.innerHTML='<i></i>'+badge+'<strong>'+name+'</strong>'
+ const entry=document.createElement('button')
+ entry.style.setProperty('--ink',color)
+ entry.innerHTML=badge+name+'<span>'+state+'</span>'
+ entry.onclick=b.onclick=()=>select(i)
+ q('#directory').append(entry);rows.push(entry);map.append(b)
+ if(kind.startsWith('Duty')){const a=document.createElement('button');a.className='station';a.innerHTML='<b>'+name+'</b>　'+kind.split(' · ')[1];a.onclick=()=>{select(i);q('#radio').close();openChart()};q('#log').append(a)}
  return b
 })
+function center(){
+ if(!q('#chart').open)return
+ const b=markers[current]
+ paper.scrollTo(b.offsetLeft-paper.clientWidth/2,b.offsetTop-paper.clientHeight/2)
+}
 function select(i){
  current=(i+stops.length)%stops.length
  const [name,x,y,kind,story]=stops[current]
- q('#place').innerHTML='<small>Archive contact　0'+(current+1)+' / 07</small>'+name+' · '+kind.split(' · ').pop()
+ q('#place').innerHTML='<small>Archive contact　0'+(current+1)+' / 08</small>'+name+' · '+kind.split(' · ').pop()
  q('#name').textContent=name;q('#kind').textContent=kind;q('#story').textContent=story
- markers.forEach((b,j)=>b.setAttribute('aria-pressed',j===current))
+ q('#storyArt').style.setProperty('--pos',tile(current))
+ const page=details[current][4],link=q('#moreInfo')
+ link.hidden=!page
+ if(page)link.href='campuses.html#'+page
+ markers.forEach((b,j)=>{for(const el of [b,rows[j]])el.setAttribute('aria-pressed',j===current)})
+ center()
 }
+function scaleChart(z){
+ zoom=Math.min(3,Math.max(1,z));map.style.width=zoom*100+'%';center()
+}
+q('#more').onclick=()=>scaleChart(zoom+.5)
+q('#less').onclick=()=>scaleChart(zoom-.5)
+q('#fit').onclick=()=>scaleChart(1)
+function openChart(){if(!q('#chart').open)q('#chart').showModal();center()}
+q('#chart').onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(current+(e.key==='ArrowLeft'?-1:1))}
+}
+q('#chart').onclose=()=>{if(location.hash==='#chart')history.replaceState(null,'',location.pathname+location.search)}
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>q('#'+b.dataset.open).showModal())
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
-q('#wheel').onclick=()=>q('#chart').showModal()
+q('#wheel').onclick=q('#chartBtn').onclick=q('figure [data-open=chart]').onclick=openChart
 q('#scope').onclick=q('#next').onclick=q('#scan').onclick=()=>select(current+1)
 q('#prev').onclick=()=>select(current-1)
 select(1)
+if(location.hash==='#chart')openChart()
+window.addEventListener('hashchange',()=>{if(location.hash==='#chart')openChart()})
 </script><script src="crossing.js"></script></html>

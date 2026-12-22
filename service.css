@@ -1,0 +1,39 @@
+#chart{width:min(98vw,161svh,1700px);max-width:none;max-height:97svh;background:#faf1d7;color:#173d50;border:4px solid #173d50;box-shadow:0 0 0 2px #ffedba;scrollbar-width:thin}
+#chart header{background:linear-gradient(110deg,#fff9df 0 5%,#e34424 5% 6.6%,#fff9df 6.6% 7%,#104058 7% 7.6%,#fff9df 7.6% 8.1%,#0e3247 8.1%);padding:10px 1.5%;flex-wrap:nowrap;gap:1vw}
+#chart header img{width:clamp(36px,4vw,70px);border-radius:50%;border:2px solid #fff7dc;margin-right:3%}
+#chart header div{margin-right:auto}#chart header small{color:#f8d292;letter-spacing:.19em;font-size:clamp(9px,.9vw,14px)}
+#chart header h2{font:bold clamp(20px,2.25vw,37px) Georgia}
+#chart header button{background:#11394c;color:#ffefcd;border-color:#c1bca6}
+#chart header button:hover{background:#275267}
+#chart .sheet{grid-template-columns:minmax(0,2.5fr) minmax(284px,1fr);align-items:center}
+#chart .map{background:url(service-chart.svg) center/100% 100%;width:100%;position:relative;aspect-ratio:950/650;overflow:hidden;container-type:inline-size}
+#chart .map:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 24.45%,#5333000d 24.85%,#fff6 25%,transparent 25.45% 50%),radial-gradient(ellipse,transparent 60%,#92632824)}
+#chart .overlay{position:absolute;width:100%;height:100%;pointer-events:none}
+#chart .port{position:absolute;transform:translate(-50%,-50%);background:none;padding:0;border:0;color:#142f40;width:11.6cqw;aspect-ratio:1;border-radius:50%;z-index:1}
+#chart .port i,#storyArt{display:block;background:url(service-plates.webp) var(--pos)/300% 300%;border-radius:50%;box-shadow:0 0 0 .28cqw #fff2cf,0 0 0 .5cqw #153f50,0 .55cqw .75cqw #19354177;width:100%;height:100%}
+#chart .badge{display:grid;place-items:center;border-radius:50%;width:23px;height:23px;background:var(--ink);color:white;font:bold 12px monospace;flex-shrink:0}
+#chart .port .badge{position:absolute;left:-7%;top:-7%;width:3.65cqw;height:3.65cqw;font-size:1.8cqw;border:.2cqw solid #fff2c8}
+#chart .port strong{position:absolute;bottom:-1.6cqw;left:50%;transform:translateX(-50%);padding:.3cqw .72cqw;color:#fff8e5;background:#133d4d;white-space:nowrap;font:bold 1.8cqw Georgia;text-transform:none;letter-spacing:.01em;box-shadow:0 0 0 .14cqw #fff3cc}
+#chart .port:is(:hover,:focus-visible,[aria-pressed=true]) i{box-shadow:0 0 0 .4cqw #fff2cf,0 0 0 .87cqw #d84820}
+#chart .port:is(:hover,:focus-visible,[aria-pressed=true]) strong{background:#b33115}
+#chart aside{border-left:double 4px #858a77;padding:1.1vw;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+#chart h3{font:600 13px monospace;letter-spacing:.15em;text-transform:uppercase;margin:0 0 6px}
+#directory{display:grid}
+#directory button{padding:clamp(4px,.55vw,11px) 3px;display:flex;align-items:center;gap:8px;border:none;border-bottom:1px solid #b7b195;background:none;color:#163643;text-align:left;text-transform:none;font:600 clamp(13px,1.09vw,19px) Georgia;letter-spacing:0}
+#directory button:is(:hover,:focus-visible,[aria-pressed=true]){background:#e9d7a8}
+#directory span{margin-left:auto;font:12px monospace}
+#chart article{display:block;border-top:2px solid #1a4b51;padding:11px 0 0;font-size:clamp(14px,1.07vw,18px);line-height:1.35;min-height:12em}
+#chart article h2{font:bold 1.38em Georgia;margin:4px 0 6px}
+#chart article small{font-size:11px}
+#chart #storyArt{float:right;width:27%;height:auto;aspect-ratio:1;margin:4px 2px 9px 12px;border-radius:1px;box-shadow:0 0 0 2px #fff9e6,0 1px 5px #172f4680;transform:rotate(2deg)}
+#chart .row{gap:6px;justify-content:space-between;clear:both;margin-top:10px}
+#chart .row button,#chart .row a{padding:6px 9px;background:#143b4d;color:#fff5dc;border:none;text-decoration:none;font:600 11px monospace;text-transform:uppercase}
+#chart .row a[hidden]{display:none}
+#chart .key{padding:9px 14px;background:#10354a;color:#fff1c9;display:flex;gap:15px;align-items:center;flex-wrap:wrap;font:11px monospace;text-transform:uppercase;letter-spacing:.04em}
+.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.key span:last-child{margin-left:auto}
+#chart .tools{display:flex;gap:5px}
+#chart .tools button{font-size:17px;padding:3px;width:33px}
+#paper{overflow:auto;min-width:0;max-height:76svh;background:#f6ebcf}
+@media(max-width:900px){
+ #chart .sheet{display:block}#chart aside{border:0;padding:14px}#chart article{order:-1;min-height:0;border-top:0;border-bottom:2px solid #1a4b51;padding:0 0 12px}#chart .port strong{font-size:2.22cqw}#chart .port .badge{width:4.4cqw;height:4.4cqw;font-size:2.7cqw}#chart .port{width:12cqw}#chart .key{gap:7px;font-size:10px}#chart .key span:last-child{margin:0}#chart header{flex-wrap:wrap;padding:9px;background:#10354a}#chart header img{margin:0}#chart header small{letter-spacing:.05em}#chart header div{margin:0}#chart header button{padding:7px}#chart header .tools{margin-left:auto}#chart .tools button{width:30px}#chart #storyArt{max-width:90px}#paper{max-height:52svh}
+}
