@@ -45,24 +45,29 @@ main{width:100%}header{height:auto;padding:14px 3vw}h1{font-size:5vw}header span
 .pin.center{background:#9a351b;box-shadow:0 0 0 3px #f7c257,0 3px 6px #0009}
 .center:after{position:absolute;content:'';inset:-30% -75% -135%}
 @media(max-width:850px){#card{width:66%;left:32%;top:5%}}
+#label.extra:before{background:var(--art) center/cover no-repeat}
+nav h2{display:flex;align-items:center;justify-content:space-between}
+nav h2 a{font:600 max(11px,1cqw) Arial;color:#76412c;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:851px){nav{padding-block:.6cqw}h3{padding-top:.22cqw}}
 </style>
 <main>
 <header><svg viewBox="0 0 96 56" fill="currentColor" aria-hidden="true"><path d="M0 48L28 15 34 23 53 1 71 27 77 19 96 48H89L76 29 69 38 52 11 24 48H16L30 29 28 25 8 48ZM34 48L52 21 57 31 49 29 45 40 61 35 68 48ZM0 52H96V55H0Z"/></svg><h1>The Academic Years</h1><span>Campus Guide</span><a href="index.html">← Jetson 3030</a></header>
 <section>
 <div class="land"><div id="viewport"><figure aria-label="Illustrated campus with numbered destinations"></figure></div>
 <div id="card" hidden><img src="ceps-center.webp" alt="White brick façade and Continuing Education Center sign">Continuing Education Center<span>CU Boulder　 ·　 2006–11</span><span id="tap" hidden>Tap 19 again to visit →</span></div><div class="controls"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button aria-label="Fit map">⤢</button></div><output id="label" hidden></output></div>
-<nav aria-label="Campus directory"><h2>Visitor Directory</h2></nav>
+<nav aria-label="Campus directory"><h2>Visitor Directory <a href="campuses.html">Campus index ↗</a></h2></nav>
 </section>
 <footer><span>Illustrated campus inspired by the University of Colorado Boulder</span><a href="The-Night-Lab.html#notes">Field notes · 1991–2000 →</a></footer>
 </main>
 <script>
 window.folioStamp('map')
 const data=[
-['Academic history','#87362a','The-Night-Lab.html',['parkland','Parkland College · 1991–93'],['denver','CU Denver · 1993–97'],['siu','Southern Illinois University · to 2000']],
+['Campuses','#87362a','campuses.html',['parkland','Parkland College'],['denver','CU Denver · Auraria Campus'],['siu','Southern Illinois · Carbondale'],['redrocks','Red Rocks Community College'],['ceps','CU Boulder · CEPS','boulder.html'],['illinois','Illinois Urbana-Champaign · CITL']],
 ['Studios & labs','#135456','The-Night-Lab.html',['lab','The Night Lab'],['typewall','Type Room'],['hopper','Card Reader'],['suite87','Tape Edit Suite'],['darkroom','Darkroom'],['portrait','Portrait Gallery'],['critique','Critique Room','photography.html']],
 ['Photography','#294c7a','photography.html',['parlor','Denver Photo Gallery'],['hall','Gallery Hall'],['eighties','1980s Gallery'],['nineties','1990s Gallery']],
-['Disc archive','#70426a','disc-shelf.html',['','DVD & CD-ROM Menu'],['designDisc','Elements of Design · Thesis'],['vpdisc','Video Professor · Photoshop'],['nreldisc','NREL · Renewable Energy']],['Continuing education','#87362a','boulder.html',['ceps','CU Boulder · CEPS · 2006–11']]]
-const points=[[29,38],[36,34],[48,35],[45,42],[24,51],[35,54],[40,48],[32,45],[28,56],[68,62],[49,54],[56,51],[61,57],[67,52],[64,70],[56,68],[50,65],[45,60],[23.6,28.5]]
+['Disc archive','#70426a','disc-shelf.html',['','DVD & CD-ROM Menu'],['designDisc','Elements of Design · Thesis'],['vpdisc','Video Professor · Photoshop'],['nreldisc','NREL · Renewable Energy']]]
+const points=[[29,38],[36,34],[48,35],[45,42],[24,51],[35,54],[40,48],[32,45],[28,56],[68,62],[49,54],[56,51],[61,57],[67,52],[64,70],[56,68],[50,65],[45,60],[23.6,28.5],[41,22],[79,81]]
+const stopNumbers=[1,2,3,20,19,21,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
 const nav=document.querySelector('nav'),fig=document.querySelector('figure'),label=document.querySelector('output'),view=document.querySelector('#viewport')
 const card=document.getElementById('card'),tap=document.getElementById('tap')
 let armed=false
@@ -74,11 +79,11 @@ let n=0
 for(const [heading,color,url,...stops] of data){
  const h=document.createElement('h3');h.textContent=heading;h.style.setProperty('--c',color);nav.append(h)
  for(const [id,name,target=url] of stops){
- const [x,y]=points[n++],link=document.createElement('a'),pin=document.createElement('a')
+ const stop=stopNumbers[n++], [x,y]=points[stop-1],link=document.createElement('a'),pin=document.createElement('a')
  link.href=pin.href=target+(id?'#'+id:'')
- const number=document.createElement('b');number.textContent=pin.textContent=n
+ const number=document.createElement('b');number.textContent=pin.textContent=stop
  link.append(number,name);nav.append(link)
- pin.className='pin';pin.style.left=x+'%';pin.style.top=y+'%';pin.setAttribute('aria-label',n+' '+name);fig.append(pin)
+ pin.className='pin';pin.style.left=x+'%';pin.style.top=y+'%';pin.setAttribute('aria-label',stop+' '+name);fig.append(pin)
  if(id==='ceps'){
  pin.classList.add('center')
  pin.setAttribute('aria-describedby','card')
@@ -117,3 +122,4 @@ document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
  view.scrollTo(x*fig.offsetWidth-view.clientWidth/2,y*fig.offsetHeight-view.clientHeight/2)
 })
 </script></html>
+

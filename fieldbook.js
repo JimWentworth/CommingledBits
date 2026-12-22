@@ -9,7 +9,7 @@ const groups=[
 ['After hours','study:Secret Study|mix:Inspiration Machine|scope:Telescope|type:Typewriter|papers:Loose sheets|globe:Study globe|library:Moonlit Library|guide:Student Guide|projector:Pierrot Slide Room|paris:Café des Poètes'],
 ['The carnival','rack:Rack Ball Toss|midway:Midnight Midway|mcafe:Paris Café|jazz:Village After Hours|canopy:Canopy Penthouse|billiards:Blue Velvet Billiards|sideshow:Midnight Sideshow|beer:Beer Garden|beach:Moonlight Beach'],
 ['Architecture of Influence','rotunda:Upper Library|nursery:The Nursery|volume2:Building 58|volume3:The Original|volume4:The Desert of the Real|volume5:The Festival|volume6:The Open Door'],
-['The Academic Years','lab:The Night Lab|map:Academic campus map|parkland:Parkland College|denver:Colorado Denver|siu:Southern Illinois|portrait:Portrait Gallery|typewall:Type Room|darkroom:Darkroom|parlor:Denver Photo Gallery|hall:Gallery Hall|eighties:1980s Gallery|nineties:1990s Gallery|critique:Critique Room|hopper:Card Reader|suite87:Tape Edit Suite|vpdisc:Video Professor · Photoshop|nreldisc:NREL · Renewable Energy|designDisc:Elements of Design|ceps:CU Boulder · CEPS|practices:Sustainable Practices|cepsMix:Live session production'],
+['The Academic Years','lab:The Night Lab|map:Academic campus map|parkland:Parkland College|denver:CU Denver · Auraria|siu:Southern Illinois|portrait:Portrait Gallery|typewall:Type Room|darkroom:Darkroom|parlor:Denver Photo Gallery|hall:Gallery Hall|eighties:1980s Gallery|nineties:1990s Gallery|critique:Critique Room|hopper:Card Reader|suite87:Tape Edit Suite|vpdisc:Video Professor · Photoshop|nreldisc:NREL · Renewable Energy|designDisc:Elements of Design|redrocks:Red Rocks Community College|illinois:Illinois Urbana-Champaign|ceps:CU Boulder · CEPS|practices:Sustainable Practices|cepsMix:Live session production'],
 ['Miniature Museum','mini:Museum rotunda|case0:Village After Hours|case1:Café des Poètes|case2:Blue Velvet Billiards|case3:The Darkroom|case4:Canopy Penthouse|case5:Painter’s Studio'],
 ['Independent rooms','booth:Broadcast Control|pool:Pool Garden|press:Press Room']
 ].map(([title,list])=>[title,list.split('|').map(x=>x.split(':'))])
@@ -41,3 +41,4 @@ if(file==='index.html'||!file){
  })
 }
 })()
+

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Index · The Academic Years</title>
+<script src="fieldbook.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f3e5;color:#242821;font:17px/1.5 system-ui,sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#1a211e;color:#efd8a3;padding:18px 5%;border-bottom:5px solid #c6a462;font-size:15px}
+header strong,small{letter-spacing:.12em;text-transform:uppercase;font:bold 13px/1.5 system-ui}
+main{width:min(90%,1340px);margin:3em auto}
+h1,h2{font:normal clamp(36px,4.4vw,68px)/1.05 Georgia;letter-spacing:-.035em;margin:.24em 0}
+h2{font-size:clamp(23px,2vw,31px)}
+a{color:inherit;text-underline-offset:4px}small{color:#87362a}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:34px 24px;margin:2em 0}
+nav a{text-decoration:none;border-bottom:1px solid #bda778;padding-bottom:15px}
+nav img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover;margin-bottom:14px}
+nav a:hover img,figure:hover img{filter:brightness(1.09)}
+nav a:hover h2{text-decoration:underline;text-decoration-thickness:1px}
+article{display:grid;grid-template-columns:1.6fr 1fr;align-items:start;gap:4%}
+figure{margin:0}figure img{width:100%;max-height:78vh;object-fit:contain;background:#282e24;display:block}
+figcaption{font-size:14px;margin-top:10px;color:#545646}
+aside h1{font-size:clamp(34px,3.4vw,52px)}
+aside a{display:block;padding:10px 0;color:#245349;border-top:1px solid #cabd9d;font-weight:600}
+ul{font-size:15px;padding-left:1.2em}li{margin:.45em 0}
+@media(max-width:840px){article{display:flex;flex-direction:column;gap:24px}main{margin:1.6em auto}header strong{font-size:11px}}
+</style>
+<header><a href="campus.html">← Visitor directory</a><strong>The Academic Years</strong><a href="campuses.html">Campus index</a></header>
+<main></main>
+<footer><a href="https://wentworth.web.illinois.edu/wentworth2019.html">Jim Wentworth’s teaching portfolio ↗</a><a href="campus.html">Campus guide →</a></footer>
+<script>
+const schools=[
+['parkland','Parkland College','1991–1993','parkland','Graphic design in Champaign','Jim earned his associate degree in graphic design at Parkland. The map follows the connecting corridors between the college’s many wings.',[],[['Field notes','The-Night-Lab.html#parkland'],['Type Room','The-Night-Lab.html#typewall']]],
+['denver','University of Colorado Denver','1993–1997 · 2000–2006','denver-auraria','Auraria Campus · Student and instructor','Jim earned his BFA in 1997 and returned to teach multimedia in North Classroom from August 2000 to May 2006. Look for the long building with a hooked wing just west of Cherry Creek. His courses included these six offerings.',['MUME 3400 · Digital Image Manipulation','MUME 3415 · Advanced Multimedia Authoring','FA 3430 · Digital Design','FA 3448 · Investigations of Interaction & New Media','FA 4350 · Interactive Arts & the Digital Aesthetic','FA 4350 · Internet Culture (online)'],[['Denver field notes','The-Night-Lab.html#denver'],['Denver Photo Gallery','photography.html']]],
+['siu','Southern Illinois University','1997–2000','siu-carbondale','Carbondale · Graduate studies','Jim completed his MA in Communications in 2000. His graduate thesis, Elements of Design, explored visual concepts through interactive multimedia.',[],[['Elements of Design','disc-shelf.html#designDisc'],['Carbondale field notes','The-Night-Lab.html#siu']]],
+['redrocks','Red Rocks Community College','August 2000 – May 2003','red-rocks','Multimedia and graphic design','While teaching at CU Denver, Jim also developed courses at Red Rocks. His adult students brought different levels of experience to the same classroom. The four courses ranged from color theory to building interactive projects.',['MTC 115 · Color Theory','MTC 120 · Adobe Photoshop','MTC 150 · Introduction to Multimedia Authoring','MTC 155 · Introduction to Web Page Design'],[['Lakewood campus map · College PDF ↗','https://www.rrcc.edu/sites/default/files/2024-11/Lakewood-Map-Overview.pdf'],['CU Denver · Overlapping teaching years','#denver']]],
+['ceps','University of Colorado Boulder','2006–2011','boulder-autumn','Continuing Education · CEPS','At the Continuing Education Center, Jim coordinated online courses, built the Sustainable Practices program and developed a way to mix classroom video during a live session.',[],[['Continuing Education Center','boulder.html#ceps'],['Sustainable Practices','boulder.html#practices'],['Live production','boulder.html#mix']]],
+['illinois','University of Illinois Urbana-Champaign','2011–present','illinois-campus','Champaign-Urbana · CITL','The Armory connects Jim’s current work at the Center for Innovation in Teaching & Learning with a campus he first explored as a teenager. The Campustown illustration recalls the storefronts and signs of 1981.',[],[['Campustown · 1981','campus-art/illinois-campustown.png'],['CITL work journal ↗','https://jimwentworth.github.io/citl-work-journal/'],['Jetson dashboard','index.html']]]
+]
+const main=document.querySelector('main')
+function render(){
+ const item=schools.find(s=>s[0]===location.hash.slice(1))
+ if(!item){
+ document.title='Campus Index · The Academic Years'
+ main.innerHTML='<small>1991 – Present</small><h1>Campus Index</h1><nav>'+schools.map(([id,name,years,file,role])=>`<a href="#${id}"><img src="park-thumbs/${id}-map.webp" alt=""><small>${years}</small><h2>${name}</h2>${role}</a>`).join('')+'</nav>'
+ }else{
+ const [id,name,years,file,role,story,courses,links]=item
+ window.folioStamp(id)
+ document.title=name+' · The Academic Years'
+ const src='campus-art/'+file+'.png'
+ main.innerHTML=`<article><figure><a href="${src}"><img src="${src}" alt="Open full-size illustrated map of ${name}"></a><figcaption>Open the illustration for a closer look. ${id==='redrocks'?'The layout follows the college’s Lakewood overview. Buildings may differ from those in 2000–03.':''}</figcaption></figure><aside><small>${years}</small><h1>${name}</h1><h2>${role}</h2><p>${story}</p>${courses.length?'<ul>'+courses.map(c=>'<li>'+c+'</li>').join('')+'</ul>':''}${links.map(([text,url])=>'<a href="'+url+'">'+text+'</a>').join('')}<a href="campuses.html">All six campuses →</a></aside></article>`
+ }
+ scrollTo(0,0)
+}
+onhashchange=render;render()
+</script></html>
