@@ -11,7 +11,7 @@ function sizeGlass(){
 sizeGlass()
 new ResizeObserver(sizeGlass).observe(glass)
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
-let muted=false,boosted=false
+let volume=62,boosted=false
 const handles=[$('#levers')]
 function boost(on){
  boosted=on&&running
@@ -582,9 +582,9 @@ function bus(gain){
 }
 function sound(){
  if(!window.AudioContext)return
- audio=new AudioContext();audio.resume().catch(()=>{})
+ nextCall=14+Math.random()*6;audio=new AudioContext();audio.resume().catch(()=>{})
  master=audio.createGain();master.connect(audio.destination);master.gain.value=0
- master.gain.setTargetAtTime(muted?0:.62,audio.currentTime,.3)
+ master.gain.setTargetAtTime(volume/100,audio.currentTime,.3)
  let buffer=audio.createBuffer(1,audio.sampleRate*5,audio.sampleRate)
  let arr=buffer.getChannelData(0)
  for(let i=0;i<arr.length;i++)arr[i]=Math.random()*2-1
@@ -604,6 +604,7 @@ function sound(){
  })
 }
 function acoustics(power){
+ radio(audio)
  const now=audio.currentTime
  wind.setTargetAtTime(.085+.16*power+.045*sin(t*1.7),now,.2)
  engines.forEach((bank,i)=>bank.forEach((freq,j)=>freq.setTargetAtTime((37+52*power+i*.36+.47*sin(t*2+i))*(j+1),now,.18)))
@@ -618,7 +619,7 @@ function splash(strength){
 function tune(){
  handles.forEach(el=>el.disabled=!running)
  boost(false)
- $('#ride').textContent=running?'Stop engines':'Start engines'
+ ignition.setAttribute('aria-pressed',running)
 }
 function stop(){
  throwPct=0;lc.clearRect(0,0,320,280);controls(false);breakers.length=0;panel.style.opacity=0;running=false;cancelAnimationFrame(raf);glass.style.opacity=0;$('#wash').style.opacity=0
@@ -633,12 +634,61 @@ function toggle(){
  tune();raf=requestAnimationFrame(frame)
  try{sound()}catch(e){if(audio)audio.close();audio=null}
 }
-$('#ride').onclick=toggle
-function options(){
- $('#quiet').setAttribute('aria-pressed',muted)
+const knob=$('#volume'),ignition=$('#ignition')
+let lastVolume=volume,adjust=null
+function setLevel(n){
+ volume=Math.max(0,Math.min(100,Math.round(n)))
+ if(volume)lastVolume=volume
+ knob.style.setProperty('--angle',(-138+volume*2.76)+'deg')
+ knob.setAttribute('aria-valuenow',volume)
+ knob.setAttribute('aria-valuetext',volume?volume+' percent':'Muted')
+ if(audio)master.gain.setTargetAtTime(volume/100,audio.currentTime,.05)
 }
-$('#quiet').onclick=()=>{muted=!muted;options();if(audio)master.gain.setTargetAtTime(muted?0:.62,audio.currentTime,.06)}
-options()
+knob.onpointerdown=e=>{
+ if(e.button!==0)return
+ knob.setPointerCapture(e.pointerId)
+ adjust={id:e.pointerId,x:e.clientX,y:e.clientY,start:volume}
+}
+knob.onpointermove=e=>{
+ if(e.pointerId!==adjust?.id)return
+ const delta=e.clientX-adjust.x+adjust.y-e.clientY
+ if(Math.abs(delta)>3)adjust.moved=true
+ if(adjust.moved)setLevel(adjust.start+delta*.74)
+}
+knob.onpointerup=e=>{
+ if(e.pointerId===adjust?.id&&!adjust.moved)setLevel(volume?0:lastVolume)
+ adjust=null
+}
+knob.onlostpointercapture=knob.onpointercancel=()=>adjust=null
+knob.addEventListener('wheel',e=>{e.preventDefault();setLevel(volume-4*Math.sign(e.deltaY))},{passive:false})
+knob.onkeydown=e=>{
+ const levels={ArrowUp:volume+5,ArrowRight:volume+5,ArrowDown:volume-5,ArrowLeft:volume-5,Home:0,End:100,Enter:volume?0:lastVolume,' ':volume?0:lastVolume}
+ if(Object.hasOwn(levels,e.key)){e.preventDefault();setLevel(levels[e.key])}
+}
+setLevel(volume)
+// Simulated VHF exchanges, scheduled on the engine audio clock.
+let nextCall=0,exchange=0
+const clips=[]
+function radio(ctx){
+ if(ctx.currentTime<nextCall||!volume||!$('#chart').hidden)return
+ const first=exchange*2
+ exchange=(exchange+1)%3
+ nextCall=ctx.currentTime+48+Math.random()*48
+ const clip=i=>clips[i]??=fetch('vhf/'+i+'.mp3').then(r=>r.arrayBuffer()).then(data=>ctx.decodeAudioData(data))
+ Promise.all([clip(first),clip(first+1)]).then(pair=>{
+  if(ctx!==audio||!running||!volume)return
+  let start=ctx.currentTime+.05
+  for(const buffer of pair){
+   const source=ctx.createBufferSource()
+   source.buffer=buffer
+   const channel=bus(1.45)
+   source.connect(channel);source.start(start)
+   source.onended=()=>channel.disconnect()
+   start+=buffer.duration+.73
+  }
+ }).catch(()=>{clips[first]=clips[first+1]=undefined})
+}
+ignition.onclick=toggle
 document.addEventListener('visibilitychange',()=>{if(audio)document.hidden?audio.suspend():audio.resume()})
 window.addEventListener('pagehide',stop)
 tune()

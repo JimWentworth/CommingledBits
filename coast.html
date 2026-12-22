@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coast Guard Years · 44′ Motor Lifeboat</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d171a;color:#ffecc6;font:16px/1.45 Georgia,serif;min-height:100svh;display:grid;place-items:center}main{width:min(100%,max(72vw,calc((100svh - 172px)*1.77)))}header,footer,nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between;padding:13px 2%}h1,h2,p{margin:0}h1{font-size:clamp(21px,2.1vw,38px);font-weight:400}small,button,label,.meta{font:600 12px/1.35 monospace;letter-spacing:.07em;text-transform:uppercase}small{color:#dfad6b}a{color:inherit}button{background:#1c3036;border:1px solid #688186;color:#fff2d6;padding:10px 13px;cursor:pointer;border-radius:3px}button:hover,button:focus-visible,button[aria-pressed=true]{background:#f6cf8b;color:#182123}button:focus-visible{outline:3px solid #ffab4a;outline-offset:2px}
+*{box-sizing:border-box}body{margin:0;background:#0d171a;color:#ffecc6;font:16px/1.45 Georgia,serif;min-height:100svh;display:grid;place-items:center}main{width:min(100%,max(72vw,calc((100svh - 94px)*1.77)))}header,footer,nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between;padding:13px 2%}h1,h2,p{margin:0}h1{font-size:clamp(21px,2.1vw,38px);font-weight:400}small,button,label,.meta{font:600 12px/1.35 monospace;letter-spacing:.07em;text-transform:uppercase}small{color:#dfad6b}a{color:inherit}button{background:#1c3036;border:1px solid #688186;color:#fff2d6;padding:10px 13px;cursor:pointer;border-radius:3px}button:hover,button:focus-visible,button[aria-pressed=true]{background:#f6cf8b;color:#182123}button:focus-visible{outline:3px solid #ffab4a;outline-offset:2px}
 figure{margin:0;position:relative}figure img{display:block;width:100%}.hot{position:absolute;background:transparent;border:0;padding:0}.hot:hover,.hot:focus-visible{background:#ffcb5a14;outline:1px solid #ffdc96;box-shadow:0 0 14px #ffcf7380}.hot span{position:absolute;left:50%;top:-5px;transform:translate(-50%,-100%);background:#102227;color:#ffe9ba;padding:5px 9px;white-space:nowrap;opacity:0}.hot:hover span,.hot:focus-visible span{opacity:1}
 #scope{left:19.4%;top:47.6%;width:12.8%;height:23%;border-radius:50%;background:repeating-radial-gradient(circle,#112c1af5 0 16%,#298240 17% 18%);border:2px solid #0b1c11;box-shadow:inset 0 0 12px #030c06}
 #scope:before,#scope:after{content:'';inset:0;position:absolute;border-radius:50%}
@@ -15,7 +15,7 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 #ride{background:#efb961;color:#172831;border-color:#f3ca87}#motors label:has([type=checkbox]){display:flex;align-items:center}#motors input[type=checkbox]{width:auto}#motors input[type=range]{min-height:24px}
 @media(max-width:900px){footer nav{width:100%}footer button{flex:auto}}
 @media(max-height:600px) and (orientation:landscape){
- main{width:min(100%, calc((100svh - 45px)*1.77));position:relative}main>header{display:none}footer{position:static;bottom:0;width:100%;background:linear-gradient(transparent,#091015dd);padding:5px}#place{display:none}footer nav{width:100%;justify-content:center}footer button{font-size:10px;padding:7px 5px;flex:0 1 auto}}
+ main{width:min(100%, calc((100svh - 2px)*1.77));position:relative}main>header{display:none}footer{position:static;bottom:0;width:100%;background:linear-gradient(transparent,#091015dd);padding:5px}#place{display:none}footer nav{width:100%;justify-content:center}footer button{font-size:10px;padding:7px 5px;flex:0 1 auto}}
 @media(min-height:601px){footer{position:sticky;bottom:0;background:#0d171a}}
 #scope{position:absolute;pointer-events:none}
 .hot span{display:none}.hot:hover{outline:none;box-shadow:none;background:none}
@@ -27,15 +27,27 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 nav [aria-pressed=true]{background:#efb961;color:#172831}
 #chart{margin:auto;overflow:auto}
 [hidden]{display:none!important}
-#chart header h2{color:#fff3cd}</style><link rel="stylesheet" href="service.css?v=3">
+#chart header h2{color:#fff3cd}#ignition,#volume{position:absolute;z-index:2;touch-action:none;user-select:none;outline-offset:2px}
+#ignition{left:67.3%;top:70.14%;width:10.765%;height:9.56%;background:transparent}
+#ignition:before{content:'';position:absolute;left:28.33%;top:38.9%;width:11.11%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 39% 32%,#fff8cd,#ff7032 23%,#ff1b04 56%,#9e0800 86%);box-shadow:0 0 6px #ff3811,0 0 17px 5px #ff340488;transition:opacity .16s;opacity:0}
+#ignition[aria-pressed=true]:before{opacity:1}
+#ignition:after{content:'';position:absolute;inset:0;background:url(coast-helm.webp) 75.402% 77.556% / 928.889% 1045.556%;clip-path:ellipse(8.6% 20% at 71% 50%);transition:transform .13s}
+#ignition[aria-pressed=true]:after{transform:scaleY(-1)}
+#volume{left:9.2%;top:59.8%;width:4.8%;height:8.52%;cursor:ns-resize}
+#volume:focus-visible{outline:2px solid #ffdb84}
+#volume:before{content:'';position:absolute;width:39%;aspect-ratio:1;left:30.5%;top:30.5%;border-radius:50%;background:radial-gradient(ellipse at 50% 19%,#f9d698 0 5%,transparent 8%),radial-gradient(circle at 36% 42%,#43352c,#241c19 68%,#0d0c0b);box-shadow:inset 0 0 2px #f5cc9226,0 1px 2px #080604;transform:rotate(var(--angle))}
+@media(max-width:760px){#volume:after,#ignition i{content:'';position:absolute;inset:-10px}}
+</style><link rel="stylesheet" href="service.css?v=3">
 <main><header><div><small>1985 – 1991　 /　 The Coast Guard Years</small><h1>Columbia River Bar · Ilwaco, Washington</h1></div></header>
 <figure><img src="coast-helm.webp" alt="View from behind the wheel of a 44-foot motor lifeboat. Breakers roll past a wooded headland beyond the windshield.">
 <canvas id="glass" width="1680" height="420" aria-hidden="true"></canvas><div id="wash"></div><button class="hot" data-open="chart" style="left:1%;bottom:0;width:28%;height:18%"><span>Open chart</span></button>
 <div id="scope" aria-hidden="true"></div>
 <button class="hot" id="levers" aria-label="Hold throttles to accelerate" disabled></button>
 <button class="hot" id="wheel" style="left:35%;top:53%;width:31%;height:47%;border-radius:50%"><span>Open selected stop</span></button>
+<button id="ignition" class="hot" aria-label="Engines" aria-pressed="false"><i></i></button>
+<div id="volume" role="slider" aria-label="VHF master volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" tabindex="0"></div>
 </figure>
-<footer><div id="place" aria-live="polite"></div><nav><button id="ride">Start engines</button><button id="quiet">Mute</button></nav></footer></main>
+</main>
 <section hidden id="chart" aria-label="Coast Guard service chart">
 <header><img alt="" src="campus-art/uscg.webp"><div><small>Personal archive　 /　 CG–01</small><h2>The Coast Guard Years</h2></div><div class="tools"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="fit" aria-label="Fit chart">⤢</button></div><button data-close>← Helm</button></header>
 <div class="sheet">
@@ -94,7 +106,6 @@ function center(){
 function select(i){
  current=(i+stops.length)%stops.length
  const [name,x,y,kind,story]=stops[current]
- q('#place').innerHTML='<small>Archive contact　'+String(current+1).padStart(2,'0')+' / '+stops.length+'</small>'+name+' · '+kind.split(' · ').pop()
  q('#name').textContent=name;q('#kind').textContent=kind;q('#story').textContent=story
  q('#storyArt').classList.toggle('crest',current>=8)
  q('#storyArt').style.setProperty('--pos',tile(current))
@@ -132,4 +143,4 @@ q('#prev').onclick=()=>select(current-1)
 select(new URLSearchParams(location.search).get('station')==='northport'?5:1)
 if(location.hash==='#chart')showPage()
 window.addEventListener('hashchange',showPage)
-</script><script src="crossing.js?v=helm5"></script></html>
+</script><script src="crossing.js?v=helm6"></script></html>
