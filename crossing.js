@@ -11,8 +11,26 @@ function sizeGlass(){
 sizeGlass()
 new ResizeObserver(sizeGlass).observe(glass)
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
-$('#gentle').checked=calm.matches
-const throttle=[...document.querySelectorAll('#motors input[type=range]')]
+let gentleMode=calm.matches,muted=false,boosted=false
+const handles=[$('#levers'),$('#boost')]
+function boost(on){
+ boosted=on&&running
+ handles.forEach(el=>el.setAttribute('aria-pressed',boosted))
+}
+for(const el of handles){
+ el.onpointerdown=e=>{
+  if(e.button!==0||!running)return
+  el.setPointerCapture(e.pointerId);boost(true)
+ }
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=()=>boost(false)
+ el.onblur=e=>{if(!handles.includes(e.relatedTarget))boost(false)}
+ el.oncontextmenu=e=>e.preventDefault()
+ el.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();boost(true)}}
+ el.onkeyup=e=>{if([' ','Enter'].includes(e.key))boost(false)}
+}
+window.addEventListener('blur',()=>boost(false))
+window.addEventListener('hashchange',()=>{boost(false);key=turn=0})
+document.addEventListener('visibilitychange',()=>boost(false))
 const panes=new Path2D('M0 67Q1 34 30 33L300 24Q325 23 329 51L354 248Q355 272 331 273L23 283Q1 280 0 255Z M375 51Q375 25 402 25L798 25Q824 25 823 59L800 252Q797 276 774 276L425 276Q399 276 396 253Z M871 51Q874 22 903 23L1170 26Q1199 27 1200 58L1200 257Q1197 282 1173 282L863 274Q841 273 844 252Z')
 // Cut out the bow, individual stanchions and the motor and arm of the wiper.
 const deck=new Path2D('M0 0H1200V300H0Z M435 285L437 272 460 266 465 260 480 259 486 261 566 244 568 233 586 231 586 207 600 207 600 231 622 233 622 245 705 261 714 258 726 260 732 266 785 278 785 296 435 296Z M506 0V47H607V42L669 81 733 135 737 130 681 79 632 28 608 22V0Z M611 31L622 32 652 60Z')
@@ -264,7 +282,7 @@ wheel.onpointermove=e=>{
 }
 wheel.onlostpointercapture=()=>{drag=null;turn=0;wheel.style.cursor=running?'grab':'pointer'}
 window.addEventListener('keydown',e=>{
- if(!running||$('dialog[open]')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ if(!running||!$('#chart').hidden||!['ArrowLeft','ArrowRight'].includes(e.key))return
  e.preventDefault();key=e.key==='ArrowLeft'?-1:1
 })
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')key=0})
@@ -391,11 +409,10 @@ function frame(stamp){
  if(t>1&&elapsed>.055&&sea.width>900&&drawSea){
   sea.width=864;sea.height=192;sea.getContext('webgl').viewport(0,0,864,192)
  }
- let [a,b]=throttle.map(s=>s.value/100)
- let power=(a+b)/2
- speed+=(1.3+5.8*power-speed)*dt*.8
+ const power=boosted?.56:.45,a=power,b=power
+ speed+=(1.3+5.8*power-speed)*(1-Math.exp(-dt*(speed<3.6?.8:3)))
  travel+=speed*dt;t+=dt
- const gentle=$('#gentle').checked
+ const gentle=gentleMode
  let wave=height(0,travel),bow=height(0,travel+6),aft=height(0,travel-6)
  let swell=wave*.55+.225*(bow+aft)
  const collision=height(0,travel+10)-wave
@@ -454,7 +471,7 @@ function sound(){
  if(!window.AudioContext)return
  audio=new AudioContext();audio.resume().catch(()=>{})
  master=audio.createGain();master.connect(audio.destination);master.gain.value=0
- master.gain.setTargetAtTime($('#quiet').checked?0:.62,audio.currentTime,.3)
+ master.gain.setTargetAtTime(muted?0:.62,audio.currentTime,.3)
  let buffer=audio.createBuffer(1,audio.sampleRate*5,audio.sampleRate)
  let arr=buffer.getChannelData(0)
  for(let i=0;i<arr.length;i++)arr[i]=Math.random()*2-1
@@ -464,7 +481,7 @@ function sound(){
   n.connect(f).connect(amp);n.start(0,rand()*4);return amp.gain
  }
  wind=surf(1100,.12);crash=surf(2600,0)
- engines=throttle.map((s,i)=>{
+ engines=[0,1].map((s,i)=>{
   let pan=audio.createStereoPanner();pan.pan.value=i?.55:-.55;pan.connect(master)
   return [.115,.066,.037,.025,.014,.009].map((vol,j)=>{
    const o=audio.createOscillator(),amp=audio.createGain()
@@ -476,7 +493,7 @@ function sound(){
 function acoustics(power){
  const now=audio.currentTime
  wind.setTargetAtTime(.085+.16*power+.045*sin(t*1.7),now,.2)
- engines.forEach((bank,i)=>bank.forEach((freq,j)=>freq.setTargetAtTime((37+.52*throttle[i].value+i*.36+.47*sin(t*2+i))*(j+1),now,.18)))
+ engines.forEach((bank,i)=>bank.forEach((freq,j)=>freq.setTargetAtTime((37+52*power+i*.36+.47*sin(t*2+i))*(j+1),now,.18)))
 }
 function splash(strength){
  if(!audio)return
@@ -486,10 +503,9 @@ function splash(strength){
  crash.exponentialRampToValueAtTime(.001,now+1.55)
 }
 function tune(){
- throttle.forEach(s=>s.previousElementSibling.value=s.value+'%')
- $('#power').textContent=running?'Stop engines':'Start engines'
+ handles.forEach(el=>el.disabled=!running)
+ boost(false)
  $('#ride').textContent=running?'Stop engines':'Start engines'
- $('#diesel').textContent=running?'Throttles':'Engines'
 }
 function stop(){
  controls(false);breakers.length=0;panel.style.opacity=0;running=false;cancelAnimationFrame(raf);glass.style.opacity=0;$('#wash').style.opacity=0
@@ -500,13 +516,18 @@ function stop(){
 function toggle(){
  if(running)return stop()
  controls(true);panel.style.opacity=1;signalStart=performance.now();running=true;speed=0;last=performance.now();glass.style.opacity=1
- if($('#motors').open)$('#motors').close()
+
  tune();raf=requestAnimationFrame(frame)
  try{sound()}catch(e){if(audio)audio.close();audio=null}
 }
-$('#power').onclick=$('#ride').onclick=toggle
-$('#quiet').onchange=()=>{if(audio)master.gain.setTargetAtTime($('#quiet').checked?0:.62,audio.currentTime,.06)}
-throttle.forEach(s=>s.oninput=tune)
+$('#ride').onclick=toggle
+function options(){
+ $('#gentle').setAttribute('aria-pressed',gentleMode)
+ $('#quiet').setAttribute('aria-pressed',muted)
+}
+$('#gentle').onclick=()=>{gentleMode=!gentleMode;options()}
+$('#quiet').onclick=()=>{muted=!muted;options();if(audio)master.gain.setTargetAtTime(muted?0:.62,audio.currentTime,.06)}
+options()
 document.addEventListener('visibilitychange',()=>{if(audio)document.hidden?audio.suspend():audio.resume()})
 window.addEventListener('pagehide',stop)
 tune()

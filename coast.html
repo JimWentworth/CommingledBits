@@ -15,36 +15,34 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 #ride{background:#efb961;color:#172831;border-color:#f3ca87}#motors label:has([type=checkbox]){display:flex;align-items:center}#motors input[type=checkbox]{width:auto}#motors input[type=range]{min-height:24px}
 @media(max-width:900px){footer nav{width:100%}footer button{flex:auto}}
 @media(max-height:600px) and (orientation:landscape){
- main{width:min(100%,177svh);position:relative}main>header{display:none}footer{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#091015dd);padding:5px}#place{display:none}footer nav{width:100%;justify-content:center}footer button{font-size:10px;padding:7px 5px;flex:0 1 auto}}
+ main{width:min(100%, calc((100svh - 45px)*1.77));position:relative}main>header{display:none}footer{position:static;bottom:0;width:100%;background:linear-gradient(transparent,#091015dd);padding:5px}#place{display:none}footer nav{width:100%;justify-content:center}footer button{font-size:10px;padding:7px 5px;flex:0 1 auto}}
 @media(min-height:601px){footer{position:sticky;bottom:0;background:#0d171a}}
-#wheel.steering:hover{outline:none;background:none;box-shadow:none}#wheel.steering span{top:78%}#wheel.steering:active span{opacity:0}</style><link rel="stylesheet" href="service.css?v=3">
-<main><header><div><small>1985 – 1991　 /　 The Coast Guard Years</small><h1>Columbia River Bar · Ilwaco, Washington</h1></div><button data-open="about">44′ MLB　 /　 Notes</button></header>
+#scope{position:absolute;pointer-events:none}
+.hot span{display:none}.hot:hover{outline:none;box-shadow:none;background:none}
+.hot:focus-visible{outline:2px solid #ffdb84}
+#levers{left:82%;top:47%;width:17%;height:43%;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#levers:disabled{cursor:default}
+#boost{touch-action:none;user-select:none;-webkit-touch-callout:none}
+#boost:disabled{opacity:.52;cursor:default}
+nav [aria-pressed=true]{background:#efb961;color:#172831}
+#chart{margin:auto;overflow:auto}
+[hidden]{display:none!important}
+</style><link rel="stylesheet" href="service.css?v=3">
+<main><header><div><small>1985 – 1991　 /　 The Coast Guard Years</small><h1>Columbia River Bar · Ilwaco, Washington</h1></div></header>
 <figure><img src="coast-helm.webp" alt="View from behind the wheel of a 44-foot motor lifeboat. Breakers roll past a wooded headland beyond the windshield.">
 <canvas id="glass" width="1680" height="420" aria-hidden="true"></canvas><div id="wash"></div><button class="hot" data-open="chart" style="left:1%;bottom:0;width:28%;height:18%"><span>Open chart</span></button>
-<button class="hot" id="scope" aria-label="Radar, next archive stop"><span>Next contact</span></button>
-<button class="hot" data-open="radio" style="left:1%;top:48%;width:16%;height:24%"><span>Station log</span></button>
-<button class="hot" data-open="motors" style="left:84%;top:49%;width:15%;height:48%"><span>Twin diesels</span></button>
-<button class="hot" data-open="motors" style="left:64%;top:50%;width:20%;height:18%"><span>Engine gauges</span></button>
+<div id="scope" aria-hidden="true"></div>
+<button class="hot" id="levers" aria-label="Hold throttles to accelerate" disabled></button>
 <button class="hot" id="wheel" style="left:35%;top:53%;width:31%;height:47%;border-radius:50%"><span>Open selected stop</span></button>
 </figure>
-<footer><div id="place" aria-live="polite"></div><nav><button id="ride">Start engines</button><button id="chartBtn" data-open="chart">Open chart</button><button id="scan">Radar ›</button><button data-open="radio">Radio log</button><button id="diesel" data-open="motors">Engines</button></nav></footer></main>
-<dialog id="chart" aria-label="Coast Guard service chart">
-<header><img alt="" src="campus-art/uscg.webp"><div><small>Personal archive　 /　 CG–01</small><h2>The Coast Guard Years</h2></div><div class="tools"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="fit" aria-label="Fit chart">⤢</button></div><button data-close>Helm ×</button></header>
+<footer><div id="place" aria-live="polite"></div><nav><button id="ride">Start engines</button><button id="chartBtn" data-open="chart">Open chart</button><button id="boost" disabled>Hold to boost</button><button id="quiet">Mute</button><button id="gentle">Gentle motion</button></nav></footer></main>
+<section hidden id="chart" aria-label="Coast Guard service chart">
+<header><img alt="" src="campus-art/uscg.webp"><div><small>Personal archive　 /　 CG–01</small><h2>The Coast Guard Years</h2></div><div class="tools"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="fit" aria-label="Fit chart">⤢</button></div><button data-close>← Helm</button></header>
 <div class="sheet">
 <div id="paper"><div class="map" role="group" aria-label="Chart of service locations"><svg class="overlay" viewBox="0 0 950 650" aria-hidden="true"></svg></div></div>
 <aside><div><h3>Service directory</h3><div id="directory"></div></div>
 <article aria-live="polite"><div id="storyArt"></div><small id="kind"></small><h2 id="name"></h2><p id="story"></p><div class="row"><button id="prev" aria-label="Previous stop">‹ Prev</button><a id="moreInfo" hidden>Campus ↗</a><button id="next">Next ›</button></div></article></aside></div>
-<div class="key"><span><i style="background:#f07649"></i>Duty station</span><span><i style="background:#46bbb2"></i>Training</span><span><i style="background:#eabd5d"></i>Assignment</span><span>Natural Earth · Not for navigation</span></div></dialog>
-
-<dialog class="panel" id="radio"><header><h2>VHF　 /　 Station log</h2><button data-close>Helm ×</button></header><article id="log"><small>Duty stations · Select a location</small></article></dialog>
-<dialog class="panel" id="motors"><header><h2>Twin diesels</h2><button data-close>Helm ×</button></header><article><small>Crossing the bar　 /　 Engine load</small>
-<label>Port <output>45%</output><input type="range" value="45"></label><label>Starboard <output>45%</output><input type="range" value="45"></label>
-<label><input id="gentle" type="checkbox">Reduced motion</label><label><input id="quiet" type="checkbox">Mute sound</label><button id="power">Start engines</button><p>The throttles change the pace of the crossing and the pitch of each engine. Stop engines to return to the still view.</p></article></dialog>
-<dialog class="panel" id="about"><header><h2>44′ Motor Lifeboat</h2><button data-close>Helm ×</button></header><article>
-<small>Washington · Crew recollection</small>
-<p>Jim served as a crewmember aboard a 44-footer in Washington. This imagined view from the helm is a way to explore his Coast Guard years. The instrument layout, sea conditions and engine sounds are interpretations. The crossing is a visual study, not a navigation simulator.</p>
-<p>Open the folded chart to read the entries. The radar advances one stop at a time. The wheel opens that stop. The radio recalls duty stations. The brass-lit gauges and twin levers open the engine controls.</p>
-<p><a href="https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Boats-Less-than-65-ft/Article/2016385/boat-44-motor-lifeboat-mlb/">Coast Guard Historian’s Office</a><br><a href="https://www.44mlb.com/technical/44ft-motor-lifeboat-manual.pdf#page=59">Operator’s manual · Coxswain flat</a></p></article></dialog>
+<div class="key"><span><i style="background:#f07649"></i>Duty station</span><span><i style="background:#46bbb2"></i>Training</span><span><i style="background:#eabd5d"></i>Assignment</span><span>Natural Earth · Not for navigation</span></div></section>
 <script>
 const q=s=>document.querySelector(s)
 const stops=[
@@ -85,11 +83,10 @@ const markers=stops.map(([name,x,y,kind],i)=>{
  entry.innerHTML=badge+name+'<span>'+state+'</span>'
  entry.onclick=b.onclick=()=>select(i)
  q('#directory').append(entry);rows.push(entry);map.append(b)
- if(kind.startsWith('Duty')){const a=document.createElement('button');a.className='station';a.innerHTML='<b>'+name+'</b>　'+kind.split(' · ')[1];a.onclick=()=>{select(i);q('#radio').close();openChart()};q('#log').append(a)}
  return b
 })
 function center(){
- if(!q('#chart').open)return
+ if(q('#chart').hidden)return
  const b=markers[current]
  paper.scrollTo(b.offsetLeft-paper.clientWidth/2,b.offsetTop-paper.clientHeight/2)
 }
@@ -112,17 +109,24 @@ function scaleChart(z){
 q('#more').onclick=()=>scaleChart(zoom+.5)
 q('#less').onclick=()=>scaleChart(zoom-.5)
 q('#fit').onclick=()=>scaleChart(1)
-function openChart(){if(!q('#chart').open)q('#chart').showModal();center()}
-q('#chart').onkeydown=e=>{
+const chart=q('#chart'),home=q('main')
+function showPage(){
+ const active=location.hash==='#chart'
+ home.hidden=active;chart.hidden=!active
+ window.scrollTo(0,0)
+ if(active){center();q('[data-close]').focus({preventScroll:true})}
+ else q('#chartBtn').focus({preventScroll:true})
+}
+function openChart(){location.hash='chart'}
+q('[data-close]').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);showPage()}
+chart.onkeydown=e=>{
+ if(e.key==='Escape')q('[data-close]').click()
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(current+(e.key==='ArrowLeft'?-1:1))}
 }
-q('#chart').onclose=()=>{if(location.hash==='#chart')history.replaceState(null,'',location.pathname+location.search)}
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>q('#'+b.dataset.open).showModal())
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
 q('#wheel').onclick=q('#chartBtn').onclick=q('figure [data-open=chart]').onclick=openChart
-q('#scope').onclick=q('#next').onclick=q('#scan').onclick=()=>select(current+1)
+q('#next').onclick=()=>select(current+1)
 q('#prev').onclick=()=>select(current-1)
 select(1)
-if(location.hash==='#chart')openChart()
-window.addEventListener('hashchange',()=>{if(location.hash==='#chart')openChart()})
-</script><script src="crossing.js?v=helm2"></script></html>
+if(location.hash==='#chart')showPage()
+window.addEventListener('hashchange',showPage)
+</script><script src="crossing.js?v=helm3"></script></html>
