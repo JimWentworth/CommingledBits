@@ -216,7 +216,7 @@ let heading=0,signalStart=0
 function instruments(dt,yaw,roll,a,b,amount){
  if(!helm.naturalWidth)return
  dial.clearRect(720,400,640,160)
- heading+=(yaw*.55+roll*24-heading)*(1-Math.exp(-dt*2.6))
+ heading+=(yaw*.27-heading)*(1-Math.exp(-dt*.82))
  // The lubber line stays fixed over the rotating card.
  dial.save()
  dial.clip(new Path2D('M768 451 Q776 409 840 411 Q902 410 911 451 Q840 464 768 451'))
@@ -239,27 +239,149 @@ function instruments(dt,yaw,roll,a,b,amount){
   dial.restore()
  }
 }
+const wheel=$('#wheel'),openLog=wheel.onclick
+const rim=sheet(540,470),rc=rim.getContext('2d')
+rim.style.cssText='position:absolute;left:34.33%;top:50.053%;width:32.297%;pointer-events:none'
+wheel.before(rim)
+let rudder=0,course=0,drag=null,key=0,turn=0,ready=false
+function controls(on){
+ wheel.classList.toggle("steering",on)
+ wheel.onclick=on?null:openLog
+ wheel.style.touchAction=on?'none':'auto'
+ wheel.style.cursor=on?'grab':'pointer'
+ wheel.querySelector('span').textContent=on?'Drag to steer · ← →':'Open selected stop'
+ wheel.setAttribute('aria-label',wheel.textContent)
+ rim.hidden=!on
+ drag=null;key=turn=rudder=course=heading=0
+}
+wheel.onpointerdown=e=>{
+ if(!running||drag)return
+ wheel.setPointerCapture(e.pointerId)
+ drag={x:e.clientX,id:e.pointerId};wheel.style.cursor='grabbing'
+}
+wheel.onpointermove=e=>{
+ if(drag?.id===e.pointerId)turn=Math.max(-1,Math.min(1,(e.clientX-drag.x)/(wheel.clientWidth*.34)))
+}
+wheel.onlostpointercapture=()=>{drag=null;turn=0;wheel.style.cursor=running?'grab':'pointer'}
+window.addEventListener('keydown',e=>{
+ if(!running||$('dialog[open]')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault();key=e.key==='ArrowLeft'?-1:1
+})
+window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')key=0})
+window.addEventListener('blur',()=>{key=turn=0;drag=null})
+// Separate the rim, hub and five spokes from the fixed binnacle.
+const spokes=[-90,-27,38,142,207].map(d=>d*PI/180)
+const back=sheet(540,470),bc=back.getContext('2d')
+function steer(dt){
+ rudder+=((drag?turn:key)-rudder)*(1-Math.exp(-dt*5))
+ course+=(rudder-course)*(1-Math.exp(-dt*(Math.abs(rudder)>.05?1.15:.58)))
+ if(!helm.naturalWidth)return
+ if(!ready){
+  bc.translate(270,276)
+  for(const angle of spokes){
+   bc.save();bc.rotate(angle)
+   bc.beginPath();bc.rect(58,-22,182,44);bc.clip()
+   bc.fillStyle='#272422';bc.fillRect(58,-22,182,44)
+   for(const sign of [-1,1]){
+    bc.save();bc.beginPath();bc.rect(58,0,182,22*sign);bc.clip()
+    bc.translate(0,44*sign);bc.scale(1,-1);bc.rotate(-angle)
+    bc.drawImage(helm,-844,-747);bc.restore()
+   }
+   bc.restore()
+  }
+  ready=true
+ }
+ rc.clearRect(0,0,540,470)
+ if(Math.abs(rudder)<.01)return
+ rc.drawImage(back,0,0)
+ rc.save();rc.translate(270,276);rc.rotate(rudder*.24)
+ rc.beginPath();rc.arc(0,0,261,0,2*PI);rc.moveTo(228,0);rc.arc(0,0,228,0,2*PI,true)
+ rc.moveTo(66,0);rc.arc(0,0,66,0,2*PI)
+ for(const angle of spokes){rc.rotate(angle);rc.rect(59,-15,178,30);rc.rotate(-angle)}
+ rc.clip();rc.drawImage(helm,-844,-747);rc.restore()
+}
+// Fade cloud opacity into the horizon rather than clipping around the tower.
+const weather=sheet(1440,320),wc=weather.getContext('2d')
+const fade=wc.createLinearGradient(0,128,0,221)
+fade.addColorStop(0,'#fff');fade.addColorStop(1,'#fff0')
+function clouds(g){
+ wc.clearRect(0,0,1440,320)
+ wc.globalAlpha=.54
+ for(let i=-1;i<4;i++)wc.drawImage(cloud,i*510-(t*13)%510,1,511,300)
+ wc.globalAlpha=.38
+ for(let i=-1;i<5;i++)wc.drawImage(cloud,i*370-(t*22)%370,40,371,207)
+ wc.globalAlpha=1;wc.globalCompositeOperation='destination-in';wc.fillStyle=fade;wc.fillRect(0,0,1440,320)
+ wc.globalCompositeOperation='source-over';g.drawImage(weather,-720,-315)
+}
 function beacon(x,seconds){
- const g=brush
- // A slow red pulse between passes of the white light.
- const phase=2*PI*((seconds+15)%20)/20
- const facing=Math.max(0,cos(phase))
- const flash=facing**80
- const pulse=(.5+.5*cos(seconds*PI))**4*(1-flash)
- g.save();g.translate(x,-111);g.globalCompositeOperation='source-over'
- g.globalAlpha=.16+.84*pulse
- g.fillStyle='#ff160b';g.beginPath();g.arc(0,0,3.6,0,2*PI);g.fill()
- glow(0,0,20,'rgba(255,20,4,.9)')
+ const g=brush,phase=(seconds-5)*PI/10,f=Math.max(0,cos(phase))
+ const flash=f**110,pulse=(.5+.5*cos(seconds*PI))**5*(1-flash)
+ g.save();g.translate(x,-111)
+ g.globalAlpha=.91*pulse;g.fillStyle='#ff2810';g.beginPath();g.arc(0,0,2.2,0,2*PI);g.fill()
+ glow(0,0,10,'rgba(255,38,9,.76)')
  g.globalCompositeOperation='screen'
- g.globalAlpha=facing**3
- const reach=465*sin(phase),depth=40*facing
- const beam=g.createLinearGradient(0,0,reach,depth||1)
- beam.addColorStop(0,'#fff9ccdb');beam.addColorStop(.45,'#ffe99765');beam.addColorStop(1,'#fff7bd00')
- g.fillStyle=beam
- g.beginPath();g.moveTo(0,-2);g.lineTo(reach,depth-28);g.lineTo(reach,depth+28);g.lineTo(0,2);g.fill()
- g.globalAlpha=flash
- glow(0,0,76,'#ffeab7aa');glow(0,0,17,'#fff');glow(0,0,7,'#fff')
+ // Integrate overlapping slices of light through the mist.
+ if(f>.05){
+  const dx=510*sin(phase),dy=12*f
+  for(let i=1;i<=90;i++){
+   const u=i/90,r=2+u*25
+   g.globalAlpha=.34*f**2*(1-u)**1.55/(1+u*3)
+   glow(dx*u,dy*u,r,'#fff2cc')
+  }
+  g.globalAlpha=.35*f**4+.65*flash
+  glow(0,0,7,'#fff');glow(0,0,15,'#fffad8')
+  g.globalAlpha=flash;glow(0,0,57,'#ffebbc99')
+  g.scale(1,.09);glow(0,0,62,'#fffbdc99')
+ }
  g.restore()
+}
+const breakers=[]
+function breakWave(strength){
+ const side=rand()<.5?-1:1
+ const foam=[]
+ for(let i=0;i<560;i++){
+  const u=rand()*2-1
+  foam.push([u,rand(),rand(),rand(),rand()])
+ }
+ breakers.push({age:0,side,strength,foam})
+}
+function foredeck(dt){
+ const g=brush
+ for(let n=breakers.length-1;n>=0;n--){
+  const w=breakers[n],s=w.age+=dt
+  if(s>1.12){breakers.splice(n,1);continue}
+  const a=Math.min(1,s*8)*(1-s/1.12)**.8
+  const center=600+w.side*(78-154*s)
+  const crest=u=>269+s*s*265-s*w.strength*(352+51*sin(u*6+w.side)+20*sin(u*18)-105*u*u)
+  const span=77+122*s
+  const seaWash=g.createLinearGradient(0,crest(0)-15,0,283)
+  seaWash.addColorStop(0,'#e4f3ef');seaWash.addColorStop(.56,'#84b1b6');seaWash.addColorStop(1,'#41697a65')
+  g.globalAlpha=a*.77;g.fillStyle=seaWash;g.beginPath();g.moveTo(center-span,286)
+  for(let i=-50;i<=50;i++)g.lineTo(center+i*span/50,crest(i/50)+10*sin(i*3.33+s*11))
+  g.lineTo(center+span,286);g.fill()
+  g.fillStyle='#ecfaf8'
+  g.beginPath()
+  for(const [u,v,j,k,h] of w.foam){
+   const x=center+span*u+(v-.5)*s*88,y=crest(u)+j*32-k**5*145*s
+   const r=.5+h**4*4*(1-k)
+   g.moveTo(x+r,y);g.ellipse(x,y,r,r*(1+k),0,0,2*PI)
+  }
+  g.globalAlpha=a*.91;g.fill()
+  // The lip collapses into streaks travelling aft across the foredeck.
+  const run=(s-.19)/.88
+  if(run>0&&run<1){
+   g.globalAlpha=Math.sin(run*PI)*.66
+   g.beginPath()
+   for(const [u,v,j,k,h] of w.foam){
+    const x=600+u*(73+86*run)+w.side*(28-65*run)
+    const y=221+run*69+15*u*u+v*24-28*k
+    if(y>278)continue
+    g.moveTo(x+6,y);g.ellipse(x,y,1+h*6,.45+j*1.5,-w.side*.14,0,2*PI)
+   }
+   g.fill()
+  }
+ }
+ g.globalAlpha=1
 }
 function frame(stamp){
  if(!running)return
@@ -279,14 +401,15 @@ function frame(stamp){
  const collision=height(0,travel+10)-wave
  if(collision>1.16&&impact<=1.16){
   kick=.6+power*.6
-  if(!gentle){burst(sin(t*4)>0?1:-1,kick);if(kick>.95)burst(sin(t*4)>0?-1:1,kick*.77)}
+  if(!gentle){breakWave(kick);burst(sin(t*4)>0?1:-1,kick);if(kick>.95)burst(sin(t*4)>0?-1:1,kick*.77)}
   splash(kick)
  }
  impact=collision;kick*=Math.exp(-dt*3.8)
  const amount=gentle ? .12 : .84+.25*power
  const roll=amount*(.042*(height(3,travel)-height(-3,travel))+.019*sin(t*1.45)+.008*sin(2.63*t))
  const pitch=amount*(12*(bow-aft)+6*sin(t*1.24)+kick*7*sin(t*21))
- const yaw=amount*(10*sin(t*.56)+6*sin(t*1.19)+(a-b)*21)
+ steer(dt)
+ const yaw=-course*(gentle?18:51)+amount*(10*sin(t*.56)+6*sin(t*1.19)+(a-b)*21)
  instruments(dt,yaw,roll,a,b,amount)
  const cloudCover=mist.data[(180*256+(Math.floor((353-t*13)*256/510)&255))*4+3]/255
  const light=Math.max(.15,.71+.22*sin(.35*t)+.07*sin(.81*t+1)-.42*cloudCover)
@@ -296,15 +419,7 @@ function frame(stamp){
  const coast=16*sin(t*.049)+12*sin(travel*.001)
  g.drawImage(sky,-720+coast,-315,1440,400)
  const sun=-367+coast
- g.save()
- g.beginPath();g.moveTo(-720,-400);g.lineTo(720,-400);g.lineTo(720,-168)
- g.lineTo(411+coast,-100);g.lineTo(404+coast,-123);g.lineTo(380+coast,-120)
- g.lineTo(378+coast,-95);g.lineTo(282+coast,-48);g.lineTo(-80,-4);g.lineTo(-720,-4);g.clip()
- g.globalAlpha=.54
- for(let i=-1;i<4;i++)g.drawImage(cloud,i*510-(t*13)%510-720,-314,511,300)
- g.globalAlpha=.38
- for(let i=-1;i<5;i++)g.drawImage(cloud,i*370-(t*22)%370-720,-275,371,207)
- g.globalAlpha=1;g.restore()
+ clouds(g)
  if(drawSea)drawSea(t,travel,3.25+swell*.74,light)
  else fallback(t,travel,3.25+swell*.74,light)
  beacon(406+coast,(stamp-signalStart)/1000)
@@ -318,10 +433,13 @@ function frame(stamp){
  }
  g.restore()
  
- if(!gentle)spray(dt);else jets.length=beads.length=0
+
  g.globalAlpha=.13;g.fillStyle='#ffe5be'
  g.drawImage(salt,0,0)
  g.globalAlpha=1;g.globalCompositeOperation='destination-out';g.lineWidth=5.8;g.lineCap='round';g.stroke(rails)
+ g.restore()
+ g.save();g.clip(panes);g.clip(new Path2D('M0 125H1200V300H0Z'))
+ if(!gentle){foredeck(dt);spray(dt)}else jets.length=beads.length=breakers.length=0
  g.restore()
  const wash=$('#wash')
  wash.style.opacity=light*.46
@@ -374,14 +492,14 @@ function tune(){
  $('#diesel').textContent=running?'Throttles':'Engines'
 }
 function stop(){
- panel.style.opacity=0;running=false;cancelAnimationFrame(raf);glass.style.opacity=0;$('#wash').style.opacity=0
+ controls(false);breakers.length=0;panel.style.opacity=0;running=false;cancelAnimationFrame(raf);glass.style.opacity=0;$('#wash').style.opacity=0
  jets.length=beads.length=0
  if(audio){const old=audio;master.gain.setTargetAtTime(0,old.currentTime,.05);audio=null;setTimeout(()=>old.close(),320)}
  tune()
 }
 function toggle(){
  if(running)return stop()
- panel.style.opacity=1;signalStart=performance.now();running=true;speed=0;last=performance.now();glass.style.opacity=1
+ controls(true);panel.style.opacity=1;signalStart=performance.now();running=true;speed=0;last=performance.now();glass.style.opacity=1
  if($('#motors').open)$('#motors').close()
  tune();raf=requestAnimationFrame(frame)
  try{sound()}catch(e){if(audio)audio.close();audio=null}

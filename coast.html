@@ -17,7 +17,7 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 @media(max-height:600px) and (orientation:landscape){
  main{width:min(100%,177svh);position:relative}main>header{display:none}footer{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#091015dd);padding:5px}#place{display:none}footer nav{width:100%;justify-content:center}footer button{font-size:10px;padding:7px 5px;flex:0 1 auto}}
 @media(min-height:601px){footer{position:sticky;bottom:0;background:#0d171a}}
-</style><link rel="stylesheet" href="service.css?v=3">
+#wheel.steering:hover{outline:none;background:none;box-shadow:none}#wheel.steering span{top:78%}#wheel.steering:active span{opacity:0}</style><link rel="stylesheet" href="service.css?v=3">
 <main><header><div><small>1985 – 1991　 /　 The Coast Guard Years</small><h1>Columbia River Bar · Ilwaco, Washington</h1></div><button data-open="about">44′ MLB　 /　 Notes</button></header>
 <figure><img src="coast-helm.webp" alt="View from behind the wheel of a 44-foot motor lifeboat. Breakers roll past a wooded headland beyond the windshield.">
 <canvas id="glass" width="1680" height="420" aria-hidden="true"></canvas><div id="wash"></div><button class="hot" data-open="chart" style="left:1%;bottom:0;width:28%;height:18%"><span>Open chart</span></button>
@@ -25,7 +25,7 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 <button class="hot" data-open="radio" style="left:1%;top:48%;width:16%;height:24%"><span>Station log</span></button>
 <button class="hot" data-open="motors" style="left:84%;top:49%;width:15%;height:48%"><span>Twin diesels</span></button>
 <button class="hot" data-open="motors" style="left:64%;top:50%;width:20%;height:18%"><span>Engine gauges</span></button>
-<button class="hot" id="wheel" style="left:40%;top:62%;width:21%;height:37%;border-radius:50%"><span>Open selected stop</span></button>
+<button class="hot" id="wheel" style="left:35%;top:53%;width:31%;height:47%;border-radius:50%"><span>Open selected stop</span></button>
 </figure>
 <footer><div id="place" aria-live="polite"></div><nav><button id="ride">Start engines</button><button id="chartBtn" data-open="chart">Open chart</button><button id="scan">Radar ›</button><button data-open="radio">Radio log</button><button id="diesel" data-open="motors">Engines</button></nav></footer></main>
 <dialog id="chart" aria-label="Coast Guard service chart">
@@ -96,7 +96,7 @@ function center(){
 function select(i){
  current=(i+stops.length)%stops.length
  const [name,x,y,kind,story]=stops[current]
- q('#place').innerHTML='<small>Archive contact　0'+(current+1)+' / 08</small>'+name+' · '+kind.split(' · ').pop()
+ q('#place').innerHTML='<small>Archive contact　'+String(current+1).padStart(2,'0')+' / '+stops.length+'</small>'+name+' · '+kind.split(' · ').pop()
  q('#name').textContent=name;q('#kind').textContent=kind;q('#story').textContent=story
  q('#storyArt').classList.toggle('crest',current>=8)
  q('#storyArt').style.setProperty('--pos',tile(current))
@@ -125,4 +125,4 @@ q('#prev').onclick=()=>select(current-1)
 select(1)
 if(location.hash==='#chart')openChart()
 window.addEventListener('hashchange',()=>{if(location.hash==='#chart')openChart()})
-</script><script src="crossing.js?v=signal1"></script></html>
+</script><script src="crossing.js?v=helm2"></script></html>
