@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Road Atlas · The Academic Years</title>
+<title>Coast to Coast · The Academic Years</title>
 <script src="fieldbook.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#252621;color:#242520;font-family:Arial,sans-serif}
-main{margin:auto;width:min(100%,178dvh);background:#faf6e9;container-type:inline-size}
+main{margin:auto;width:min(100%,151dvh);background:#faf6e9;container-type:inline-size}
 body{min-height:100dvh;display:grid;align-content:center}
 header,footer{background:#191c19;color:white;display:flex;align-items:center;padding:0 2cqw;gap:1.4cqw}
 header{height:7cqw;border-bottom:.4cqw solid #cfb579}
@@ -58,27 +58,44 @@ nav{border-color:#bc8237;background:linear-gradient(100deg,#e8d4ac,transparent 5
 h2{color:#10454b}
 @media(min-width:851px){nav a{padding-block:0;font-size:1.05cqw}nav b{width:1.38cqw}nav{padding-block:.45cqw}h3{padding-top:.18cqw}}
 @media(max-width:850px){h1{font-size:5vw}header svg{width:9vw;height:10vw}header span{display:none}.pin{width:max(3.35cqw,17px);font-size:max(1.75cqw,10px);border-width:1px}.controls{bottom:4px;left:4px}.controls button{width:28px;height:28px}footer span{max-width:68%}}
+@font-face{font-family:Lobster;src:url(campus-art/Lobster.ttf) format('truetype');font-display:swap}
+figure{background:#f6e9c9 url(campus-art/postcard.webp) center top/100% 85% no-repeat;aspect-ratio:1.30}
+.land{aspect-ratio:1.30}
+header svg{display:none}
+h1{font:3.7cqw Lobster,Georgia;letter-spacing:0}
+header span{font-size:1cqw}
+.pin.history{width:10cqw;height:10cqw;border:0;box-shadow:none;border-radius:50%;background:none;color:#932c21}
+.history i{position:absolute;inset:0;border-radius:50%;background:url(campus-art/places.webp) var(--tile)/300% 300%;border:.3cqw solid #fff2c9;box-shadow:0 .18cqw .25cqw #26120498,0 0 0 .12cqw #713d23}
+.history em{position:absolute;top:-4%;left:-7%;font:bold 1.4cqw Arial;color:#fff8df;background:#a42e20;border:.2cqw solid #fff3ce;border-radius:50%;display:grid;place-items:center;width:2.65cqw;aspect-ratio:1}
+.history strong,.script{font:2.65cqw/1 Lobster,Georgia;position:absolute;white-space:nowrap;top:84%;transform:rotate(-5deg);text-shadow:0 .16cqw #fff1cc,0 .3cqw #351b0f77;-webkit-text-stroke:.48cqw #fff2cf;paint-order:stroke fill}
+.history:nth-of-type(even) strong{color:#074c53}
+.history.active{z-index:5;scale:1.09;transform-origin:0 0}
+.history.active i{outline:.45cqw solid #ffca53}
+.script{font-size:3.1cqw;left:5%;top:3.7%;color:#99311c}
+.strip{position:absolute;top:85%;bottom:0;left:0;right:0;background:#f9edcc;border-top:.35cqw double #965733}
+.strip span{position:absolute;top:8%;font:2.15cqw Lobster,Georgia;transform:translateX(-50%);white-space:nowrap}
+.controls{left:auto;right:1%;bottom:16%}
+@media(max-width:850px){h1{font-size:6vw}.controls button{width:25px;height:25px}.pin:not(.history){width:4.45cqw;font-size:2.6cqw}.history em{font-size:2.2cqw;width:3.6cqw}.history strong{font-size:3cqw}.strip span{font-size:2.85cqw}}
 </style>
 <main>
-<header><svg viewBox="0 0 90 96" aria-hidden="true"><path fill="#fff4d7" stroke="#daa14e" stroke-width="3" d="M5 11L23 4Q45 16 67 4L85 11 81 54Q80 76 45 91Q10 76 9 54Z"/><path fill="#ae3825" d="M9 14L23 8Q45 19 67 8L81 14 79 37H11Z"/><g text-anchor="middle" font-family="Arial" font-weight="bold"><text x="45" y="31" fill="white" font-size="15">SINCE</text><text x="45" y="71" fill="#15454b" font-size="42">’88</text></g></svg><h1>The Academic Years</h1><span>Road Atlas</span><a href="index.html">← Jetson 3030</a></header>
+<header><svg viewBox="0 0 90 96" aria-hidden="true"><path fill="#fff4d7" stroke="#daa14e" stroke-width="3" d="M5 11L23 4Q45 16 67 4L85 11 81 54Q80 76 45 91Q10 76 9 54Z"/><path fill="#ae3825" d="M9 14L23 8Q45 19 67 8L81 14 79 37H11Z"/><g text-anchor="middle" font-family="Arial" font-weight="bold"><text x="45" y="31" fill="white" font-size="15">SINCE</text><text x="45" y="71" fill="#15454b" font-size="42">’88</text></g></svg><h1>The Academic Years</h1><span>Coast to Coast</span><a href="index.html">← Jetson 3030</a></header>
 <section>
-<div class="land"><div id="viewport"><figure aria-label="Road map from Colorado to Indiana with eight campuses and three roadside collections"><svg viewBox="0 0 720 480" aria-hidden="true">
-<defs><path id="trail" d="M55 83Q97 81 112 109T155 130Q170 164 185 178Q157 211 63 208Q122 245 200 198C323 123 398 232 516 125Q543 100 595 99T662 88Q693 141 667 184Q642 226 555 255"/></defs>
-<g fill="none" stroke-linecap="round"><use href="#trail" stroke="#ffedbf" stroke-width="6"/><use href="#trail" stroke="#b63522" stroke-width="3"/></g><g transform="translate(55 59)"><rect x="-30.985" y="-11" width="61.97" height="19" rx="3" fill="#153f43" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="11" fill="#fff7d8">BOULDER</text></g><g transform="translate(198 109)"><rect x="-37.695" y="-11" width="75.39" height="19" rx="3" fill="#153f43" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="11" fill="#fff7d8">CU DENVER</text></g><g transform="translate(233 177)"><rect x="-24.275" y="-11" width="48.55" height="19" rx="3" fill="#153f43" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="11" fill="#fff7d8">LOWRY</text></g><g transform="translate(66 235)"><rect x="-37.695" y="-11" width="75.39" height="19" rx="3" fill="#153f43" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="11" fill="#fff7d8">RED ROCKS</text></g><g transform="translate(567 75)"><rect x="-34.34" y="-11" width="68.68" height="19" rx="3" fill="#153f43" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="11" fill="#fff7d8">PARKLAND</text></g><g transform="translate(664 57)"><rect x="-34.34" y="-11" width="68.68" height="19" rx="3" fill="#153f43" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="11" fill="#fff7d8">UIUC</text></g><g transform="translate(638 157)"><rect x="-47.76" y="-11" width="95.52" height="19" rx="3" fill="#153f43" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="11" fill="#fff7d8">FT. HARRISON</text></g><g transform="translate(556 231)"><rect x="-41.05" y="-11" width="82.1" height="19" rx="3" fill="#153f43" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="11" fill="#fff7d8">CARBONDALE</text></g><g transform="translate(113 272)"><rect x="-63.01" y="-11" width="126.02" height="19" rx="3" fill="#135456" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="13" fill="#fff7d8">STUDIOS & LABS</text></g><g transform="translate(358 277)"><rect x="-51.115" y="-11" width="102.23" height="19" rx="3" fill="#294c7a" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="13" fill="#fff7d8">PHOTOGRAPHY</text></g><g transform="translate(617 278)"><rect x="-55.08" y="-11" width="110.16" height="19" rx="3" fill="#70426a" stroke="#fff2c9" stroke-width="1.3"/><text y="2.5" text-anchor="middle" font-family="Arial" font-weight="bold" letter-spacing=".5" font-size="13" fill="#fff7d8">DISC ARCHIVE</text></g><g font-family="Georgia" font-size="13" font-weight="bold" text-anchor="middle" fill="#653b24" stroke="#ffebba" stroke-width="3" paint-order="stroke" letter-spacing="3"><text x="143" y="43">COLORADO</text><text x="398" y="105">THE GREAT PLAINS</text><text x="578" y="134">ILLINOIS</text><text x="656" y="217">INDIANA</text></g></svg></figure></div>
+<div class="land"><div id="viewport"><figure aria-label="Postcard of the contiguous United States with nine campus and training destinations"><svg viewBox="0 0 570 380" style="height:85%" preserveAspectRatio="none" aria-hidden="true"><path d="M124 92L186 146" stroke="#fff0c0" stroke-width="3.5"/><path d="M124 92L186 146" stroke="#9b301b" stroke-width="1.6"/><circle cx="186" cy="146" r="3" fill="#9b301b" stroke="#ffefba"/><path d="M212 84L190 152" stroke="#fff0c0" stroke-width="3.5"/><path d="M212 84L190 152" stroke="#9b301b" stroke-width="1.6"/><circle cx="190" cy="152" r="3" fill="#9b301b" stroke="#ffefba"/><path d="M261 204L197 155" stroke="#fff0c0" stroke-width="3.5"/><path d="M261 204L197 155" stroke="#9b301b" stroke-width="1.6"/><circle cx="197" cy="155" r="3" fill="#9b301b" stroke="#ffefba"/><path d="M112 209L181 154" stroke="#fff0c0" stroke-width="3.5"/><path d="M112 209L181 154" stroke="#9b301b" stroke-width="1.6"/><circle cx="181" cy="154" r="3" fill="#9b301b" stroke="#ffefba"/><path d="M292 81L379 159" stroke="#fff0c0" stroke-width="3.5"/><path d="M292 81L379 159" stroke="#9b301b" stroke-width="1.6"/><circle cx="379" cy="159" r="3" fill="#9b301b" stroke="#ffefba"/><path d="M373 48L385 159" stroke="#fff0c0" stroke-width="3.5"/><path d="M373 48L385 159" stroke="#9b301b" stroke-width="1.6"/><circle cx="385" cy="159" r="3" fill="#9b301b" stroke="#ffefba"/><path d="M348 237L376 184" stroke="#fff0c0" stroke-width="3.5"/><path d="M348 237L376 184" stroke="#9b301b" stroke-width="1.6"/><circle cx="376" cy="184" r="3" fill="#9b301b" stroke="#ffefba"/><path d="M443 94L407 159" stroke="#fff0c0" stroke-width="3.5"/><path d="M443 94L407 159" stroke="#9b301b" stroke-width="1.6"/><circle cx="407" cy="159" r="3" fill="#9b301b" stroke="#ffefba"/><path d="M518 199L502 157" stroke="#fff0c0" stroke-width="3.5"/><path d="M518 199L502 157" stroke="#9b301b" stroke-width="1.6"/><circle cx="502" cy="157" r="3" fill="#9b301b" stroke="#ffefba"/></svg><div class="script" style="left:23%;top:3%">Greetings from America!</div><div class="strip"><span style="left:26%;color:#135456">Studios &amp; Labs</span><span style="left:64%;color:#294c7a">Photography</span><span style="left:88%;color:#70426a">Disc Archive</span></div></figure></div>
 <div class="controls"><button aria-label="Zoom out">−</button><button aria-label="Zoom in">+</button><button aria-label="Fit map">⤢</button></div><output id="label" hidden></output></div>
 <nav aria-label="Campus directory"><h2>Visitor Directory <a href="campuses.html">Campus index ↗</a></h2></nav>
 </section>
-<footer><span>1988 – Present　 ·　 Illustrated itinerary, not to scale</span><a href="The-Night-Lab.html#notes">Field notes · 1991–2000 →</a></footer>
+<footer><span>Illustrated U.S. postcard　 ·　 Locations approximate</span><a href="The-Night-Lab.html#notes">Field notes · 1991–2000 →</a></footer>
 </main>
 <script>
 window.folioStamp('map')
 const data=[
-['Academic history','#a42e20','campuses.html',['harrison','Fort Benjamin Harrison · 1988'],['lowry','Lowry AFB · c. 1989'],['parkland','Parkland College · 1991–93'],['denver','CU Denver · 1993–97 & 2000–06'],['siu','SIU Carbondale · 1997–2000'],['redrocks','Red Rocks · 2001–03'],['ceps','CU Boulder · 2006–2011'],['illinois','University of Illinois · 2011–present']],
+['Academic history','#a42e20','campuses.html',['capemay','Cape May · Coast Guard boot camp'],['harrison','Fort Benjamin Harrison · 1988'],['lowry','Lowry AFB · c. 1989'],['parkland','Parkland College · 1991–93'],['denver','CU Denver · 1993–97 & 2000–06'],['siu','SIU Carbondale · 1997–2000'],['redrocks','Red Rocks · 2001–03'],['ceps','CU Boulder · 2006–2011'],['illinois','University of Illinois · 2011–present']],
 ['Studios & labs','#135456','The-Night-Lab.html',['lab','The Night Lab'],['typewall','Type Room'],['hopper','Card Reader'],['suite87','Tape Edit Suite'],['darkroom','Darkroom'],['portrait','Portrait Gallery'],['critique','Critique Room','photography.html'],['student','Student Gallery · BFA','student.html'],['church','Student Work','church.html'],['maclab','North Classroom · Mac Lab','maclab.html']],
 ['Photography','#294c7a','photography.html',['parlor','Denver Photo Gallery'],['hall','Gallery Hall'],['eighties','1980s Gallery'],['nineties','1990s Gallery']],
 ['Disc archive','#70426a','disc-shelf.html',['','DVD & CD-ROM Menu'],['designDisc','Elements of Design · Thesis'],['vpdisc','Video Professor · Photoshop'],['nreldisc','NREL · Renewable Energy']]]
-const points=[[82.6389, 20.625], [21.5278, 27.0833], [77.0833, 53.125], [3.4722, 62.0833], [9.5833, 62.0833], [15.6944, 62.0833], [21.8056, 62.0833], [27.9167, 62.0833], [3.4722, 71.0417], [9.5833, 71.0417], [40.1389, 73.5417], [46.5278, 73.5417], [52.9167, 73.5417], [59.3056, 73.5417], [76.1111, 73.5417], [82.5, 73.5417], [88.8889, 73.5417], [95.2778, 73.5417], [7.6389, 17.2917], [8.75, 43.3333], [91.9444, 18.3333], [25.6944, 37.0833], [15.6944, 71.0417], [21.8056, 71.0417], [27.9167, 71.0417], [92.6389, 38.3333]]
-const stopNumbers=[26,22,1,2,3,20,19,21,4,5,6,7,8,9,10,23,24,25,11,12,13,14,15,16,17,18]
+const landmarks={"19": ["CU Boulder", "0% 0%"], "2": ["CU Denver", "50% 0%"], "22": ["Lowry AFB", "100% 0%"], "20": ["Red Rocks", "0% 50%"], "1": ["Parkland", "50% 50%"], "21": ["Illinois", "100% 50%"], "3": ["SIU Carbondale", "0% 100%"], "26": ["Fort Harrison", "50% 100%"], "27": ["Cape May", "100% 100%"]}
+const points=[[51.228, 18.118], [37.193, 18.789], [61.053, 53.013], [3.5, 95], [8.5, 95], [13.5, 95], [18.5, 95], [23.5, 95], [28.5, 95], [33.5, 95], [56.5, 95], [61.5, 95], [66.5, 95], [71.5, 95], [80.5, 95], [85.5, 95], [90.5, 95], [95.5, 95], [21.754, 20.579], [19.649, 46.75], [65.439, 10.737], [45.789, 45.632], [38.5, 95], [43.5, 95], [48.5, 95], [77.719, 21.026], [90.877, 44.513]]
+const stopNumbers=[27,26,22,1,2,3,20,19,21,4,5,6,7,8,9,10,23,24,25,11,12,13,14,15,16,17,18]
 const nav=document.querySelector('nav'),fig=document.querySelector('figure'),label=document.querySelector('output'),view=document.querySelector('#viewport')
 const previewOrder=[1,2,3,0,4,5,6,7,8,13,9,10,11,12,14,15,16,17,18]
 let n=0,current,armed
@@ -101,7 +118,12 @@ for(const [heading,color,url,...stops] of data){
  link.href=pin.href=target+(id?'#'+id:'')
  const number=document.createElement('b');number.textContent=pin.textContent=stop
  link.append(number,name);nav.append(link)
- pin.className=url==='campuses.html'?'pin history':'pin';pin.style.left=x+'%';pin.style.top=y+'%';pin.setAttribute('aria-label',stop+' '+name);fig.append(pin)
+ pin.className=url==='campuses.html'?'pin history':'pin';pin.style.left=x+'%';pin.style.top=y+'%';pin.setAttribute('aria-label',stop+' '+name);if(landmarks[stop]){
+  const [place,tile]=landmarks[stop]
+  pin.style.setProperty('--tile',tile)
+  pin.innerHTML='<i></i><em>'+stop+'</em><strong>'+place+'</strong>'
+ }
+ fig.append(pin)
  const items=[link,pin],index=previewOrder[stop-1]??0,hasThumb=url==='campuses.html'||stop>22
  for(const a of items){
   a.style.setProperty('--c',color)

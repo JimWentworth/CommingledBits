@@ -30,6 +30,7 @@ figure button:hover{background:#365648}
 <footer><a href="https://wentworth.web.illinois.edu/wentworth2019.html">Jim Wentworth’s teaching portfolio ↗</a><a href="campus.html">Campus guide →</a></footer>
 <script>
 const schools=[
+['capemay','Training Center Cape May','Coast Guard boot camp','capemay','Cape May, New Jersey · Recruit training','Jim began his Coast Guard years at boot camp in Cape May, on the southern tip of New Jersey. His service took him from recruit training on the Atlantic coast to public affairs school in Indiana and photojournalism training in Colorado.',[],[['Next stop · Fort Benjamin Harrison','#harrison']]],
 ['harrison','Fort Benjamin Harrison','1988','harrison','Lawrence, Indiana · Defense Information School','In 1988, Jim trained as a U.S. Coast Guard Public Affairs Specialist at the Defense Information School at Fort Benjamin Harrison. The school brought members of different military services together to learn the craft of telling a story for the public. Jim’s next stop was Lowry Air Force Base in Denver for photojournalism training.',[],[['Next stop · Lowry Air Force Base','#lowry'],['Fort history · Encyclopedia of Indianapolis ↗','https://indyencyclopedia.org/fort-benjamin-harrison/']]],
 ['lowry','Lowry Air Force Base','Circa 1989','lowry','Denver · U.S. Coast Guard photojournalism','While serving in the U.S. Coast Guard, Jim traveled to Lowry Air Force Base in Denver for photojournalism training. He dates the training to about 1989. The illustration follows a March 1987 U.S. Air Force aerial photograph. Compare the diagonal line of hangars and the open airfield in both views.',[],[['U.S. Air Force photograph · Source and credit ↗','https://commons.wikimedia.org/wiki/File:Lowry_Air_Force_Base-March-1987.jpg'],['1980s photography gallery','photography.html#eighties']]],
 ['parkland','Parkland College','1991–1993','parkland','Graphic design in Champaign','Jim earned his associate degree in graphic design at Parkland. The map follows the connecting corridors between the college’s many wings.',[],[['Field notes','The-Night-Lab.html#parkland'],['Type Room','The-Night-Lab.html#typewall']]],
@@ -44,13 +45,13 @@ function render(){
  const item=schools.find(s=>s[0]===location.hash.slice(1))
  if(!item){
  document.title='Campus Index · The Academic Years'
- main.innerHTML='<small>1988 – Present</small><h1>Campus Index</h1><nav>'+schools.map(([id,name,years,file,role])=>`<a href="#${id}"><img src="park-thumbs/${id}-map.webp" alt=""><small>${years}</small><h2>${name}</h2>${role}</a>`).join('')+'</nav>'
+ main.innerHTML='<small>Coast Guard training – Present</small><h1>Campus Index</h1><nav>'+schools.map(([id,name,years,file,role])=>`<a href="#${id}"><img src="park-thumbs/${id}-map.webp" alt=""><small>${years}</small><h2>${name}</h2>${role}</a>`).join('')+'</nav>'
  }else{
  const [id,name,years,file,role,story,courses,links]=item
  window.folioStamp(id)
  document.title=name+' · The Academic Years'
- const src='campus-art/'+file+(id==='harrison'?'.webp':'.png')
- main.innerHTML=`<article><figure><a href="${src}"><img src="${src}" alt="Open full-size illustrated map of ${name}"></a><figcaption>Open the illustration for a closer look. ${id==='harrison'?'An artist’s impression of the fort in 1988.':id==='redrocks'?'The layout follows the college’s Lakewood overview. Buildings may differ from those in 2001–03.':''}</figcaption></figure><aside><small>${years}</small><h1>${name}</h1><h2>${role}</h2><p>${story}</p>${courses.length?'<ul>'+courses.map(c=>'<li>'+c+'</li>').join('')+'</ul>':''}${links.map(([text,url])=>'<a href="'+url+'">'+text+'</a>').join('')}<a href="campuses.html">All eight affiliations →</a></aside></article>`
+ const src='campus-art/'+file+(['harrison','capemay'].includes(id)?'.webp':'.png')
+ main.innerHTML=`<article><figure><a href="${src}"><img src="${src}" alt="Open full-size illustrated map of ${name}"></a><figcaption>Open the illustration for a closer look. ${id==='capemay'?'An artist’s impression of the training center.':id==='harrison'?'An artist’s impression of the fort in 1988.':id==='redrocks'?'The layout follows the college’s Lakewood overview. Buildings may differ from those in 2001–03.':''}</figcaption></figure><aside><small>${years}</small><h1>${name}</h1><h2>${role}</h2><p>${story}</p>${courses.length?'<ul>'+courses.map(c=>'<li>'+c+'</li>').join('')+'</ul>':''}${links.map(([text,url])=>'<a href="'+url+'">'+text+'</a>').join('')}<a href="campuses.html">All nine affiliations →</a></aside></article>`
  if(id==='lowry'){
   const figure=main.querySelector('figure'),photo=figure.querySelector('img'),button=document.createElement('button')
   const toggle=original=>{
