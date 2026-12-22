@@ -8,7 +8,7 @@ figure{margin:0;position:relative}figure img{display:block;width:100%}.hot{posit
 #scope:after{background:radial-gradient(circle at 72% 26%,#caff80 0 2%,transparent 3%),radial-gradient(circle at 26% 65%,#6be970 0 1.4%,transparent 2%),radial-gradient(circle,#baffad 0 2%,transparent 3%)}
 @keyframes sweep{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#scope:before{animation:none}}
 #place{font-size:19px}#place small{display:block}dialog{width:min(1140px,96vw);border:1px solid #d4ac65;padding:0;background:#f4ebd1;color:#162f34;max-height:94svh}dialog::backdrop{background:#030b10cf}dialog header{background:#13282d;color:#fff2ca}dialog h2{font-weight:400;font-size:23px}.sheet{display:grid;grid-template-columns:3fr 1.15fr}.map{position:relative;align-self:center;background:url(coast-chart.svg) center/cover;aspect-ratio:950/650;container-type:inline-size}.mark{position:absolute;padding:0;background:none;border:0;transform:translate(-50%,-50%);width:3cqw;height:3cqw;min-width:13px;min-height:13px;border-radius:50%;border:2px solid #fff5cd;background:#174956;box-shadow:0 0 0 1px #0b323d}.mark strong{position:absolute;white-space:nowrap;background:#fff6dc;color:#173838;padding:.2em .4em;left:120%;top:50%;transform:translateY(-50%);font:700 1.75cqw monospace;letter-spacing:.01em}.mark.w strong{left:auto;right:120%}.mark[aria-pressed=true],.mark:hover,.mark:focus-visible{background:#ba4429}.mark[aria-pressed=true] strong{background:#ac3926;color:white}
-article{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:16px}article small{color:#9c412b}article h2{font-size:29px}article button{align-self:start}.meta{font-size:10px;letter-spacing:.04em}.panel{width:min(520px,95vw)}.panel article{padding:24px}.panel label{display:grid;grid-template-columns:1fr auto;gap:8px}input{width:100%;grid-column:1/-1;accent-color:#a83920}.station{display:block;width:100%;text-align:left}.station b{color:#efbb75}.station:hover b{color:inherit}#log{gap:8px}footer nav{gap:5px}footer button{padding:9px}#chartBtn{background:#ead49f;color:#1e302e}
+article{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:16px}article small{color:#9c412b}article h2{font-size:29px}article button{align-self:start}.meta{font-size:10px;letter-spacing:.04em}.panel{width:min(520px,95vw)}.panel article{padding:24px}.panel label{display:grid;grid-template-columns:1fr auto;gap:8px}input{width:100%;grid-column:1/-1;accent-color:#a83920}.station{display:block;width:100%;text-align:left}.station b{color:#efbb75}.station:hover b{color:inherit}#log{gap:8px}footer nav{gap:5px}footer button{padding:9px}
 @media(max-width:800px){.sheet{grid-template-columns:1fr}article{padding:16px;gap:10px}.mark strong{font-size:2.18cqw}header,footer{padding:13px}nav{width:100%}footer button{flex:auto;font-size:11px}small{font-size:10px}.hot span{display:none}dialog h2{font-size:19px}}
 .mark:nth-child(3) strong{top:auto;bottom:180%;right:180%;transform:translateX(50%)}.mark:first-child strong{top:140%;right:10%;transform:none}.mark:nth-child(4) strong{left:50%;top:140%;transform:translateX(-50%)}.mark:nth-child(6) strong{top:auto;bottom:130%;left:50%;transform:translateX(-50%)}.map{overflow:hidden} 
 figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;opacity:0;pointer-events:none}#glass{height:44.444%;transition:opacity .7s}#wash{inset:0 -18%;width:136%;background:radial-gradient(ellipse at 17% 31%,#ffb14c88,transparent 62%),linear-gradient(114deg,transparent 20%,#ffc77570 33%,transparent 47%);mix-blend-mode:screen;transition:opacity .25s}
@@ -35,7 +35,7 @@ nav [aria-pressed=true]{background:#efb961;color:#172831}
 <button class="hot" id="levers" aria-label="Hold throttles to accelerate" disabled></button>
 <button class="hot" id="wheel" style="left:35%;top:53%;width:31%;height:47%;border-radius:50%"><span>Open selected stop</span></button>
 </figure>
-<footer><div id="place" aria-live="polite"></div><nav><button id="ride">Start engines</button><button id="chartBtn" data-open="chart">Open chart</button><button id="quiet">Mute</button></nav></footer></main>
+<footer><div id="place" aria-live="polite"></div><nav><button id="ride">Start engines</button><button id="quiet">Mute</button></nav></footer></main>
 <section hidden id="chart" aria-label="Coast Guard service chart">
 <header><img alt="" src="campus-art/uscg.webp"><div><small>Personal archive　 /　 CG–01</small><h2>The Coast Guard Years</h2></div><div class="tools"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="fit" aria-label="Fit chart">⤢</button></div><button data-close>← Helm</button></header>
 <div class="sheet">
@@ -118,7 +118,7 @@ function showPage(){
  home.hidden=active;chart.hidden=!active
  window.scrollTo(0,0)
  if(active){center();q('[data-close]').focus({preventScroll:true})}
- else q('#chartBtn').focus({preventScroll:true})
+ else q('figure [data-open=chart]').focus({preventScroll:true})
 }
 function openChart(){location.hash='chart'}
 q('[data-close]').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);showPage()}
@@ -126,10 +126,10 @@ chart.onkeydown=e=>{
  if(e.key==='Escape')q('[data-close]').click()
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(current+(e.key==='ArrowLeft'?-1:1))}
 }
-q('#wheel').onclick=q('#chartBtn').onclick=q('figure [data-open=chart]').onclick=openChart
+q('#wheel').onclick=q('figure [data-open=chart]').onclick=openChart
 q('#next').onclick=()=>select(current+1)
 q('#prev').onclick=()=>select(current-1)
 select(new URLSearchParams(location.search).get('station')==='northport'?5:1)
 if(location.hash==='#chart')showPage()
 window.addEventListener('hashchange',showPage)
-</script><script src="crossing.js?v=helm4"></script></html>
+</script><script src="crossing.js?v=helm5"></script></html>

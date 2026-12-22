@@ -209,18 +209,76 @@ function burst(side,strength){
   if(i<28)beads.push({x:x+side*rand()*130,y:270-rand()**.6*226,r:rand()*2+.45,life:1,v:rand()**4*65})
  }
 }
-function spray(dt){
+// A fan of spray crosses the foredeck. Its leading droplets stick to the
+// glass at the end of their flight and drain as the hull rolls.
+const haze=sheet(96,96),fog=haze.getContext('2d')
+const halo=fog.createRadialGradient(48,48,0,48,48,48)
+halo.addColorStop(0,'#eefaffaa');halo.addColorStop(.54,'#cee6ef4a');halo.addColorStop(1,'#b1dbe000')
+fog.fillStyle=halo;fog.fillRect(0,0,96,96)
+const drop=sheet(64,80),lens=drop.getContext('2d')
+const sheen=lens.createLinearGradient(0,4,12,76)
+for(const [at,color] of [[0,'#fff9e6ee'],[.13,'#273a4cc0'],[.42,'#34566644'],[.7,'#a8dae235'],[.9,'#fffde6cf'],[1,'#112b4180']])sheen.addColorStop(at,color)
+lens.fillStyle=sheen;lens.strokeStyle='#14354e77';lens.lineWidth=2.6
+lens.beginPath();lens.ellipse(32,40,28,36,0,0,2*PI);lens.fill();lens.stroke()
+lens.fillStyle='#fffdea';lens.beginPath();lens.ellipse(19,18,7,3,-.78,0,2*PI);lens.fill()
+const reflection=sheet(600,150),mirror=reflection.getContext('2d')
+function fan(load,side){
+ const offset=side*(35+rand()*55)
+ for(let i=0;i<280*load;i++){
+  const u=rand()*2-1,flight=.31+rand()*.24
+  const x=600+offset+u*110
+  const vx=u*(280+rand()*275)+side*45
+  const end=255-(.52+.48*rand())*(185+55*cos(5*u+t)-60*u*u)*load
+  jets.push({x,y:271,vx,vy:(end-271)/flight-270*flight,
+   r:.65+rand()**3*3.4,life:1,flight,age:-rand()*.12,mist:i%8===0})
+ }
+}
+function spray(dt,roll){
  const g=brush
  for(let i=jets.length-1;i>=0;i--){
-  const p=jets[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*540;p.life-=dt*1.15
+  const p=jets[i]
+  if(p.flight){
+   p.age+=dt
+   if(p.age<0)continue
+   if(p.age>=p.flight){
+    if(!p.mist&&beads.length<650)beads.push({x:p.x,y:p.y,r:p.r,life:1,v:p.r*p.r*6,hold:rand()*.55})
+    jets.splice(i,1);continue
+   }
+  }
+  p.x+=p.vx*dt;p.y+=p.vy*dt+270*dt*dt;p.vy+=dt*540;p.life-=dt*1.15
   if(p.life<=0){jets.splice(i,1);continue}
-  g.globalAlpha=p.life*.77;g.fillStyle='#f0f7fc';g.beginPath();g.ellipse(p.x,p.y,p.r*.55,p.r*.86,0,0,PI*2);g.fill()
+  if(p.mist){
+   const r=24+100*p.age
+   g.globalAlpha=.63*sin(PI*p.age/p.flight)
+   g.drawImage(haze,p.x-r,p.y-r,2*r,2*r)
+   continue
+  }
+  g.globalAlpha=p.life*.8;g.fillStyle='#f1fbff'
+  g.beginPath();g.ellipse(p.x,p.y,p.r*.51,p.r*.76+Math.min(3,Math.hypot(p.vx,p.vy)*.005),Math.atan2(-p.vx,p.vy),0,2*PI);g.fill()
  }
+ if(beads.length)mirror.drawImage(glass,0,0,600,150)
+ g.lineCap='round'
  for(let i=beads.length-1;i>=0;i--){
-  const b=beads[i];if(b.delay>0){b.delay-=dt;continue}b.life-=dt*.23;b.y+=dt*b.v*b.life;b.x-=dt*b.v*.09
-  if(b.life<=0){beads.splice(i,1);continue}
-  g.globalAlpha=b.life*.7;g.fillStyle='#23323888';g.beginPath();g.ellipse(b.x,b.y,b.r,b.r*1.4,0,0,PI*2);g.fill()
-  g.fillStyle='#fff4d6';g.fillRect(b.x-b.r*.66,b.y-b.r,b.r,b.r*.65)
+  const b=beads[i]
+  if(b.delay>0){b.delay-=dt;continue}
+  b.life-=dt*(.24+.05*cos(b.r*4))
+  if(b.life<=0||b.y>290){beads.splice(i,1);continue}
+  b.hold=(b.hold||0)-dt
+  const flow=b.hold>0?0:b.v*(.72+.28*sin(t*7+4*b.r))*Math.min(1,-b.hold*5)
+  b.y+=dt*flow;b.x+=dt*flow*(roll*1.3-.045+.08*sin(b.y*.09+b.r))
+  const r=b.r*(.55+.55*b.life),h=r*(1.2+flow*.005)
+  if(flow>30){
+   const len=flow*.31
+   g.globalAlpha=b.life*.28;g.strokeStyle='#ceeaf5';g.lineWidth=.65*r
+   g.beginPath();g.moveTo(b.x,b.y);g.quadraticCurveTo(b.x-roll*len,b.y-len*.5,b.x+2,b.y-len);g.stroke()
+  }
+  if(r>2){
+   g.globalAlpha=b.life*.76;g.beginPath();g.ellipse(b.x,b.y,r,h,0,0,2*PI)
+   g.save();g.clip()
+   g.drawImage(reflection,b.x*.5-6,b.y*.5-12,12,15,b.x-r,b.y-h,2*r,2*h)
+   g.restore()
+  }
+  g.globalAlpha=.88*b.life;g.drawImage(drop,b.x-r,b.y-h,2*r,2*h)
  }
  g.globalAlpha=1
 }
@@ -236,7 +294,7 @@ function waveSet(phase,gentle){
  if(!hit&&phase>=peak-1.42){
   hit=true
   if(gentle)return
-  kick=1.33
+  kick=1.33;fan(1.12,sin(t)>0?1:-1)
   breakWave(1.19);burst(-1,1.3);burst(1,1.32);splash(1.38)
   for(let i=0;i<320;i++){
    const s=rand()-.5
@@ -422,8 +480,8 @@ function foredeck(dt){
   const span=77+122*s
   const seaWash=g.createLinearGradient(0,crest(0)-15,0,283)
   seaWash.addColorStop(0,'#e4f3ef');seaWash.addColorStop(.56,'#84b1b6');seaWash.addColorStop(1,'#41697a65')
-  g.globalAlpha=a*.77;g.fillStyle=seaWash;g.beginPath();g.moveTo(center-span,286)
-  for(let i=-50;i<=50;i++)g.lineTo(center+i*span/50,crest(i/50)+10*sin(i*3.33+s*11))
+  g.globalAlpha=a*.65*Math.exp(-4*Math.max(0,s-.36));g.fillStyle=seaWash;g.beginPath();g.moveTo(center-span,286)
+  for(let i=-50;i<=50;i++)g.lineTo(center+i*span/50,crest(i/50)+4*sin(i*.71+s*11)+3*sin(i*1.37-s*8)+2*sin(i*2.67+s*5))
   g.lineTo(center+span,286);g.fill()
   g.fillStyle='#ecfaf8'
   g.beginPath()
@@ -432,7 +490,7 @@ function foredeck(dt){
    const r=.5+h**4*4*(1-k)
    g.moveTo(x+r,y);g.ellipse(x,y,r,r*(1+k),0,0,2*PI)
   }
-  g.globalAlpha=a*.91;g.fill()
+  g.globalAlpha=a*.91*Math.exp(-3*Math.max(0,s-.42));g.fill()
   // The lip collapses into streaks travelling aft across the foredeck.
   const run=(s-.19)/.88
   if(run>0&&run<1){
@@ -467,8 +525,13 @@ function frame(stamp){
  let swell=wave*.55+.225*(bow+aft)
  const collision=height(0,travel+10)-wave
  if(Math.abs(phase-peak)>2.8&&collision>1.16&&impact<=1.16){
-  kick=.6+power*.6
-  if(!gentle){breakWave(kick);burst(sin(t*4)>0?1:-1,kick);if(kick>.95)burst(sin(t*4)>0?-1:1,kick*.77)}
+  const load=Math.max(0,Math.min(1,(rpm[0]-.45)/.11))
+  kick=.6+power*.6+.13*load
+  if(!gentle){
+   const side=sin(t*4)>0?1:-1
+   breakWave(kick);burst(side,kick)
+   if(load>.35){burst(-side,kick*.82);fan(.55+.48*load,side)}
+  }
   splash(kick)
  }
  impact=collision;kick*=Math.exp(-dt*3.8)
@@ -506,7 +569,7 @@ function frame(stamp){
  g.globalAlpha=1;g.globalCompositeOperation='destination-out';g.lineWidth=5.8;g.lineCap='round';g.stroke(rails)
  g.restore()
  g.save();g.clip(panes)
- if(!gentle){foredeck(dt);spray(dt)}else jets.length=beads.length=breakers.length=0
+ if(!gentle){foredeck(dt);spray(dt,roll)}else jets.length=beads.length=breakers.length=0
  g.restore()
  const wash=$('#wash')
  wash.style.opacity=light*.46
