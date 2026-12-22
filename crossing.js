@@ -205,6 +205,62 @@ function spray(dt){
 }
 let t=0,travel=0,speed=0,last=0,raf=0,running=false,impact=0,kick=0
 const height=(x,z)=>1.04*sin(.034*x+.172*z+1.3*t)+.54*sin(-.108*x+.241*z+1.61*t+2)+.36*sin(.29*x+.129*z+1.76*t-.8)
+// Instrument overlay in the helm artwork's pixel coordinates.
+const helm=$('figure img'),panel=sheet(640,160),dial=panel.getContext('2d')
+panel.setAttribute('aria-hidden','true')
+panel.style.cssText='position:absolute;pointer-events:none;left:43.0622%;top:42.50797%;width:38.27751%;height:17.00319%;transition:opacity .35s;opacity:0'
+glass.before(panel)
+dial.translate(-720,-400)
+const rpm=[.45,.45]
+let heading=0,signalStart=0
+function instruments(dt,yaw,roll,a,b,amount){
+ if(!helm.naturalWidth)return
+ dial.clearRect(720,400,640,160)
+ heading+=(yaw*.55+roll*24-heading)*(1-Math.exp(-dt*2.6))
+ // The lubber line stays fixed over the rotating card.
+ dial.save()
+ dial.clip(new Path2D('M768 451 Q776 409 840 411 Q902 410 911 451 Q840 464 768 451'))
+ for(let x=767;x<912;x++){
+  const offset=heading*(1-((x-840)/74)**2)
+  dial.drawImage(helm,x-offset,410,1,50,x,410,1,50)
+ }
+ dial.drawImage(helm,838,434,4,26,838,434,4,26)
+ dial.restore()
+ for(let i=0;i<2;i++){
+  const x=i?1330:1150
+  rpm[i]+=((i?b:a)-rpm[i])*(1-Math.exp(-dt*1.55))
+  const flutter=amount*(.041*sin(t*2.2+i*.67)+.017*sin(t*5.8+i*3)+.009*sin(t*12+i)+.032*kick)
+  dial.save();dial.translate(x,552)
+  dial.rotate(-.514)
+  dial.fillStyle='#211b18';dial.fillRect(-4,-56,9,47)
+  dial.rotate((rpm[i]-.45)*1.7+flutter)
+  dial.fillStyle='#ffc467';dial.shadowColor='#ff862c';dial.shadowBlur=3
+  dial.fill(new Path2D('M-2.4 -10 L-.7 -55 L.7 -55 L2.4 -10Z'))
+  dial.restore()
+ }
+}
+function beacon(x,seconds){
+ const g=brush
+ // A slow red pulse between passes of the white light.
+ const phase=2*PI*((seconds+15)%20)/20
+ const facing=Math.max(0,cos(phase))
+ const flash=facing**80
+ const pulse=(.5+.5*cos(seconds*PI))**4*(1-flash)
+ g.save();g.translate(x,-111);g.globalCompositeOperation='source-over'
+ g.globalAlpha=.16+.84*pulse
+ g.fillStyle='#ff160b';g.beginPath();g.arc(0,0,3.6,0,2*PI);g.fill()
+ glow(0,0,20,'rgba(255,20,4,.9)')
+ g.globalCompositeOperation='screen'
+ g.globalAlpha=facing**3
+ const reach=465*sin(phase),depth=40*facing
+ const beam=g.createLinearGradient(0,0,reach,depth||1)
+ beam.addColorStop(0,'#fff9ccdb');beam.addColorStop(.45,'#ffe99765');beam.addColorStop(1,'#fff7bd00')
+ g.fillStyle=beam
+ g.beginPath();g.moveTo(0,-2);g.lineTo(reach,depth-28);g.lineTo(reach,depth+28);g.lineTo(0,2);g.fill()
+ g.globalAlpha=flash
+ glow(0,0,76,'#ffeab7aa');glow(0,0,17,'#fff');glow(0,0,7,'#fff')
+ g.restore()
+}
 function frame(stamp){
  if(!running)return
  raf=requestAnimationFrame(frame)
@@ -231,6 +287,7 @@ function frame(stamp){
  const roll=amount*(.042*(height(3,travel)-height(-3,travel))+.019*sin(t*1.45)+.008*sin(2.63*t))
  const pitch=amount*(12*(bow-aft)+6*sin(t*1.24)+kick*7*sin(t*21))
  const yaw=amount*(10*sin(t*.56)+6*sin(t*1.19)+(a-b)*21)
+ instruments(dt,yaw,roll,a,b,amount)
  const cloudCover=mist.data[(180*256+(Math.floor((353-t*13)*256/510)&255))*4+3]/255
  const light=Math.max(.15,.71+.22*sin(.35*t)+.07*sin(.81*t+1)-.42*cloudCover)
  const g=brush
@@ -250,6 +307,7 @@ function frame(stamp){
  g.globalAlpha=1;g.restore()
  if(drawSea)drawSea(t,travel,3.25+swell*.74,light)
  else fallback(t,travel,3.25+swell*.74,light)
+ beacon(406+coast,(stamp-signalStart)/1000)
  g.globalCompositeOperation='screen'
  glow(sun,-64,148,'rgba(255,145,52,'+light*.58+')')
  glow(sun,-64,32,'rgba(255,222,136,'+light*.92+')')
@@ -259,6 +317,7 @@ function frame(stamp){
   g.fillStyle=ray;g.beginPath();g.moveTo(-5,0);g.lineTo(-30,215);g.lineTo(22,215);g.lineTo(3,0);g.fill();g.restore()
  }
  g.restore()
+ 
  if(!gentle)spray(dt);else jets.length=beads.length=0
  g.globalAlpha=.13;g.fillStyle='#ffe5be'
  g.drawImage(salt,0,0)
@@ -315,14 +374,14 @@ function tune(){
  $('#diesel').textContent=running?'Throttles':'Engines'
 }
 function stop(){
- running=false;cancelAnimationFrame(raf);glass.style.opacity=0;$('#wash').style.opacity=0
+ panel.style.opacity=0;running=false;cancelAnimationFrame(raf);glass.style.opacity=0;$('#wash').style.opacity=0
  jets.length=beads.length=0
  if(audio){const old=audio;master.gain.setTargetAtTime(0,old.currentTime,.05);audio=null;setTimeout(()=>old.close(),320)}
  tune()
 }
 function toggle(){
  if(running)return stop()
- running=true;speed=0;last=performance.now();glass.style.opacity=1
+ panel.style.opacity=1;signalStart=performance.now();running=true;speed=0;last=performance.now();glass.style.opacity=1
  if($('#motors').open)$('#motors').close()
  tune();raf=requestAnimationFrame(frame)
  try{sound()}catch(e){if(audio)audio.close();audio=null}
