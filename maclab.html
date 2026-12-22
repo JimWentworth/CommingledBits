@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>North Classroom · CU Denver</title>
+<link rel="stylesheet" href="rooms.css">
+<style>
+#station{position:absolute;left:38%;top:45%;width:25%;height:40%;background:transparent;border:0}
+#station:is(:hover,:focus-visible){box-shadow:0 0 22px #ffde92;outline:2px solid #ffe2ad}
+dialog{background:#ccc;color:#161616;font:15px Arial;width:min(94vw,760px);padding:6px;border:3px ridge #eee;box-shadow:6px 8px 25px #0009}
+dialog::backdrop{background:#080d19be}
+form{display:flex;align-items:center;justify-content:space-between;background:repeating-linear-gradient(#888 0 1px,#eee 1px 3px)}
+form b{background:#ccc;padding:5px 10px}
+dialog button{background:#eee;border:2px outset white;padding:4px 10px;border-radius:2px}
+dialog button:active{border-style:inset}
+section{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:9px}
+canvas{display:block;width:100%;max-height:49vh;object-fit:contain;background:#484848;cursor:crosshair}
+p{margin:9px;line-height:1.35}
+#hint{color:#233e63;font-weight:bold}
+</style>
+<header><a href="campus.html">← Academic Years</a><div><small>25　 CU Denver / Multimedia · 2000</small><h1>North Classroom</h1></div><a href="campuses.html#denver">Auraria →</a></header>
+<main><img src="campus-art/maclab.webp" alt="From the central teaching Mac, the instructor can see student screens all along the three walls."><button id="station" aria-label="Open Photoshop exercise at the teaching Mac"></button></main>
+<footer><small>MUME 3400　 Digital Image Manipulation</small><button id="openLab">Open teaching Mac　↗</button><details><summary>About the lab</summary><p>Students sat facing the walls at about twenty Macs. From the middle of the room Jim could see each screen, spot where someone got stuck and walk over to help.</p><p>This reconstruction pairs the lab as Jim remembers it in 2000 with a selection tutorial preserved in a 2004 PDF.</p></details></footer>
+<dialog aria-labelledby="title"><form method="dialog"><b id="title">Bridge.psd　 /　 Magic Wand</b><button>Close</button></form>
+<section><label>Tolerance <select id="tol"><option>32</option><option>46</option><option>72</option></select></label><label><input id="adj" type="checkbox" checked> Contiguous</label><button id="sample">Select upper left</button><button id="clear">Reset</button></section>
+<canvas width="720" height="360" aria-label="Illustrated suspension bridge and bus at sunset. Use Select upper left to sample the orange sky."></canvas>
+<p id="hint" aria-live="polite"></p>
+<p>Try 32, 46 and 72. Then uncheck Contiguous. Which parts of the sky can the wand reach between the cables?</p>
+<p>Adapted from Jim Wentworth’s <i>Selection Tools and Techniques</i>. This practice image replaces the original Bridge.psd. Blue shows the selection.</p></dialog>
+<script src="fieldbook.js"></script><script>
+window.folioStamp('maclab')
+const el=id=>document.getElementById(id),dlg=document.querySelector('dialog'),c=document.querySelector('canvas'),g=c.getContext('2d'),w=c.width,h=c.height
+el('station').onclick=el('openLab').onclick=()=>dlg.showModal()
+const sky=g.createLinearGradient(0,0,0,300)
+sky.addColorStop(0,'#f65929');sky.addColorStop(.84,'#ffa32a');sky.addColorStop(1,'#ffe177')
+g.fillStyle=sky;g.fillRect(0,0,w,h)
+g.fillStyle='#ffe88e';g.beginPath();g.arc(520,218,58,0,7);g.fill()
+const ink='#232433'
+g.fillStyle=g.strokeStyle=ink
+g.fillRect(0,282,w,78)
+for(const x of [170,570]){
+ g.fillRect(x-8,32,16,300)
+ for(let i=-5;i<=5;i++){
+ g.beginPath();g.moveTo(x,44);g.lineTo(x+i*40,284);g.lineWidth=3;g.stroke()
+ }}
+g.fillRect(280,226,136,55);g.fillRect(285,220,118,8)
+g.fillStyle='#fcb44d';for(let x=287;x<403;x+=21)g.fillRect(x,233,16,18)
+g.fillStyle='#996749';for(let x=0;x<w;x+=53)g.fillRect(x,313,32,3)
+const base=g.getImageData(0,0,w,h),pixels=base.data
+let pick=-1
+function render(){
+ g.putImageData(base,0,0)
+ if(pick<0){el('hint').textContent='Click the orange sky at the upper left or use the selection button.';return}
+ const seen=new Uint8Array(w*h),queue=new Int32Array(w*h),t=+el('tol').value
+ let n=0
+ function add(i){
+ if(seen[i])return
+ seen[i]=1
+ for(let j=0;j<3;j++)if(Math.abs(pixels[i*4+j]-pixels[pick*4+j])>t)return
+ queue[n++]=i
+ }
+ if(el('adj').checked){
+ add(pick)
+ for(let k=0;k<n;k++){const i=queue[k];if(i%w)add(i-1);if(i%w<w-1)add(i+1);if(i>=w)add(i-w);if(i<w*(h-1))add(i+w)}
+ }else for(let i=0;i<w*h;i++)add(i)
+ const out=g.getImageData(0,0,w,h)
+ for(let k=0;k<n;k++){let i=queue[k]*4;out.data[i]=pixels[i]*.25;out.data[i+1]=pixels[i+1]*.35+100;out.data[i+2]=230}
+ g.putImageData(out,0,0)
+ el('hint').textContent=(100*n/(w*h)).toFixed(1)+'% selected · '+(el('adj').checked?'Connected pixels only':'Matching pixels across the image')
+}
+c.onclick=e=>{
+ const r=c.getBoundingClientRect(),scale=Math.min(r.width/w,r.height/h)
+ const x=Math.floor((e.clientX-r.left-r.width/2)/scale+w/2),y=Math.floor((e.clientY-r.top-r.height/2)/scale+h/2)
+ if(x>=0&&y>=0&&x<w&&y<h){pick=y*w+x;render()}
+}
+el('sample').onclick=()=>{pick=w*12+12;render()}
+el('tol').onchange=el('adj').onchange=render
+el('clear').onclick=()=>{pick=-1;el('tol').value=32;el('adj').checked=true;render()}
+render()
+</script></html>

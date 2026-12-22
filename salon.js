@@ -101,7 +101,7 @@
  zones[3][3].push(['designDisc','Elements of Design','disc-shelf.html#designDisc','The Academic Years'])
  coords[3].push([55,78],[79,76],[72,82],[83,64],[88,72],[61,88],[68,93],[78,96])
  zones[3][3].push(['ceps','CU Boulder · CEPS','boulder.html#ceps','The Academic Years'],['practices','Sustainable Practices','boulder.html#practices','The Academic Years'],['cepsMix','Live session production','boulder.html#mix','The Academic Years']);coords[3].push([49,85],[42,91],[55,95])
- zones[3][3].push(['student','Student Gallery · BFA','student.html','The Academic Years'],['church','Boulder · Church installation','church.html','The Academic Years']);coords[3].push([37,83],[66,88])
+ zones[3][3].push(['student','Student Gallery · BFA','student.html','The Academic Years'],['church','Student Work','church.html','The Academic Years'],['maclab','North Classroom · Mac Lab','maclab.html','The Academic Years']);coords[3].push([37,83],[66,88],[60,79])
  for(const [k,title,x,y] of [['parkland','Parkland College',46,65],['denver','CU Denver · Auraria Campus',51,72],['siu','SIU Carbondale',44,78],['redrocks','Red Rocks Community College',51,91],['illinois','Illinois Urbana-Champaign',62,96],['lowry','Lowry AFB · Coast Guard photojournalism',48,97],['campusIndex','Campus index',71,89]]){
  zones[3][3].push([k,title,'campuses.html'+(k==='campusIndex'?'':'#'+k),'The Academic Years'])
  coords[3].push([x,y])
@@ -150,7 +150,7 @@
  let group=''
  items.forEach(([key,label,url,category],j)=>{
  if(group!==category){group=category;const h=document.createElement('h4');h.textContent=group;block.append(h);heads.push(h)}
- const [x,y]=coords[i][j+1],number=rows.length+1,img=key==='campusIndex'?'park-thumbs/academic.jpg':['parkland','denver','siu','redrocks','illinois','lowry','student','church'].includes(key)?'park-thumbs/'+key+'-map.webp':['vpdisc','nreldisc','designDisc'].includes(key)?key+'.svg':'park-thumbs/'+key+'.jpg'
+ const [x,y]=coords[i][j+1],number=rows.length+1,img=key==='campusIndex'?'park-thumbs/academic.jpg':['parkland','denver','siu','redrocks','illinois','lowry','student','church','maclab'].includes(key)?'park-thumbs/'+key+'-map.webp':['vpdisc','nreldisc','designDisc'].includes(key)?key+'.svg':'park-thumbs/'+key+'.jpg'
  const row={category,x,y,label,number,img,links:[],terms:[number,label,category,heading.textContent].join(' ').toLowerCase()};rows.push(row)
  for(const map of [true,false]){
  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',number+' · '+label+' (new tab)')
