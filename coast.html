@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coast Guard Years · 44′ Motor Lifeboat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d171a;color:#ffecc6;font:16px/1.45 Georgia,serif;min-height:100svh;display:grid;place-items:center}main{width:min(100%,157vh)}header,footer,nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between;padding:13px 2%}h1,h2,p{margin:0}h1{font-size:clamp(21px,2.1vw,38px);font-weight:400}small,button,label,.meta{font:600 12px/1.35 monospace;letter-spacing:.07em;text-transform:uppercase}small{color:#dfad6b}a{color:inherit}button{background:#1c3036;border:1px solid #688186;color:#fff2d6;padding:10px 13px;cursor:pointer;border-radius:3px}button:hover,button:focus-visible,button[aria-pressed=true]{background:#f6cf8b;color:#182123}button:focus-visible{outline:3px solid #ffab4a;outline-offset:2px}
+figure{margin:0;position:relative}figure img{display:block;width:100%}.hot{position:absolute;background:transparent;border:0;padding:0}.hot:hover,.hot:focus-visible{background:#ffcb5a14;outline:1px solid #ffdc96;box-shadow:0 0 14px #ffcf7380}.hot span{position:absolute;left:50%;top:-5px;transform:translate(-50%,-100%);background:#102227;color:#ffe9ba;padding:5px 9px;white-space:nowrap;opacity:0}.hot:hover span,.hot:focus-visible span{opacity:1}
+#scope{left:19.4%;top:47.6%;width:12.8%;height:23%;border-radius:50%;background:repeating-radial-gradient(circle,#112c1af5 0 16%,#298240 17% 18%);border:2px solid #0b1c11;box-shadow:inset 0 0 12px #030c06}
+#scope:before,#scope:after{content:'';inset:0;position:absolute;border-radius:50%}
+#scope:before{background:conic-gradient(transparent 73%,#6fef7744 99%,#baffae);animation:sweep 4s linear infinite}
+#scope:after{background:radial-gradient(circle at 72% 26%,#caff80 0 2%,transparent 3%),radial-gradient(circle at 26% 65%,#6be970 0 1.4%,transparent 2%),radial-gradient(circle,#baffad 0 2%,transparent 3%)}
+@keyframes sweep{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#scope:before{animation:none}}
+#place{font-size:19px}#place small{display:block}dialog{width:min(1140px,96vw);border:1px solid #d4ac65;padding:0;background:#f4ebd1;color:#162f34;max-height:94svh}dialog::backdrop{background:#030b10cf}dialog header{background:#13282d;color:#fff2ca}dialog h2{font-weight:400;font-size:23px}.sheet{display:grid;grid-template-columns:3fr 1.15fr}.map{position:relative;align-self:center;background:url(coast-chart.svg) center/cover;aspect-ratio:950/650;container-type:inline-size}.mark{position:absolute;padding:0;background:none;border:0;transform:translate(-50%,-50%);width:3cqw;height:3cqw;min-width:13px;min-height:13px;border-radius:50%;border:2px solid #fff5cd;background:#174956;box-shadow:0 0 0 1px #0b323d}.mark strong{position:absolute;white-space:nowrap;background:#fff6dc;color:#173838;padding:.2em .4em;left:120%;top:50%;transform:translateY(-50%);font:700 1.75cqw monospace;letter-spacing:.01em}.mark.w strong{left:auto;right:120%}.mark[aria-pressed=true],.mark:hover,.mark:focus-visible{background:#ba4429}.mark[aria-pressed=true] strong{background:#ac3926;color:white}
+article{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:16px}article small{color:#9c412b}article h2{font-size:29px}article button{align-self:start}.meta{font-size:10px;letter-spacing:.04em}.panel{width:min(520px,95vw)}.panel article{padding:24px}.panel label{display:grid;grid-template-columns:1fr auto;gap:8px}input{width:100%;grid-column:1/-1;accent-color:#a83920}.station{display:block;width:100%;text-align:left}.station b{color:#efbb75}.station:hover b{color:inherit}#log{gap:8px}footer nav{gap:5px}footer button{padding:9px}#chartBtn{background:#ead49f;color:#1e302e}
+@media(max-width:800px){.sheet{grid-template-columns:1fr}article{padding:16px;gap:10px}.mark strong{font-size:2.18cqw}header,footer{padding:13px}nav{width:100%}footer button{flex:auto;font-size:11px}small{font-size:10px}.hot span{display:none}dialog h2{font-size:19px}}
+.mark:nth-child(3) strong{top:auto;bottom:180%;right:180%;transform:translateX(50%)}.mark:first-child strong{top:140%;right:10%;transform:none}.mark:nth-child(4) strong{left:50%;top:140%;transform:translateX(-50%)}.mark:nth-child(6) strong{top:auto;bottom:130%;left:50%;transform:translateX(-50%)}.map{overflow:hidden} 
+</style>
+<main><header><div><small>1985 – 1991　 /　 The Coast Guard Years</small><h1>Columbia River Bar · Ilwaco, Washington</h1></div><button data-open="about">44′ MLB　 /　 Notes</button></header>
+<figure><img src="coast-helm.webp" alt="View from behind the wheel of a 44-foot motor lifeboat. Breakers roll past a wooded headland beyond the windshield.">
+<button class="hot" data-open="chart" style="left:1%;bottom:0;width:28%;height:18%"><span>Open chart</span></button>
+<button class="hot" id="scope" aria-label="Radar, next archive stop"><span>Next contact</span></button>
+<button class="hot" data-open="radio" style="left:1%;top:48%;width:16%;height:24%"><span>Station log</span></button>
+<button class="hot" data-open="motors" style="left:84%;top:49%;width:15%;height:48%"><span>Twin diesels</span></button>
+<button class="hot" data-open="motors" style="left:64%;top:50%;width:20%;height:18%"><span>Engine gauges</span></button>
+<button class="hot" id="wheel" style="left:40%;top:62%;width:21%;height:37%;border-radius:50%"><span>Open selected stop</span></button>
+</figure>
+<footer><div id="place" aria-live="polite"></div><nav><button id="chartBtn" data-open="chart">Open chart</button><button id="scan">Radar ›</button><button data-open="radio">Radio log</button><button id="diesel" data-open="motors">Engines</button></nav></footer></main>
+<dialog id="chart"><header><h2>Coast Guard Years　 /　 Chart 01</h2><button data-close>Helm ×</button></header><div class="sheet"><div class="map" aria-label="Archive chart"></div><article><small id="kind"></small><h2 id="name"></h2><p id="story"></p><div class="row"><button id="prev" aria-label="Previous stop">‹</button><button id="next">Next stop ›</button></div><div class="meta">Archive locations only<br>Not for navigation · Natural Earth</div></article></div></dialog>
+<dialog class="panel" id="radio"><header><h2>VHF　 /　 Station log</h2><button data-close>Helm ×</button></header><article id="log"><small>Duty stations · Select a location</small></article></dialog>
+<dialog class="panel" id="motors"><header><h2>Twin diesels</h2><button data-close>Helm ×</button></header><article><small>Sound study　 /　 Simulated engine load</small>
+<label>Port <output>20%</output><input type="range" value="20"></label><label>Starboard <output>20%</output><input type="range" value="20"></label>
+<button id="power">Start engines</button><p>Adjust each throttle to hear the engines drift in and out of sync. Sound continues at the helm.</p></article></dialog>
+<dialog class="panel" id="about"><header><h2>44′ Motor Lifeboat</h2><button data-close>Helm ×</button></header><article>
+<small>Washington · Crew recollection</small>
+<p>Jim served as a crewmember aboard a 44-footer in Washington. This imagined view from the helm is a way to explore his Coast Guard years. The instrument layout and engine sounds are interpretations.</p>
+<p>Open the folded chart to read the entries. The radar advances one stop at a time. The wheel opens that stop. The radio recalls duty stations. The brass-lit gauges and twin levers open the engine controls.</p>
+<p><a href="https://www.history.uscg.mil/Browse-by-Topic/Assets/Water/All/Boats-Less-than-65-ft/Article/2016385/boat-44-motor-lifeboat-mlb/">Coast Guard Historian’s Office</a><br><a href="https://www.44mlb.com/technical/44ft-motor-lifeboat-manual.pdf#page=59">Operator’s manual · Coxswain flat</a></p></article></dialog>
+<script>
+const q=s=>document.querySelector(s)
+const stops=[
+['Cape May',801,416,'Recruit training','Boot camp brought Jim to the southern tip of New Jersey. It was the start of six years in the Coast Guard.'],
+['Ilwaco',310,315,'Duty station · Washington','At the mouth of the Columbia River, Jim rode the 44-foot motor lifeboat as a crewmember. The view through the windshield imagines a crossing of the bar.'],
+['Fort Harrison',690,404,'Public affairs · 1988','At Fort Benjamin Harrison in Indiana, Jim trained as a Public Affairs Specialist at the Defense Information School. Newspaper copy became part of the work.'],
+['Lowry AFB',501,406,'Photojournalism · Circa 1989','Jim went to Lowry Air Force Base in Denver for photojournalism school. He traveled to Alaska soon afterward.'],
+['Valdez',87,61,'Field assignment · Alaska','Shortly after photojournalism school, Jim traveled to Valdez to document the Exxon Valdez oil spill.'],
+['Northport',817,390,'Duty station · Long Island','Jim was stationed in Northport, New York. He also worked at a local one-hour photo lab.'],
+['Miami',748,572,'Duty station · Seventh District','Miami was home to the Seventh District. Jim’s public affairs work included photography, newspaper copy and publications.']]
+let current=1
+const markers=stops.map(([name,x,y,kind],i)=>{
+ const b=document.createElement('button');b.className='mark'+([0,2,6].includes(i)?' w':'');b.style.left=x/9.5+'%';b.style.top=y/6.5+'%';b.innerHTML='<strong>'+name+'</strong>';b.onclick=()=>select(i);q('.map').append(b)
+ if(kind.startsWith('Duty')){const a=document.createElement('button');a.className='station';a.innerHTML='<b>'+name+'</b>　'+kind.split(' · ')[1];a.onclick=()=>{select(i);q('#radio').close();q('#chart').showModal()};q('#log').append(a)}
+ return b
+})
+function select(i){
+ current=(i+stops.length)%stops.length
+ const [name,x,y,kind,story]=stops[current]
+ q('#place').innerHTML='<small>Archive contact　0'+(current+1)+' / 07</small>'+name+' · '+kind.split(' · ').pop()
+ q('#name').textContent=name;q('#kind').textContent=kind;q('#story').textContent=story
+ markers.forEach((b,j)=>b.setAttribute('aria-pressed',j===current))
+}
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>q('#'+b.dataset.open).showModal())
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+q('#wheel').onclick=()=>q('#chart').showModal()
+q('#scope').onclick=q('#next').onclick=q('#scan').onclick=()=>select(current+1)
+q('#prev').onclick=()=>select(current-1)
+select(1)
+let ctx,voices=[]
+const levers=[...document.querySelectorAll('input')]
+function tune(){
+ levers.forEach((s,i)=>{s.previousElementSibling.value=s.value+'%';if(ctx)voices[i].forEach((o,j)=>o.frequency.setTargetAtTime((35+.55*s.value+i*.25)*[1,2,3,6][j],ctx.currentTime,.15))})
+ q('#power').textContent=ctx?'Stop engines':'Start engines';q('#diesel').textContent=ctx?'Engines • On':'Engines'
+}
+levers.forEach(s=>s.oninput=tune)
+function shut(){if(ctx)ctx.close();ctx=null;voices=[];tune()}
+q('#power').onclick=()=>{
+ if(ctx)return shut()
+ ctx=new AudioContext();ctx.resume()
+ voices=levers.map((s,i)=>{
+ const pan=ctx.createStereoPanner();pan.pan.value=i ? .55 : -.55;pan.connect(ctx.destination)
+ return [.085,.032,.016,.008].map(v=>{const o=ctx.createOscillator(),g=ctx.createGain();g.gain.value=v;o.connect(g).connect(pan);o.start();return o})
+ });tune()
+}
+window.addEventListener('pagehide',shut)
+</script></html>
