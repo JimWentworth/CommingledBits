@@ -22,8 +22,8 @@ figure{overflow:hidden}#glass,#wash{position:absolute;left:0;top:0;width:100%;op
 .hot:focus-visible{outline:2px solid #ffdb84}
 #levers{left:82%;top:47%;width:17%;height:43%;touch-action:none;user-select:none;-webkit-touch-callout:none}
 #levers:disabled{cursor:default}
-#boost{touch-action:none;user-select:none;-webkit-touch-callout:none}
-#boost:disabled{opacity:.52;cursor:default}
+
+
 nav [aria-pressed=true]{background:#efb961;color:#172831}
 #chart{margin:auto;overflow:auto}
 [hidden]{display:none!important}
@@ -35,7 +35,7 @@ nav [aria-pressed=true]{background:#efb961;color:#172831}
 <button class="hot" id="levers" aria-label="Hold throttles to accelerate" disabled></button>
 <button class="hot" id="wheel" style="left:35%;top:53%;width:31%;height:47%;border-radius:50%"><span>Open selected stop</span></button>
 </figure>
-<footer><div id="place" aria-live="polite"></div><nav><button id="ride">Start engines</button><button id="chartBtn" data-open="chart">Open chart</button><button id="boost" disabled>Hold to boost</button><button id="quiet">Mute</button><button id="gentle">Gentle motion</button></nav></footer></main>
+<footer><div id="place" aria-live="polite"></div><nav><button id="ride">Start engines</button><button id="chartBtn" data-open="chart">Open chart</button><button id="quiet">Mute</button></nav></footer></main>
 <section hidden id="chart" aria-label="Coast Guard service chart">
 <header><img alt="" src="campus-art/uscg.webp"><div><small>Personal archive　 /　 CG–01</small><h2>The Coast Guard Years</h2></div><div class="tools"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="fit" aria-label="Fit chart">⤢</button></div><button data-close>← Helm</button></header>
 <div class="sheet">
@@ -129,4 +129,4 @@ q('#prev').onclick=()=>select(current-1)
 select(1)
 if(location.hash==='#chart')showPage()
 window.addEventListener('hashchange',showPage)
-</script><script src="crossing.js?v=helm3"></script></html>
+</script><script src="crossing.js?v=helm4"></script></html>

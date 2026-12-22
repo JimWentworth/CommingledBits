@@ -11,8 +11,8 @@ function sizeGlass(){
 sizeGlass()
 new ResizeObserver(sizeGlass).observe(glass)
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
-let gentleMode=calm.matches,muted=false,boosted=false
-const handles=[$('#levers'),$('#boost')]
+let muted=false,boosted=false
+const handles=[$('#levers')]
 function boost(on){
  boosted=on&&running
  handles.forEach(el=>el.setAttribute('aria-pressed',boosted))
@@ -66,6 +66,7 @@ const sea=sheet(1440,320)
 const vertex=`
 precision highp float;
 attribute vec2 grid;
+uniform float peakPhase;
 uniform vec4 motion;
 varying vec3 point;
 varying vec3 slope;
@@ -81,7 +82,8 @@ void main(){
  point=vec3(grid.x*z*720./680.,0.,z+motion.y);
  slope=vec3(0.);
  float t=motion.x;
- wave(vec2(.034,.172),1.30*t,1.04);
+ float delta=.172*point.z+1.3*t-peakPhase;
+ wave(vec2(.034,.172),1.30*t,1.04+1.42*exp(-.85*delta*delta));
  wave(vec2(-.108,.241),1.61*t+2.,.54);
  wave(vec2(.29,.129),1.76*t-.8,.36);
  wave(vec2(-.15,.53),2.32*t,.21);
@@ -151,9 +153,9 @@ function ocean(){
  gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0)
  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture())
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(tex.buffer));gl.generateMipmap(gl.TEXTURE_2D)
- const m=gl.getUniformLocation(program,'motion')
+ const m=gl.getUniformLocation(program,'motion'),peakLoc=gl.getUniformLocation(program,'peakPhase')
  return (t,z,h,l)=>{
-  gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform4f(m,t,z,h,l)
+  gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform4f(m,t,z,h,l);gl.uniform1f(peakLoc,peak)
   gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)
   brush.drawImage(sea,-720,-6,1440,320)
  }
@@ -170,11 +172,12 @@ function fallback(t,z,h,l){
  for(let i=150;i>=1;i--){
   const d=800/i,q=d+z,scale=680/d
   const m=.172*q+1.3*t,n=.241*q+1.61*t+2,k=.129*q+1.76*t-.8
+  const gain=crestGain(m)
   let x=-720/scale
   for(let j=0;j<width;j++,x+=1440/width/scale){
    const idx=((Math.floor(x*11)&255)+((Math.floor(q*11+t*6)&255)<<8))*4
    let noise=tex[idx+2]/255-.5
-   const crest=sin(m+.034*x)+.54*sin(n-.108*x)+.36*sin(k+.29*x)+.21*sin(.53*q-.15*x+2.32*t)
+   const crest=gain*sin(m+.034*x)+.54*sin(n-.108*x)+.36*sin(k+.29*x)+.21*sin(.53*q-.15*x+2.32*t)
    const y=Math.max(0,Math.floor((h-crest-noise*.49)*scale*.58))
    if(y>=top[j])continue
    const glitter=Math.max(0,1-Math.abs(j-210)/122)**3*l
@@ -211,10 +214,10 @@ function spray(dt){
  for(let i=jets.length-1;i>=0;i--){
   const p=jets[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*540;p.life-=dt*1.15
   if(p.life<=0){jets.splice(i,1);continue}
-  g.globalAlpha=p.life*.77;g.fillStyle='#f0f7fc';g.fillRect(p.x,p.y,p.r,p.r*1.3)
+  g.globalAlpha=p.life*.77;g.fillStyle='#f0f7fc';g.beginPath();g.ellipse(p.x,p.y,p.r*.55,p.r*.86,0,0,PI*2);g.fill()
  }
  for(let i=beads.length-1;i>=0;i--){
-  const b=beads[i];b.life-=dt*.23;b.y+=dt*b.v*b.life;b.x-=dt*b.v*.09
+  const b=beads[i];if(b.delay>0){b.delay-=dt;continue}b.life-=dt*.23;b.y+=dt*b.v*b.life;b.x-=dt*b.v*.09
   if(b.life<=0){beads.splice(i,1);continue}
   g.globalAlpha=b.life*.7;g.fillStyle='#23323888';g.beginPath();g.ellipse(b.x,b.y,b.r,b.r*1.4,0,0,PI*2);g.fill()
   g.fillStyle='#fff4d6';g.fillRect(b.x-b.r*.66,b.y-b.r,b.r,b.r*.65)
@@ -222,7 +225,52 @@ function spray(dt){
  g.globalAlpha=1
 }
 let t=0,travel=0,speed=0,last=0,raf=0,running=false,impact=0,kick=0
-const height=(x,z)=>1.04*sin(.034*x+.172*z+1.3*t)+.54*sin(-.108*x+.241*z+1.61*t+2)+.36*sin(.29*x+.129*z+1.76*t-.8)
+// A larger incoming crest travels at the same speed as the primary swell.
+let peak=4*2*PI+PI/2,hit=false
+const crestGain=phase=>1.04+1.42*Math.exp(-.85*(phase-peak)**2)
+function waveSet(phase,gentle){
+ if(phase>peak+4){
+  peak+=(8+Math.floor(5*rand()))*2*PI
+  hit=false
+ }
+ if(!hit&&phase>=peak-1.42){
+  hit=true
+  if(gentle)return
+  kick=1.33
+  breakWave(1.19);burst(-1,1.3);burst(1,1.32);splash(1.38)
+  for(let i=0;i<320;i++){
+   const s=rand()-.5
+   jets.push({x:600+s*220,y:265,vx:s*430,vy:-220-rand()*320,r:.5+rand()**4*5,life:1})
+   if(i<170)beads.push({x:600+s*510,y:47+rand()*190,r:.6+rand()**3*3.3,life:1,v:10+rand()**3*100,delay:.27+.25*rand()})
+  }
+ }
+}
+// Draw only the two handles above the fixed throttle quadrant.
+const sticks=sheet(320,280),lc=sticks.getContext('2d')
+sticks.style.cssText='position:absolute;right:0;top:45.80234%;width:19.13876%;pointer-events:none'
+$('#levers').before(sticks)
+let throwPct=0
+function levers(dt){
+ throwPct+=((Number(boosted)-throwPct)*(1-Math.exp(-dt*12)))
+ lc.clearRect(0,0,320,280)
+ if(!helm.naturalWidth||throwPct<.002)return
+ for(const [x,base] of [[136,99],[246,204]]){
+  // Fill the narrow area vacated by the moving handle with adjacent metal.
+  lc.save()
+  lc.beginPath();lc.arc(x,67,33,0,2*PI)
+  lc.clip();lc.drawImage(helm,1352+x-70,465,34,66,x-33,34,66,66)
+  lc.restore()
+  const lift=throwPct*21
+  lc.save()
+  lc.translate(base,264);lc.transform(1,0,-.026*throwPct,1+lift/197,0,0);lc.translate(-base,-264)
+  lc.beginPath();lc.moveTo(x-11,88);lc.lineTo(x+9,88);lc.lineTo(base+14,264);lc.lineTo(base-14,264);lc.closePath()
+  lc.clip();lc.drawImage(helm,-1352,-431);lc.restore()
+  lc.save();lc.translate(x+5*throwPct,67-lift)
+  lc.beginPath();lc.arc(0,0,32,0,2*PI);lc.clip()
+  lc.drawImage(helm,-1352-x,-498);lc.restore()
+ }
+}
+const height=(x,z)=>crestGain(.172*z+1.3*t)*sin(.034*x+.172*z+1.3*t)+.54*sin(-.108*x+.241*z+1.61*t+2)+.36*sin(.29*x+.129*z+1.76*t-.8)
 // Instrument overlay in the helm artwork's pixel coordinates.
 const helm=$('figure img'),panel=sheet(640,160),dial=panel.getContext('2d')
 panel.setAttribute('aria-hidden','true')
@@ -246,12 +294,12 @@ function instruments(dt,yaw,roll,a,b,amount){
  dial.restore()
  for(let i=0;i<2;i++){
   const x=i?1330:1150
-  rpm[i]+=((i?b:a)-rpm[i])*(1-Math.exp(-dt*1.55))
+  rpm[i]+=((i?b:a)-rpm[i])*(1-Math.exp(-dt*4.3))
   const flutter=amount*(.041*sin(t*2.2+i*.67)+.017*sin(t*5.8+i*3)+.009*sin(t*12+i)+.032*kick)
   dial.save();dial.translate(x,552)
   dial.rotate(-.514)
   dial.fillStyle='#211b18';dial.fillRect(-4,-56,9,47)
-  dial.rotate((rpm[i]-.45)*1.7+flutter)
+  dial.rotate((rpm[i]-.45)*2.7+flutter)
   dial.fillStyle='#ffc467';dial.shadowColor='#ff862c';dial.shadowBlur=3
   dial.fill(new Path2D('M-2.4 -10 L-.7 -55 L.7 -55 L2.4 -10Z'))
   dial.restore()
@@ -412,11 +460,13 @@ function frame(stamp){
  const power=boosted?.56:.45,a=power,b=power
  speed+=(1.3+5.8*power-speed)*(1-Math.exp(-dt*(speed<3.6?.8:3)))
  travel+=speed*dt;t+=dt
- const gentle=gentleMode
+ const gentle=calm.matches
+ const phase=.172*travel+1.3*t
+ waveSet(phase,gentle);levers(dt)
  let wave=height(0,travel),bow=height(0,travel+6),aft=height(0,travel-6)
  let swell=wave*.55+.225*(bow+aft)
  const collision=height(0,travel+10)-wave
- if(collision>1.16&&impact<=1.16){
+ if(Math.abs(phase-peak)>2.8&&collision>1.16&&impact<=1.16){
   kick=.6+power*.6
   if(!gentle){breakWave(kick);burst(sin(t*4)>0?1:-1,kick);if(kick>.95)burst(sin(t*4)>0?-1:1,kick*.77)}
   splash(kick)
@@ -424,7 +474,7 @@ function frame(stamp){
  impact=collision;kick*=Math.exp(-dt*3.8)
  const amount=gentle ? .12 : .84+.25*power
  const roll=amount*(.042*(height(3,travel)-height(-3,travel))+.019*sin(t*1.45)+.008*sin(2.63*t))
- const pitch=amount*(12*(bow-aft)+6*sin(t*1.24)+kick*7*sin(t*21))
+ const pitch=amount*(12*(bow-aft)+17*Math.exp(-2*(phase-peak+1.16)**2)+6*sin(t*1.24)+kick*7*sin(t*21))
  steer(dt)
  const yaw=-course*(gentle?18:51)+amount*(10*sin(t*.56)+6*sin(t*1.19)+(a-b)*21)
  instruments(dt,yaw,roll,a,b,amount)
@@ -455,7 +505,7 @@ function frame(stamp){
  g.drawImage(salt,0,0)
  g.globalAlpha=1;g.globalCompositeOperation='destination-out';g.lineWidth=5.8;g.lineCap='round';g.stroke(rails)
  g.restore()
- g.save();g.clip(panes);g.clip(new Path2D('M0 125H1200V300H0Z'))
+ g.save();g.clip(panes)
  if(!gentle){foredeck(dt);spray(dt)}else jets.length=beads.length=breakers.length=0
  g.restore()
  const wash=$('#wash')
@@ -508,7 +558,7 @@ function tune(){
  $('#ride').textContent=running?'Stop engines':'Start engines'
 }
 function stop(){
- controls(false);breakers.length=0;panel.style.opacity=0;running=false;cancelAnimationFrame(raf);glass.style.opacity=0;$('#wash').style.opacity=0
+ throwPct=0;lc.clearRect(0,0,320,280);controls(false);breakers.length=0;panel.style.opacity=0;running=false;cancelAnimationFrame(raf);glass.style.opacity=0;$('#wash').style.opacity=0
  jets.length=beads.length=0
  if(audio){const old=audio;master.gain.setTargetAtTime(0,old.currentTime,.05);audio=null;setTimeout(()=>old.close(),320)}
  tune()
@@ -522,10 +572,8 @@ function toggle(){
 }
 $('#ride').onclick=toggle
 function options(){
- $('#gentle').setAttribute('aria-pressed',gentleMode)
  $('#quiet').setAttribute('aria-pressed',muted)
 }
-$('#gentle').onclick=()=>{gentleMode=!gentleMode;options()}
 $('#quiet').onclick=()=>{muted=!muted;options();if(audio)master.gain.setTargetAtTime(muted?0:.62,audio.currentTime,.06)}
 options()
 document.addEventListener('visibilitychange',()=>{if(audio)document.hidden?audio.suspend():audio.resume()})
