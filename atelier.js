@@ -47,27 +47,36 @@ window.openAtelier=()=>{
  .lamp:is(:hover,:focus-visible):before{animation:none;scale:1.25}
  .lamp:focus-visible{outline:2px solid #ffe4ad}
  @media(prefers-reduced-motion:reduce){.lamp:before{animation:none}}
- dialog:not(.zoom) .canvas img{object-fit:cover}
- dialog:not(.zoom) .canvas img[src="studio-epochs.webp"]{object-position:50% 22%}
- dialog:not(.zoom) .canvas img[src="studio-rain.webp"]{object-position:50% 42%}
- .canvas{position:absolute;left:35.55%;top:27.35%;width:29.05%;height:33.95%;padding:0;border:0;border-radius:0;background:transparent;transform:rotate(-.25deg);cursor:zoom-in}
+ .backing{position:absolute;left:34.9282%;top:26.993%;width:30.2632%;height:34.86%;background:url(atelier-backing.webp) center/100% 100%;pointer-events:none}
+ .room{container-type:inline-size}
+ .canvas{position:absolute;left:50.06%;bottom:38.68%;width:var(--w,29%);height:var(--h,34%);transform:translateX(-50%);padding:0;border:0;border-radius:0;background:transparent;cursor:zoom-in}
  img{display:block;width:100%;height:100%;object-fit:contain}
- .canvas img{filter:sepia(.09) brightness(.97);box-shadow:inset 0 0 10px #40170055}
+ dialog:not(.zoom) .canvas{box-shadow:0 .12cqw .2cqw #110602aa,.45cqw .45cqw .9cqw #0b0403aa}
+ dialog:not(.zoom) .canvas:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 .09cqw #f6c782,inset 0 0 0 .28cqw #44200f,inset 0 0 0 .42cqw #be8746,inset 0 0 0 .52cqw #f6d496,inset 0 0 0 .74cqw #62381c,inset 0 0 1cqw 1cqw #1707004d;pointer-events:none}
+ dialog:not(.zoom) .canvas img{filter:sepia(.07) brightness(.98)}
+ .zoom .backing{display:none}
  .zoom .room{inset:0;width:100%;height:100%;transform:none;background:#0e0805f5}
  .zoom .canvas{inset:12% 4% 20%;width:92%;height:68%;transform:none;cursor:zoom-out}
  .zoom .room:before{display:none}
  output{display:block;margin:0 auto 10px;font:italic bold 21px Georgia}
  @media(max-aspect-ratio:1/1){dialog{background:radial-gradient(ellipse,#492710,#100703 72%)}header{font-size:23px}}
- dialog.board:not(.zoom) .canvas{background:linear-gradient(100deg,#35271c,#51402e 9%,#6b5439 49%,#4a3829 93%,#35261b);box-shadow:inset 0 0 12px #4d280b60}
- dialog.board:not(.zoom) .canvas img{object-fit:contain}
  .zoom .canvas img{filter:none}
  output a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
  .prev{margin-right:16px}
- </style><dialog aria-label="Painter’s Studio"><div class="room"><button class="canvas"><img></button><button class="bust" aria-label="Enter the Agora"></button><button class="back" aria-label="Leave Painter’s Studio"></button><a class="lamp" href="https://chatgpt.com/images/" target="_blank" rel="noopener noreferrer" aria-label="Open your ChatGPT Images in a new tab"></a></div>
+ </style><dialog aria-label="Painter’s Studio"><div class="room"><div class="backing"></div><button class="canvas"><img></button><button class="bust" aria-label="Enter the Agora"></button><button class="back" aria-label="Leave Painter’s Studio"></button><a class="lamp" href="https://chatgpt.com/images/" target="_blank" rel="noopener noreferrer" aria-label="Open your ChatGPT Images in a new tab"></a></div>
  <header>Painter’s Studio</header>
  <footer><output aria-live="polite"></output><button class="prev" aria-label="Previous artwork">‹</button>
  <button class="next" aria-label="Next artwork">›</button></footer></dialog>`
  const q=s=>ui.querySelector(s), d=q('dialog'), img=q('img')
+ // The tray and clamp are fixed in the original 1672 x 941 room.
+ function fitPainting(){
+  if(!img.naturalWidth)return
+  const scale=Math.min(492/img.naturalWidth,324/img.naturalHeight)
+  const canvas=q('.canvas')
+  canvas.style.setProperty('--w',100*img.naturalWidth*scale/1672+'%')
+  canvas.style.setProperty('--h',100*img.naturalHeight*scale/941+'%')
+ }
+ img.onload=fitPainting
  function draw(step){
  if(step)changed=true
  at=(at+step+works.length)%works.length
@@ -84,6 +93,7 @@ window.openAtelier=()=>{
  }else out.textContent=label
  img.alt=label
  if(img.getAttribute('src')!==src)img.src=src
+ if(img.complete)fitPainting()
  if(board&&works.length>1){const next=new Image();next.referrerPolicy="no-referrer";next.src=works[(at+1)%works.length][0]}
  q('.canvas').setAttribute('aria-label',(d.classList.contains('zoom')?'Reduce ':'Enlarge ')+label)
  }
