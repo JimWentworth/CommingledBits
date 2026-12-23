@@ -15,6 +15,7 @@ function pins(data){
  return result
 }
 window.openAtelier=()=>{
+ let source="digital"
  let works=recent.slice(),refreshing=false,changed=false
  const controller=new AbortController()
 
@@ -24,7 +25,7 @@ window.openAtelier=()=>{
  const ui=host.attachShadow({mode:'open'})
  ui.innerHTML=`<style>
  dialog{margin:0;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#120904;color:#ffecc6;font:16px Georgia,serif;overflow:hidden}
- .room{position:absolute;width:min(max(100vw,177.68dvh),calc(130vw - 60px));aspect-ratio:1672/941;left:50%;top:50%;transform:translate(-50%,-50%);background:url(atelier.webp) center/100% 100%}
+ .room{position:absolute;width:min(max(123vw,191dvh),calc(131vw - 48px));aspect-ratio:1672/941;left:50%;top:54%;transform:translate(-50%,-50%);background:url(atelier.webp) center/100% 100%}
  @media(max-aspect-ratio:4/3){dialog:not(.zoom) .room{mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}}
  .room:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 23% 9% at 25% 30%,#ffbd7040,transparent);transform:skewY(14deg);animation:sun 8s ease-in-out infinite alternate;pointer-events:none}
  @keyframes sun{to{opacity:.28;translate:1% 1%}}
@@ -62,8 +63,18 @@ window.openAtelier=()=>{
  @media(max-aspect-ratio:1/1){dialog{background:radial-gradient(ellipse,#492710,#100703 72%)}header{font-size:23px}}
  .zoom .canvas img{filter:none}
  output a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+ .artSource{position:absolute;padding:0;min-height:0;background:transparent;border:0;border-radius:0;color:#fff1ce}
+ .digital{left:25.55%;top:28.65%;width:9.1%;height:13.3%}
+ .collection{left:66.25%;top:23.9%;width:7.5%;height:16.4%}
+ .artSource:is(:hover,:focus-visible){box-shadow:0 0 14px #ffce78aa,inset 0 0 0 2px #ffe2a0}
+ .artSource span{position:absolute;top:104%;left:50%;transform:translateX(-50%);font:italic 15px Georgia;white-space:nowrap;text-shadow:0 1px 2px #000;padding:4px 8px;background:#180c05e8;border-radius:2px;visibility:hidden}
+ .artSource:is(:hover,:focus-visible) span{visibility:visible}
+ .artSource[aria-pressed=true]:after{content:"";position:absolute;left:36%;right:36%;bottom:0;height:3px;background:#fdd798;box-shadow:0 0 7px #ffba4f}
+ .zoom .artSource{display:none}
+ @media(max-width:680px){.artSource{min-height:38px;min-width:34px}.artSource span{font-size:12px}}
+ @media(min-aspect-ratio:2/1){dialog:not(.zoom) .room{width:111vw;top:56%}}
  .prev{margin-right:16px}
- </style><dialog aria-label="Painter’s Studio"><div class="room"><div class="backing"></div><button class="canvas"><img></button><button class="bust" aria-label="Enter the Agora"></button><button class="back" aria-label="Leave Painter’s Studio"></button><a class="lamp" href="https://chatgpt.com/images/" target="_blank" rel="noopener noreferrer" aria-label="Open your ChatGPT Images in a new tab"></a></div>
+ </style><dialog aria-label="Painter’s Studio"><div class="room"><div class="backing"></div><button class="canvas"><img></button><button class="artSource digital" aria-pressed="true"><span>Digital art</span></button><button class="artSource collection" aria-pressed="false"><span>Studio originals</span></button><button class="bust" aria-label="Enter the Agora"></button><button class="back" aria-label="Leave Painter’s Studio"></button><a class="lamp" href="https://chatgpt.com/images/" target="_blank" rel="noopener noreferrer" aria-label="Open your ChatGPT Images in a new tab"></a></div>
  <header>Painter’s Studio</header>
  <footer><output aria-live="polite"></output><button class="prev" aria-label="Previous artwork">‹</button>
  <button class="next" aria-label="Next artwork">›</button></footer></dialog>`
@@ -71,17 +82,20 @@ window.openAtelier=()=>{
  // The tray and clamp are fixed in the original 1672 x 941 room.
  function fitPainting(){
   if(!img.naturalWidth)return
-  const scale=Math.min(492/img.naturalWidth,324/img.naturalHeight)
+  const scale=Math.min(492/img.naturalWidth,(matchMedia('(max-aspect-ratio: 3/2)').matches?380:324)/img.naturalHeight)
   const canvas=q('.canvas')
   canvas.style.setProperty('--w',100*img.naturalWidth*scale/1672+'%')
   canvas.style.setProperty('--h',100*img.naturalHeight*scale/941+'%')
  }
  img.onload=fitPainting
+ window.addEventListener('resize',fitPainting,{signal:controller.signal})
  function draw(step){
  if(step)changed=true
  at=(at+step+works.length)%works.length
  const [src,id]=works[at],board=works!==originals
  d.classList.toggle('board',board)
+ q('.digital').setAttribute('aria-pressed',source==='digital')
+ q('.collection').setAttribute('aria-pressed',source==='collection')
  const label=board?'Digital art · '+(at+1)+' / '+works.length:id
  const out=q('output')
  if(board){
@@ -105,7 +119,7 @@ window.openAtelier=()=>{
   draw(0)
  }
  async function refresh(){
-  if(refreshing||document.hidden||!d.open)return
+  if(source!=="digital"||refreshing||document.hidden||!d.open)return
   refreshing=true
   try{
    const response=await fetch(feed,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
@@ -113,6 +127,7 @@ window.openAtelier=()=>{
    const next=pins(await response.json())
    if(!next.length||!d.open)return
    recent=next
+   if(source!=="digital")return
    const index=next.findIndex(([url,id])=>id===works[at][1])
    if((changed||d.classList.contains('zoom'))&&index<0)return
    at=changed||d.classList.contains('zoom')?index:0
@@ -120,6 +135,14 @@ window.openAtelier=()=>{
   }catch{/* Keep the last successful collection when Pinterest is unavailable. */}
   finally{refreshing=false}
  }
+ function choose(name){
+  source=name;at=0;changed=false
+  works=name==='digital'?recent.slice():originals
+  draw(0)
+  if(name==='digital')refresh()
+ }
+ q('.digital').onclick=()=>choose('digital')
+ q('.collection').onclick=()=>choose('collection')
  q('.canvas').onclick=()=>{d.classList.toggle('zoom');draw(0)}
  q('.bust').onclick=()=>window.openAgora()
  q('.prev').onclick=()=>draw(-1)
