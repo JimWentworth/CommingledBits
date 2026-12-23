@@ -1,7 +1,23 @@
 ;(()=>{
-const works=[["studio-epochs.webp", "A History of Art"], ["studio-forest.webp", "The Brick Forest"], ["studio-rain.webp", "The Orange Umbrella"], ["studio-path.webp", "A Path of Color"]]
+const originals=[["studio-epochs.webp", "A History of Art"], ["studio-forest.webp", "The Brick Forest"], ["studio-rain.webp", "The Orange Umbrella"], ["studio-path.webp", "A Path of Color"]]
 
+const feed='https://widgets.pinterest.com/v3/pidgets/boards/Commingledbits/digital-art/pins/'
+const backup=[["https://i.pinimg.com/564x/1a/84/70/1a8470b7b2582ee712173fd78a18a393.jpg", "548242954664682518"], ["https://i.pinimg.com/564x/61/f3/3b/61f33b9612da48ad4db3d648e4cf5432.jpg", "548242954664682510"], ["https://i.pinimg.com/564x/26/b0/b4/26b0b4b5b85fbef0bb6426fc6f33fb6d.jpg", "548242954664682508"], ["https://i.pinimg.com/564x/b9/ba/6d/b9ba6d58a9a6f5fda5c9376bf0fa9f65.jpg", "548242954664682507"], ["https://i.pinimg.com/564x/03/7c/2f/037c2f3da4059bb101d733122383ec88.jpg", "548242954664682506"], ["https://i.pinimg.com/564x/20/d0/e1/20d0e161e969dfdb2bc2f43292ecc58a.jpg", "548242954664682505"], ["https://i.pinimg.com/564x/f4/2f/28/f42f28c8b68a7cc725d3e93ef00b126a.jpg", "548242954664682503"], ["https://i.pinimg.com/564x/1a/84/70/1a8470b7b2582ee712173fd78a18a393.jpg", "548242954664682502"], ["https://i.pinimg.com/564x/5d/ed/c5/5dedc5e305427fcaabf81aa30202fe69.jpg", "548242954664682500"]]
+let recent=backup
+function pins(data){
+ const result=[]
+ for(const pin of data?.data?.pins||[]){
+  const url=pin.images?.['564x']?.url||pin.images?.['236x']?.url
+  if(!/^https:\/\/i\.pinimg\.com\//.test(url)||!/^\d+$/.test(pin.id))continue
+  result.push([url,String(pin.id)])
+  if(result.length===10)break
+ }
+ return result
+}
 window.openAtelier=()=>{
+ let works=recent.slice(),refreshing=false,changed=false
+ const controller=new AbortController()
+
  let at=0
  const host=document.createElement('div')
  document.body.append(host)
@@ -42,6 +58,10 @@ window.openAtelier=()=>{
  .zoom .room:before{display:none}
  output{display:block;margin:0 auto 10px;font:italic bold 21px Georgia}
  @media(max-aspect-ratio:1/1){dialog{background:radial-gradient(ellipse,#492710,#100703 72%)}header{font-size:23px}}
+ dialog.board:not(.zoom) .canvas{background:linear-gradient(100deg,#35271c,#51402e 9%,#6b5439 49%,#4a3829 93%,#35261b);box-shadow:inset 0 0 12px #4d280b60}
+ dialog.board:not(.zoom) .canvas img{object-fit:contain}
+ .zoom .canvas img{filter:none}
+ output a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
  .prev{margin-right:16px}
  </style><dialog aria-label="Painter’s Studio"><div class="room"><button class="canvas"><img></button><button class="bust" aria-label="Enter the Agora"></button><button class="back" aria-label="Leave Painter’s Studio"></button><a class="lamp" href="https://chatgpt.com/images/" target="_blank" rel="noopener noreferrer" aria-label="Open your ChatGPT Images in a new tab"></a></div>
  <header>Painter’s Studio</header>
@@ -49,10 +69,46 @@ window.openAtelier=()=>{
  <button class="next" aria-label="Next artwork">›</button></footer></dialog>`
  const q=s=>ui.querySelector(s), d=q('dialog'), img=q('img')
  function draw(step){
+ if(step)changed=true
  at=(at+step+works.length)%works.length
- img.src=works[at][0]
- img.alt=q('output').textContent=works[at][1]
- q('.canvas').setAttribute('aria-label',(d.classList.contains('zoom')?'Reduce ':'Enlarge ')+img.alt)
+ const [src,id]=works[at],board=works!==originals
+ d.classList.toggle('board',board)
+ const label=board?'Digital art · '+(at+1)+' / '+works.length:id
+ const out=q('output')
+ if(board){
+  const link=document.createElement('a')
+  link.href='https://www.pinterest.com/pin/'+id+'/'
+  link.target='_blank';link.rel='noopener noreferrer'
+  link.textContent=label+' ↗';link.setAttribute('aria-label',label+' on Pinterest')
+  out.replaceChildren(link)
+ }else out.textContent=label
+ img.alt=label
+ if(img.getAttribute('src')!==src)img.src=src
+ if(board&&works.length>1){const next=new Image();next.referrerPolicy="no-referrer";next.src=works[(at+1)%works.length][0]}
+ q('.canvas').setAttribute('aria-label',(d.classList.contains('zoom')?'Reduce ':'Enlarge ')+label)
+ }
+ img.referrerPolicy='no-referrer'
+ img.onerror=()=>{
+  if(works===originals)return
+  works.splice(at,1)
+  if(!works.length)works=originals
+  draw(0)
+ }
+ async function refresh(){
+  if(refreshing||document.hidden||!d.open)return
+  refreshing=true
+  try{
+   const response=await fetch(feed,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
+   if(!response.ok)return
+   const next=pins(await response.json())
+   if(!next.length||!d.open)return
+   recent=next
+   const index=next.findIndex(([url,id])=>id===works[at][1])
+   if((changed||d.classList.contains('zoom'))&&index<0)return
+   at=changed||d.classList.contains('zoom')?index:0
+   works=next.slice();draw(0)
+  }catch{/* Keep the last successful collection when Pinterest is unavailable. */}
+  finally{refreshing=false}
  }
  q('.canvas').onclick=()=>{d.classList.toggle('zoom');draw(0)}
  q('.bust').onclick=()=>window.openAgora()
@@ -61,7 +117,12 @@ window.openAtelier=()=>{
  q('.back').onclick=()=>d.close()
  d.onkeydown=e=>{e.stopPropagation();if(e.key==='ArrowLeft')draw(-1);if(e.key==='ArrowRight')draw(1)}
  d.oncancel=e=>{if(d.classList.contains('zoom')){e.preventDefault();q('.canvas').click()}}
- d.onclose=()=>host.remove()
- d.showModal();window.recordRoom?.('atelierKey');draw(0)
+ const timer=setInterval(refresh,300000)
+ document.addEventListener('visibilitychange',refresh,{signal:controller.signal})
+ d.onclose=()=>{clearInterval(timer);controller.abort();host.remove()}
+ d.showModal();window.recordRoom?.('atelierKey');draw(0);refresh()
+}
+if(new URLSearchParams(location.search).get('studio')==='paint'){
+ window.addEventListener('DOMContentLoaded',()=>window.openAtelier(),{once:true})
 }
 })()
