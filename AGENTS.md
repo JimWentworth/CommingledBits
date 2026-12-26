@@ -9,7 +9,7 @@
 
 ## Sources and publication
 
-The daily Journal dashboard refresh reads published entries, projects and artifacts from JimWentworth/citl-work-journal. Reconcile public changes with the last verified snapshot. Keep private reviews, account history, personal files and private metadata out of automated updates. Preserve the existing privacy checks and held items. Do not change the source journal during a refresh.
+The daily Journal dashboard refresh reads published entries, projects and artifacts from JimWentworth/citl-work-journal. Reconcile public changes with the last verified snapshot. Keep private reviews, account history, personal files and private metadata out of automated updates. Hold an uncertain item or its affected output privately; allow independently verified, public-safe changes to proceed when the held material can be fully isolated. If private content is embedded in shared code or media, retain the release hold until it is isolated and verified. Never republish an old held draft by default. A specifically owner-approved public personal-experiment link may be included as a labeled collection card, not a strategic professional project; this does not authorize importing other personal material. Do not change the source journal during a refresh.
 
 Google Drive holds original material, working files and a private register. Uploading something to Drive does not authorize publication. For an approved release, use the reviewed web copy, strip private metadata, check usage rights and include a thumbnail where appropriate. Never commit private Drive links or the register. Add media and its destination together. Update relevant route guides and passport entries when navigation changes.
 
