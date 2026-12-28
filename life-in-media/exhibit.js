@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(home){
   const main=find('main'),title=find('h1'),art=find('main img');
   title.innerHTML='A Life <em>in Media</em>';
-  const covers=[[art.src,'Back to the basement','bfa.html'],['portfolio-fce8980cb7d2.webp','Rain on glass','bfa.html'],['portfolio-4c3f4825fd04.webp','Glasses and raised dots','studio.html'],['portfolio-72ed11357ef1.webp','Suspended','bfa.html'],['veldt.svg','An early Photoshop experiment','digital.html#digital']];
+  const covers=[[art.src,'Back to the basement','bfa.html'],['portfolio-fce8980cb7d2.webp','Rain on glass','bfa.html'],['portfolio-4c3f4825fd04.webp','Glasses and Braille','bfa.html#glasses-and-braille'],['portfolio-72ed11357ef1.webp','Suspended','bfa.html'],['veldt.svg','An early Photoshop experiment','digital.html#digital']];
   const caption=document.createElement('div');
   caption.className='plate';
   caption.innerHTML='<a aria-live="polite"></a><button aria-label="Previous featured work">←</button><button aria-label="Next featured work">→</button>';
