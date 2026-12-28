@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  panel.className='looks';panel.setAttribute('role','group');panel.setAttribute('aria-label','Portfolio view');
  panel.innerHTML='<button data-mode="exhibition">Exhibition</button><button data-mode="classic">Classic</button>';
  if(head)head.append(panel);else document.body.prepend(panel);
+ if(head)new ResizeObserver(()=>root.style.setProperty("--bar-height",Math.ceil(head.getBoundingClientRect().height+14)+"px")).observe(head);
  function update(mode){
   root.dataset.view=mode;
   for(const b of panel.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
